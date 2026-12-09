@@ -11,6 +11,7 @@
      buff←'aplcore' 'CONTINUE' 'CONTINUE.dws' 'conga.crash'
      installFolders←distFolder←''
      :If 0<≢space
+     :AndIf 9=(⍎space).⎕NC'CiderConfig'      ⍝ An acre project has none
          cfg←(⍎space).CiderConfig
          installFolders←F.AddTrailingSep¨⊃¨⎕SE.Cider.GetTatinDependencyFolders cfg
          distFolder←cfg.CIDER.distributionFolder
