@@ -1,0 +1,30 @@
+ R←Test_Misc_013(stopFlag batchFlag);⎕TRAP;had;old;parms;C
+⍝ InitializeProject asks about DEVELOPMENT only when Cider does not run in batch mode.
+ ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
+ R←T._Failed
+ 'The test needs the package in ⎕SE'Assert 9=⎕SE.⎕NC'APLGit2'
+ had←0<⎕SE.APLGit2.⎕NC'DEVELOPMENT'
+ :If had
+     old←⎕SE.APLGit2.DEVELOPMENT
+ :EndIf
+ C←G.CommTools
+ C.AddAutomation'YesOrNo' 'SetDevelopment@' 'y'   ⍝ Should the question be asked after all, the answer shows
+
+ {}⎕SE.APLGit2.⎕EX'DEVELOPMENT'
+ parms←⎕NS'' ⋄ parms.batch←1
+ parms G.InitializeProject ⍬
+ →T.GoToTidyUp 0<⎕SE.APLGit2.⎕NC'DEVELOPMENT'
+
+ parms.batch←0
+ parms G.InitializeProject ⍬
+ →T.GoToTidyUp 1≢⎕SE.APLGit2.DEVELOPMENT
+
+ R←T._OK
+
+∆TidyUp:
+ C.Cleanup
+ {}⎕SE.APLGit2.⎕EX'DEVELOPMENT'
+ :If had
+     ⎕SE.APLGit2.DEVELOPMENT←old
+ :EndIf
+⍝Done

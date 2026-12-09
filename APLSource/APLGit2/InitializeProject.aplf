@@ -1,10 +1,14 @@
- {r}←InitializeProject dummy
+ {r}←{parms}InitializeProject config;batch
+⍝ The project's init function: Cider calls it when the project is opened, with its own parameters
+⍝ on the left (only because this function is ambivalent) and the project config on the right.\\
+⍝ In batch mode nobody can answer the question about DEVELOPMENT, so it is not asked.
  r←⍬
+ batch←{0=⎕NC ⍵:0 ⋄ 0=parms.⎕NC'batch':0 ⋄ parms.batch}'parms'
  InitializeGitUserCommand ⍬
  :If 0<⎕SE.⎕NC'APLGit2'
      :If 0=⎕SE.APLGit2.⎕NC'DEVELOPMENT'
- ⍝:AndIf ~parms.batch
-     :AndIf 1 CommTools.YesOrNo'Set DEVELOPMENT←1 in ⎕SE.APLGit2? (Allows executing user command code in # rather than ⎕SE)'
+     :AndIf ~batch
+     :AndIf 1 CommTools.YesOrNo'SetDevelopment@Set DEVELOPMENT←1 in ⎕SE.APLGit2? (Allows executing user command code in # rather than ⎕SE)'
          ⎕SE.APLGit2.DEVELOPMENT←1
      :EndIf
  :EndIf
