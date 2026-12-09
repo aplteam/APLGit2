@@ -9,12 +9,12 @@
 ⍝ * 001-023  One test case per API function
 ⍝ * 024-028  Whatever needs the ready-made fixture Proj_4
 ⍝ * 029-042  Regression tests for the defects found in the 2026-09 review
-⍝ * 043-046  Regression tests for the defects found in the 2026-12 review
-⍝ * 100-102  Establishing a project from a name or a path
-⍝ * 131-133  CompareCommits
+⍝ * 043-050  Regression tests for the defects found in the 2026-12 review
+⍝ * 100-103  Establishing a project from a name or a path
+⍝ * 131-135  CompareCommits
 ⍝ * 140-144  Squash
 ⍝ * 151-154  IsGitInstalled and AddGitIgnore
-⍝ * 160-162  Add and Commit
+⍝ * 160-163  Add and Commit
 ⍝ * 170-174  NoOfUntrackedFiles, Version, BeautifyDateTime and Methods
 ⍝ * 180-181  The API: every user command has an equivalent, and the covers reach their functions
 ⍝ A new test case joins the block it belongs to; every block has plenty of gaps left. Only a
