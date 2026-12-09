@@ -6,6 +6,7 @@
 ⍝ user wants to do code coverage with the `CodeCoverage` class.
  ⎕IO←1 ⋄ ⎕ML←1
  T←⎕NEW Tester2 ⎕THIS
+⍝ T.exec_after_each_test←(⍕⎕THIS),'.∆Check'   ⍝ Temporary: finds the test case that leaves Proj_4 dirty
  testPath←##.CiderConfig.HOME,'/TestResults'
  testFilename←testPath,'/CodeCoverage'
  flag←0
@@ -27,5 +28,5 @@
      3 ⎕MKDIR testPath  ⍝
      T.codeCoverage←⎕NEW CodeCoverage(,⊂'#.',{⍵,'.',⍵}2↓⍕⎕THIS.##)
      T.codeCoverage.filename←testFilename
- T.codeCoverage.ignore←'#.',({⍵,'.',⍵}2↓⍕⎕THIS.##),'.API'   ⍝ One-line covers; the tests call what they forward to
+     T.codeCoverage.ignore←'#.',({⍵,'.',⍵}2↓⍕⎕THIS.##),'.API'   ⍝ One-line covers; the tests call what they forward to
  :EndIf
