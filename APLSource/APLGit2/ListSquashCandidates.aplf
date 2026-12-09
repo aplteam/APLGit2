@@ -1,0 +1,20 @@
+ r←ListSquashCandidates(folder branch);rc;more;buff;range
+⍝ Returns the commits `Squash` may combine on `branch`, the current branch, most recent first.\\
+⍝ They come from following the first parent from HEAD, so the first n rows are exactly the
+⍝ commits that "git reset --soft HEAD~n" takes back.\\
+⍝ On a branch other than "main" or "master" the list ends where the branch left that branch,
+⍝ because what is there already must not be squashed. On "main" or "master" itself, or when
+⍝ there is neither, all commits are listed.\\
+⍝ Columns: [;1] hash, [;2] date, [;3] author, [;4] subject.
+ r←0 4⍴⊂''
+ range←'HEAD'
+ :If ~(⊂branch)∊'main' 'master'
+ :AndIf ∨/'main' 'master'∊2↓¨ListBranches folder
+     range←(GetMostRecentAncestor folder),'..HEAD'
+ :EndIf
+ (rc more buff)←folder U.RunGitCommand'log --first-parent --date=short --format=%h%x09%ad%x09%an%x09%s ',range
+ more U.Assert 0=rc
+ :If 0<≢buff
+     r←↑(,⎕UCS 9)A.Split¨buff     ⍝ Keeps an empty subject as an empty column
+ :EndIf
+⍝Done
