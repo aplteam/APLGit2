@@ -1,0 +1,14 @@
+ R←Test_API_103(stopFlag batchFlag);⎕TRAP;space;folder
+⍝ On Windows EstablishProject and GetProjectFromPath find an open project by its path in any case.
+ ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
+ R←T._Failed
+ :If 'win'≢⎕C A.GetOperatingSystem ⍬
+     R←T._NotApplicable ⋄ →0
+ :EndIf
+
+ (space folder)←G.EstablishProject ⎕C ∆Folder4
+ →T.PassesIf'#.Proj_4'≡space
+ →T.PassesIf'#.Proj_4'≡G.GetProjectFromPath 1 ⎕C ∆Folder4
+
+ R←T._OK
+⍝Done

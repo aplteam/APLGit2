@@ -23,7 +23,7 @@
      :Else
          :If ∨/'/\:'∊y
              folder←y
-             :If 1=+/bool←(F.EnforceSlash¨list[;2])≡¨⊂F.EnforceSlash{⍵↓⍨-'/\'∊⍨¯1↑⍵}folder
+             :If 1=+/bool←(U.ComparablePath¨list[;2])≡¨⊂U.ComparablePath folder
                  namespace←⊃list[bool⍳1;]
              :EndIf
          :Else

@@ -1,0 +1,9 @@
+ r←ComparablePath path
+⍝ Returns `path` in a form in which two paths to the same folder compare equal: slashes, no
+⍝ trailing separator (see `NormalizeFolder`), and on Windows, which ignores case in paths, lowercase.
+⍝ Use it for comparing only: the result is not the name of the folder as the user knows it.
+ r←NormalizeFolder path
+ :If 'win'≡⎕C A.GetOperatingSystem ⍬
+     r←⎕C r
+ :EndIf
+⍝Done
