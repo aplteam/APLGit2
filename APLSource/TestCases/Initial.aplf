@@ -13,7 +13,6 @@
 ⍝ * 100-102  Establishing a project from a name or a path
 ⍝ * 131-133  CompareCommits
 ⍝ * 140-144  Squash
-⍝ * 148      ListIssues
 ⍝ * 151-154  IsGitInstalled and AddGitIgnore
 ⍝ * 160-162  Add and Commit
 ⍝ * 170-174  NoOfUntrackedFiles, Version, BeautifyDateTime and Methods
