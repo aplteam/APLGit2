@@ -1,0 +1,15 @@
+ R←Test_Stash_015(stopFlag batchFlag);⎕TRAP;dir;buff
+⍝ StashListContent returns an empty result for a stash that does not exist, in both shapes.
+ ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
+ R←T._Failed
+
+ dir←#.Proj_1.CiderConfig.HOME
+ 'The test is pointless: there is a stash'Assert 0=≢##.APLGit2.StashList dir
+
+ buff←##.APLGit2.StashListContent dir 0
+ →T.PassesIf 0 2≡⍴buff
+ buff←1 ##.APLGit2.StashListContent dir 0
+ →T.PassesIf 0=≢buff
+
+ R←T._OK
+⍝Done

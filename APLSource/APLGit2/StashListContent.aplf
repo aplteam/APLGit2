@@ -1,10 +1,10 @@
- r←{noAPLnames}StashListContent(projectID n);rc;more;path;⎕TRAP;space;cmd;data;hasUntrackedFiles
+ r←{noAPLnames}StashListContent(projectID n);rc;more;path;⎕TRAP;space;cmd;data;hasUntrackedFiles;root;stash
 ⍝ Lists all files, tracked and untracked, in a stash.
 ⍝ Specify projectID and the stash number via ⍵.
 ⍝ `projectID` must be one of:\\
 ⍝   * Fully qualified name of a namespace that is managed by Git
 ⍝   * Path to a Git-managed project\\
-⍝ `n` is the number of the stash.\\
+⍝ `n` is the number of the stash. When there is no such stash the result is empty.\\
 ⍝ The optional `noAPLnames` defaults to 0, and it decides the SHAPE of the result:
 ⍝ * 0: a two-column matrix, [;1] the filenames (fully qualified), [;2] the APL names, if any
 ⍝ * 1: a vector of filenames (fully qualified)
@@ -14,26 +14,23 @@
  noAPLnames←{0<⎕NC ⍵:⍎⍵ ⋄ 0}'noAPLnames'
  (space path)←EstablishProject projectID
  r←''
-
-⍝ First we need to find out whether untracked files were actually captured.
- cmd←'log -1 --format=%P stash@{',(⍕n),'}'
- (rc more data)←path U.RunGitCommand cmd
- more U.Assert 0=rc
- ((≢'fatal:')↓more)U.Assert'fatal:'{⍺≢(≢⍺)↑⍵}more
- data←' '(≠⊆⊢)⊃,/data
- hasUntrackedFiles←3=≢data
-
- cmd←'stash show --name-only ',(hasUntrackedFiles/'-u '),'stash@{',(⍕n),'}'
- (rc more r)←path U.RunGitCommand cmd
- :If ∨/'No stash entries found'⍷∊more
-     r←''
- :Else
+ stash←'stash@{',(⍕n),'}'
+ (rc more data)←path U.RunGitCommand'rev-parse --verify --quiet ',stash
+ :If 0=rc                                       ⍝ Otherwise there is no such stash
+     ⍝ First we need to find out whether untracked files were actually captured.
+     (rc more data)←path U.RunGitCommand'log -1 --format=%P ',stash
      more U.Assert 0=rc
-     ((≢'fatal:')↓more)U.Assert'fatal:'{⍺≢(≢⍺)↑⍵}more
+     hasUntrackedFiles←3=≢' '(≠⊆⊢)⊃,/data
+     (rc more r)←path U.RunGitCommand'stash show --name-only ',(hasUntrackedFiles/'-u '),stash
+     more U.Assert 0=rc
+     ⍝ Git reports paths relative to the root of the repository, which `path` need not be
+     (rc more root)←path U.RunGitCommand'rev-parse --show-toplevel'
+     more U.Assert 0=rc
+     r←((U.NormalizeFolder∊root),'/')∘,¨U.UnquotePath¨r
  :EndIf
- r←(F.AddTrailingSep path)∘,¨U.UnquotePath¨r
  :If ~noAPLnames
      r←⍪r
      r,←⊂''
      r[;2]←space∘{⎕NEXISTS ⍵:⍺ GetItemName ⍵ ⋄ ''}¨,r[;1]
  :EndIf
+⍝Done

@@ -1,5 +1,5 @@
  R←Test_Stash_012(stopFlag batchFlag);⎕TRAP;dir;rc;msg;buff
-⍝ Executes StashListContent without APL names
+⍝ StashListContent, given the source folder rather than the project root, reports full paths from the root.
  ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
  R←T._Failed
 
@@ -13,7 +13,7 @@
  →T.GoToTidyUp 1≠≢##.APLGit2.StashList dir
 
  buff←##.APLGit2.StashListContent dir 0
- →T.GoToTidyUp'APLSource/Hello.aplf' 'APLSource/PI.aplf'≢F.EnforceSlash(1+≢dir)↓¨buff[;1]
+ →T.GoToTidyUp'APLSource/Hello.aplf' 'APLSource/PI.aplf'≢(1+≢F.EnforceSlash #.Proj_1.CiderConfig.HOME)↓¨buff[;1]
  →T.GoToTidyUp 0≠+/≢¨buff[;2]  ⍝ Because their is no history of them, therefore the APL names cannot be established
 
  R←T._OK

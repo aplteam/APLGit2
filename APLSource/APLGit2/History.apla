@@ -69,6 +69,8 @@
  '      temporary message file was left behind'
  '    * A linked worktree or a submodule, where ".git" is a file, was not recognised as a Git'
  '      project'
+ '    * `StashListContent` failed for a stash that does not exist; it now returns an empty result.'
+ '      Given a folder below the root of the project it returned wrong paths'
  '* 1.3.1 ⋄ 2026-10-08'
  '  * Bug fixes'
  '    * `Add` did not cope with a path that Git had already put into double-quotes'
