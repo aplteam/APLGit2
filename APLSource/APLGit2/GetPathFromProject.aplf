@@ -18,5 +18,5 @@
      :EndIf
  :EndIf
  r←U.NormalizeFolder r
- ('Not a Git-managed folder: ',r)Assert F.IsDir r,'/.git'
+ ('Not a Git-managed folder: ',r)Assert{0=≢⍵:0 ⋄ IsGitProject ⍵}r
 ⍝Done

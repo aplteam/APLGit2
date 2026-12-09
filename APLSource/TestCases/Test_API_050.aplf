@@ -1,0 +1,23 @@
+ R←Test_API_050(stopFlag batchFlag);⎕TRAP;tempDir;worktree;rc;msg;buff
+⍝ IsGitProject recognises a linked worktree, where ".git" is a file rather than a folder.
+ ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
+ R←T._Failed
+ tempDir←FilesAndDirs.GetTempSubDir'APLGit2-',⊃⎕SI
+ 3 ⎕MKDIR tempDir,'/main'
+ {}1 G.Init tempDir,'/main'
+ (⊂'Hello')⎕NPUT tempDir,'/main/a.txt'
+ (tempDir,'/main')G.Add''
+ {}'Initial commit'G.Commit tempDir,'/main'
+ worktree←tempDir,'/linked'
+ (rc msg buff)←(tempDir,'/main')G.U.RunGitCommand'worktree add -q -b other "',worktree,'"'
+ msg Assert 0=rc
+ 'The test is pointless: ".git" is not a file'Assert FilesAndDirs.IsFile worktree,'/.git'
+
+ →T.GoToTidyUp~G.IsGitProject worktree
+
+ R←T._OK
+
+∆TidyUp:
+ (rc msg)←FilesAndDirs.RmDirByForce tempDir
+ msg Assert rc=0
+⍝Done

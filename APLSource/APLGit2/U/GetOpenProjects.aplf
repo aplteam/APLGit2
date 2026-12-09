@@ -18,8 +18,9 @@
  :Else
      listAcre←0 2⍴⍬
  :EndIf
- listCider←(F.IsDir(F.AddTrailingSep¨listCider[;2]),¨⊂'.git')⌿listCider
- listAcre←(F.IsDir(F.AddTrailingSep¨listAcre[;2]),¨⊂'.git')⌿listAcre
+ ⍝ A project whose folder is gone is no Git project either; <IsGitProject> would signal
+ listCider←({F.IsDir ⍵:##.IsGitProject ⍵ ⋄ 0}¨listCider[;2])⌿listCider
+ listAcre←({F.IsDir ⍵:##.IsGitProject ⍵ ⋄ 0}¨listAcre[;2])⌿listAcre
  :If 0∧.<≢¨listCider listAcre
      list←(listCider,⊂'(Cider)')⍪listAcre,⊂'(acre)'
  :Else
