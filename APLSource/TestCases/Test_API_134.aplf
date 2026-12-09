@@ -1,0 +1,26 @@
+ R←Test_API_134(stopFlag batchFlag);⎕TRAP;fn1;fn2;hash1;hash2;older;rc;msg;qdmx
+⍝ CompareCommits takes the one hash given when the other is empty, and refuses more than two.
+ ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
+ R←T._Failed
+ fn1←fn2←''
+
+ (rc msg older)←∆Folder4 G.U.RunGitCommand'rev-parse --short=8 HEAD~2'   ⍝ "Counter bumped to 2"
+ msg Assert 0=rc
+ older←∊older
+ (fn1 fn2 hash1 hash2)←∆Folder4 G.CompareCommits''older
+ →T.GoToTidyUp older≢hash1
+
+ :Trap 0
+     {}∆Folder4 G.CompareCommits older''older
+     →T.GoToTidyUp 1
+ :Else
+     qdmx←⎕DMX
+     →T.GoToTidyUp~∨/'no more than two'⍷qdmx.EM
+ :EndTrap
+
+ R←T._OK
+
+∆TidyUp:
+ :Trap 0 ⋄ FilesAndDirs.DeleteFile fn1 ⋄ :EndTrap
+ :Trap 0 ⋄ FilesAndDirs.DeleteFile fn2 ⋄ :EndTrap
+⍝Done

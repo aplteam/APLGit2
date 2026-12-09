@@ -16,8 +16,9 @@
  :If 0<≢folder,⍕space
      branch←CurrentBranch folder
      y←{0=≢⍵:⍵ ⋄ ⊆⍵}y
+     'Specify no more than two commits'U.Assert 2≥≢y
+     y←(0<≢¨y)/y                         ⍝ An empty item stands for "not specified"
      :If 0=≢y
-     :OrIf 0=+/≢¨y
          hash1←GetLastCommit folder
          :If (⊂branch)∊'main' 'master'    ⍝ There is no branch we could have branched off from
              (rc msg buff)←folder U.RunGitCommand'rev-parse HEAD~1'
@@ -29,18 +30,17 @@
              why←'No hashes specified: comparing the tip of "',branch,'" with where it branched off "',(GetMainOrMaster folder),'"'
          :EndIf
      :ElseIf 1=≢y
-     :OrIf 1=+/0=≢¨y
-         :If (,'.')≡,1⊃,y
+         :If (,'.')≡,1⊃y
              hash1←'.'
              hash2←GetLastCommit folder
              why←'Only one argument: comparing the working area with the last commit in "',branch,'"'
          :Else
-             hash1←1⊃,y
+             hash1←1⊃y
              hash2←GetLastCommit folder
              why←'Only one hash specified: comparing it with the last commit in "',branch,'"'
          :EndIf
      :Else
-         (hash1 hash2)←y~''⍬ 0
+         (hash1 hash2)←y
          why←''
      :EndIf
      'The two hashes match - that makes no sense'U.Assert hash1≢hash2

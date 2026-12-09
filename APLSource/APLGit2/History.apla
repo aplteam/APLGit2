@@ -16,6 +16,8 @@
  '    * `Status` reports a rename in two columns rather than as the text "old -> new": the path'
  '      column holds the new path, and a new last column the old one (empty for anything but a'
  '      rename). With `noAplNames` the result has four columns now, otherwise five'
+ '    * `CompareCommits` takes a single hash also as a pair with one item empty, and refuses more'
+ '      than two hashes; before, an empty item was taken for a hash'
  '  * `CreateStashPushParms` is now part of the API; the documentation of `StashPush` already'
  '    sent API users there'
  '  * `]Restore`''s help says now that only the files are restored, not the workspace, and that'
