@@ -18,6 +18,8 @@
  '      rename). With `noAplNames` the result has four columns now, otherwise five'
  '    * `CompareCommits` takes a single hash also as a pair with one item empty, and refuses more'
  '      than two hashes; before, an empty item was taken for a hash'
+ '    * `Init` returns the folder it initialised, or an empty vector when the user declined,'
+ '      instead of nothing'
  '  * `CreateStashPushParms` is now part of the API; the documentation of `StashPush` already'
  '    sent API users there'
  '  * `]Restore`''s help says now that only the files are restored, not the workspace, and that'
