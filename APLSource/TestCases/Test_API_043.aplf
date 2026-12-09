@@ -1,0 +1,32 @@
+ R←Test_API_043(stopFlag batchFlag);⎕TRAP;tempDir;rc;msg;buff
+⍝ On a detached HEAD CurrentBranch returns an empty vector, while GetMostRecentAncestor and Squash refuse with a message rather than crash.
+ ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
+ R←T._Failed
+
+ tempDir←FilesAndDirs.GetTempSubDir'APLGit2-',⊃⎕SI
+ (##.CiderConfig.HOME,'/TestData/CiderProject4.zip')ZipArchive.UnzipTo tempDir
+ (rc msg buff)←tempDir G.U.RunGitCommand'checkout -q --detach HEAD~1'
+ →T.GoToTidyUp 0≠rc
+
+ →T.GoToTidyUp''≢G.CurrentBranch tempDir
+
+ :Trap 811
+     {}G.GetMostRecentAncestor tempDir
+     →T.GoToTidyUp 1
+ :Else
+     →T.GoToTidyUp~∨/'HEAD is detached'⍷⎕DMX.EM
+ :EndTrap
+
+ :Trap 811
+     {}tempDir G.Squash'Some message' 1
+     →T.GoToTidyUp 1
+ :Else
+     →T.GoToTidyUp~∨/'HEAD is detached'⍷⎕DMX.EM
+ :EndTrap
+
+ R←T._OK
+
+∆TidyUp:
+ (rc msg)←FilesAndDirs.RmDirByForce tempDir
+ msg Assert rc=0
+⍝Done

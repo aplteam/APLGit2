@@ -1,4 +1,4 @@
- r←{x}Squash y;msg;noOf;folder;currentBranch;buff;rc;more;commits;historyPath;space;noOf_;caption;tfn
+r←{x}Squash y;msg;noOf;folder;currentBranch;buff;rc;more;commits;historyPath;space;noOf_;caption;tfn
 ⍝ Squashes some commits of the current branch into a single one.\
 ⍝ You can provide as a right argument:\
 ⍝  * A char vector; treated as commit message
@@ -32,6 +32,7 @@
  (space folder)←EstablishProject x
  'Cannot squash: there are uncommitted changes'U.Assert~IsDirty folder
  currentBranch←CurrentBranch folder
+ 'Cannot squash: HEAD is detached'U.Assert 0<≢currentBranch
  :If (⊂currentBranch)∊'main' 'master'
      'Cancelled by user'U.Assert CommTools.YesOrNo'SquashOnMain@Sure you want to squash the ',currentBranch,' branch?'
  :EndIf
