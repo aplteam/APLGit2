@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en" style="scroll-behavior:smooth" >
+<head>
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meddy</title>
+<style media="screen">
+html{line-height:1.15;-webkit-text-size-adjust:100%;}body{margin:0;}main{display:block;}h1{font-size:2em;margin:0.67em 0;}hr{box-sizing:content-box;height:0;overflow:visible;}pre{font-family:monospace, monospace;font-size:1em;}a{background-color:transparent;}abbr[title]{border-bottom:none;text-decoration:underline;text-decoration:underline dotted;}b,strong{font-weight:bolder;}code,kbd,samp{font-family:monospace, monospace;font-size:1em;}small{font-size:80%;}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline;}sub{bottom:-0.25em;}sup{top:-0.5em;}img{border-style:none;}button,input,optgroup,select,textarea{font-family:inherit;font-size:100%;line-height:1.15;margin:0;}button,input{overflow:visible;}button,select{text-transform:none;}button,[type="button"],[type="reset"],[type="submit"]{-webkit-appearance:button;}button::-moz-focus-inner,[type="button"]::-moz-focus-inner,[type="reset"]::-moz-focus-inner,[type="submit"]::-moz-focus-inner{border-style:none;padding:0;}button:-moz-focusring,[type="button"]:-moz-focusring,[type="reset"]:-moz-focusring,[type="submit"]:-moz-focusring{outline:1px dotted ButtonText;}fieldset{padding:0.35em 0.75em 0.625em;}legend{box-sizing:border-box;color:inherit;display:table;max-width:100%;padding:0;white-space:normal;}progress{vertical-align:baseline;}textarea{overflow:auto;}[type="checkbox"],[type="radio"]{box-sizing:border-box;padding:0;}[type="number"]::-webkit-inner-spin-button,[type="number"]::-webkit-outer-spin-button{height:auto;}[type="search"]{-webkit-appearance:textfield;outline-offset:-2px;}[type="search"]::-webkit-search-decoration{-webkit-appearance:none;}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit;}details{display:block;}summary{display:list-item;}template{display:none;}[hidden]{display:none;}body{margin:0;font-family:Georgia, "Palatino Linotype", "Book Antiqua", Palatino, Garamond, "Times New Roman", serif;background-color:#f8f4ea;background-image:linear-gradient(#f8f4ea, #f5f0e2);background-attachment:fixed;font-size:19px;line-height:1.55;max-width:900px;padding:1.5em 1.2em 3em 1.2em;color:#2e2a24;margin-left:auto;margin-right:auto;overflow-wrap:break-word;}h1,h2,h3,h4,h5,h6{color:#402a20;font-weight:700;padding-left:0;font-family:"Palatino Linotype", Palatino, "Book Antiqua", Georgia, "Times New Roman", serif;line-height:1.25;}h1,h2,h3,h4,p{margin-bottom:0.88em;}h1{font-size:2.1em;font-weight:700;text-align:center;margin:0.4em 0 0.9em 0;padding-bottom:0.35em;border-bottom:3px double #b08d57;}h1 > code,h2 > code,h3 > code,h4 > code,h5 > code,h6 > code{font-size:0.9em;background-color:inherit;font-variant:normal;}h2{font-size:1.5em;margin:1.1em 0 0.5em 0;padding-bottom:0.15em;border-bottom:1px solid #cdbb95;}h3{margin:0;margin-top:0.9em;font-size:1.28em;}nav h3{font-size:1.2em;margin:0 0 0.75em 0;}h4{font-size:1.1em;margin:0;margin-top:0.85em;}h5{font-size:1em;margin:0;margin-top:0.65em;padding:0;}h6{font-size:0.95em;color:#6a5a48;margin:0;margin-top:0.6em;padding:0;}a{color:#8b2635;text-decoration:underline;text-decoration-color:#c99aa0;text-underline-offset:2px;margin:0;padding:0;vertical-align:baseline;}a:hover{color:#a83544;text-decoration-color:#a83544;}a:visited{color:#5c4a6b;}a.autoheader_anchor{text-decoration:none;}img{margin-top:0.55em;margin-bottom:0.27em;max-width:100%;}ul{list-style-type:disc;}dd{padding-top:0.25em;}p.first_dd{padding-top:0.25em;}li > ul,li > ol{padding-bottom:0;}li{line-height:1.45;margin-left:1.38em;margin-bottom:0.25em;}ul > li{margin-left:1.5em;}ol > li{margin-left:1.5em;}li ul{margin-left:0.55em;}li ul{margin-left:0.27em;}p + p{padding-top:0.3em;}li p{padding:1px 0 0 0;margin:0.55em 0 0.27em 0;line-height:1.45;}ul, ol{line-height:1.45;padding:0;margin:0.6em 0.5em;}ul ul,ul ol,ol ol,ol ul{margin-top:0.25em;margin-bottom:0.5em;}ul + ul,ul + ol,ol + ul,ol + ol{margin-top:1.2em;}p{line-height:1.45;padding:0.2em 0 0 0;margin:0;}pre{position:relative;overflow:auto;padding:0.25em 0.5em;margin:0.9em 0 0.9em 0 !important;background-color:#f2ead8;color:#3a352c;border:1px solid #d8caa8;border-left:4px solid #b08d57;box-shadow:inset 0 0 0.5em rgba(176, 141, 87, 0.12);display:block;line-height:1.25;font-family:APLFont, monospace;font-weight:normal;}pre > code{line-height:1.25;border:0;padding:0;margin:0;background-color:inherit;color:inherit;font-weight:inherit;white-space:pre-wrap;}td code{padding:0;}a code{padding:0;font-size:1em;}nav code{background-color:inherit;font-weight:400;color:inherit;}mark{background-color:yellow;color:black;}code{font-family:APLFont, monospace;font-weight:400;color:#8a2b1b;background-color:#efe7d3;line-height:1.1;font-size:88%;white-space:nowrap;margin:0;padding:0.12em 0.4em;border:1px solid #e0d4b6;border-radius:2px;}tbody tr:nth-child(even){background-color:#f3ecdb;}th{background-color:#e7dcbf;color:#402a20;}th, td{padding:0.28em 0.7em;vertical-align:top;}table td + td{border-left:1px solid #cdbb95;}table th + th{border-left:1px solid #cdbb95;}table{border-color:#b08d57;margin:1em 0;border-collapse:collapse;font-family:APLFont;font-size:0.9em;line-height:1.35;border:1px solid #b08d57;}thead{border-bottom:2px solid #b08d57;}li > table{margin:0.55em 0 0.55em 0;}tr{margin:1.11em;}th{font-weight:bold;}tfoot td{font-weight:bold;border-top:2px solid #b08d57;}blockquote{border-left:3px solid #b08d57;padding:0.1em 1em;margin:1em 0.25em 1em 0.5em;color:#4a4235;font-style:italic;}blockquote p{padding:0 0.25em;}blockquote p + p{padding-top:0.3em;}blockquote code{font-style:normal;}blockquote ul li{padding-left:0;}blockquote ol li{padding-left:0;}li > blockquote{margin-left:0;}nav{background-color:#f2ead8;border:1px solid #cdbb95;padding:0.7em 1em;margin:0.5em 0.3em 2em 0.3em;margin-right:0;box-shadow:0.25em 0.25em 0.4em rgba(120, 100, 70, 0.25);overflow:hidden;}nav#main_nav{width:auto;}nav ul{list-style-type:None;margin:0 1em 0.11em 0;padding:0;}nav a{text-decoration:none;}nav a:hover{text-decoration:underline;}nav a:visited{color:#5c4a6b;}nav ul li{margin:0 0 0.16em 0;}nav li p{margin:0;padding:0;line-height:1;}nav li{line-height:1.5;padding:0;margin-top:0;margin-bottom:0;margin-left:2em;}nav p{font-weight:bold;font-size:1em;padding-top:0;margin-bottom:0.5em;}dl{margin-top:0.1em;margin-bottom:0.1em;}dt{margin-top:0.75em;margin-bottom:0.1em;font-weight:700;}.toc-container{height:auto;margin:0;padding:0;}nav h2{font-size:1.4em;margin:0.27em 1em 0.27em 1em;border-bottom:none;}div.toc-container ul{margin-right:1em;padding-left:1em;}[type="checkbox"]{position:absolute;left:-9999px;}label{display:block;width:100%;height:1.1em;cursor:pointer;top:0;padding-left:1em;}div#footnotes_div{margin-top:2em;padding-top:0.5em;font-size:0.92em;}div#footnotes_div p{line-height:1.2;padding-bottom:0;padding-top:0;}div#footnotes_div ol{padding-top:0;}@font-face{font-family:"APLFont";src:local("APL385 Unicode"), url("https://misc.aplteam.com/apl385.ttf") format("truetype");}.no_screen{display:none;}.hide{display:none;}.red{color:#8b2635;}.center{text-align:center;margin-left:auto;margin-right:auto;}.left{text-align:left;margin-right:0;}.right{text-align:right;margin-left:0;}.print_only{display:none;}div.leanpub{padding:0.83em 0.55em 1.11em 0;margin:0.55em 0 0 0.27em;overflow:auto;display:grid;grid-template-columns:auto 1fr;grid-gap:10px;align-items:center;}div.leanpub_A{border:1px solid #cdbb95;background-color:#f2ead8;padding:0.55em;margin:1.11em 0 0.83em 0;}div.leanpub h3,div.leanpub_A h3{font-size:1.2em;padding:0;margin:0;}div.leanpub h4,div.leanpub_A h4{font-size:1.1em;padding:0.27em 0 0 0;margin:0;}div.leanpub h5,div.leanpub h5{font-size:1.0em;padding:0.27em 0 0 0;margin:0;}div.leanpub_A h5,div.leanpub_A h5{font-size:1.0em;padding:0.27em 0 0 0;margin:0;}div.leanpub img{padding:0;margin:0 1.11em 0.27em 0;}div.leanpub_A > p:first-child{padding-top:0;margin-top:0;}div.leanpub img{float:left;padding:0;margin:0.55em 1.11em 0 0;clear:both;}div.leanpub tbody *{background-color:transparent;}div.leanpub p{padding:0.17em 0 0 0;margin:0;}span.leanpub_code{color:#8b2635;}div.leanpub p{display:block;padding:0.44em 0 0 0;}div.leanpub > div{margin-left:2.27em;}pre[class*="language-"]{position:relative;margin:5px 0;padding:1.75em 0 1.75em 1em;}details summary{cursor:pointer;}details summary > *{display:inline;}div.accordion{border:1px solid #cdbb95;padding:0;margin:0.5em 0;background-color:#f2ead8;}div.accordion > div{border:1px solid #cdbb95;padding:0.5em;margin:0 0;}div.accordion > div p,div.accordion > div ul,div.accordion > div ol,div.accordion > div img,div.accordion > div table{margin-block-end:0.1em;}div.collapsible{border:1px solid #cdbb95;padding:0.5em;margin:0.5em 0;background-color:#f2ead8;}div.collapsible p,div.collapsible ul,div.collapsible ol,div.collapsible img,div.collapsible table{margin-block-end:0.1em;}li{text-indent:0;padding-left:0;}li.checkbox{list-style:none;}li.checkbox::before{content:"☐";display:inline-block;width:1.3em;margin-left:-1.3em;}li.checkbox.checked::before{content:"☒";}pre > button{position:absolute;top:8px;right:10px;padding:0;line-height:0;color:#a2896a;background-color:transparent;border:none;cursor:pointer;opacity:0.6;transition:opacity 150ms, color 150ms;}pre button:hover{cursor:pointer;background-color:transparent;color:#8b2635;opacity:1;}#main_nav{position:relative;overflow:visible;}#main_nav h2{font-size:1.4em;margin:0;padding:0.5em;border-bottom:1px solid #b08d57;}#toc-toggle{position:absolute;top:1.5em;right:1em;}#toc-list{margin:1em 1em 0.25em 0;}#toc-list.floating{position:absolute;left:12.5%;width:75%;top:100%;z-index:100;max-height:80vh;overflow:auto;margin:0;padding:0.5em 1em;box-sizing:border-box;background-color:#f2ead8;border:1px solid #cdbb95;box-shadow:0.25em 0.25em 0.6em rgba(120, 100, 70, 0.35);}@media (max-width:600px){table{display:block;overflow-x:auto;max-width:100%;}pre{overflow-x:auto;}}
+</style>
+<style media="print">
+@page{margin:25mm 20mm 25mm 20mm;}img{max-width:100%;}body{font-family:Georgia, "Palatino Linotype", "Book Antiqua", Palatino, Garamond, "Times New Roman", serif;font-size:9pt;line-height:1.2;}h1{font-size:170%;}h2{font-size:110%;}h3{font-size:110%;}h4{font-size:105%;}h5{font-size:100%;}h6{font-size:95%;}h1{margin:0 0 20pt 0;}h2{margin:15pt 0 3pt 0;}h3{margin:10pt 0 0pt 0;}h4{margin:10pt 0 0pt 0;}h5{margin:9pt 0 0pt 0;}h6{margin:9pt 0 0pt 0;}h1,h2,h3,h4,h5,h6{color:black;font-family:"Palatino Linotype", Palatino, "Book Antiqua", Georgia, "Times New Roman", serif;page-break-after:avoid;}h1 > code,h2 > code,h3 > code,h4 > code,h5 > code,h6 > code{font-size:100%;}h2{border-bottom:1pt solid Silver;padding-bottom:2pt;}.h_tag{page-break-after:avoid;break-after:avoid;}abbr[title]{border-bottom:0;text-decoration:none;}a{color:black;margin:0;padding:0;vertical-align:baseline;text-decoration:none;font-style:italic;}a.autoheader_anchor{text-decoration:none;font-style:normal;page-break-after:avoid;break-after:avoid;}ul{list-style-type:square;}ul, ol{padding:0;margin:0;margin-top:10pt;}li > ul,li > ol{padding-bottom:0;padding-top:0;}li{line-height:1.3;margin:2pt 5pt 2pt 13pt;}ul > li{margin-left:15pt;}ol > li{margin-left:15pt;}li ul{margin-left:5pt;}li ul,li ol{margin:0 3pt 0 3pt;}li p{padding:1pt 0 0 0;margin:3pt 0 3pt 0;line-height:1.3;}p,ul,ol{line-height:1.3;padding:4pt 0 0 0;margin:0;color:black;}ul,ol{margin-top:0.5em;}pre{padding:3pt;margin:5pt 0;white-space:pre-wrap;overflow-wrap:anywhere;background-color:#FAFAFA;border:1pt Silver solid;display:block;font-family:APLFont, monospace;page-break-inside:avoid;}pre code{background-color:#FAFAFA;color:Black;padding:0;margin:0 0 -6pt 0;line-height:1.1;border:0;white-space:pre-wrap;overflow-wrap:anywhere;}mark{background-color:transparent;font-weight:bold;font-style:italic;}code{font-family:APLFont, monospace;line-height:1.2;font-size:9pt;color:black;border:1pt solid silver;padding:0 3pt;white-space:nowrap;}tbody th, tfoot tr{background-color:#e6e6e6;}tbody tr:nth-child(even){background-color:#fafafa;}th{background-color:#F0F0F0;}th, td{padding:1pt 5pt;border:1pt solid #cccccc;vertical-align:top;}table td + td{border-left:1pt solid gray;}table th + th{border-left:1pt solid gray;}table code{font-style:normal;padding-left:0;padding-right:0;}table{margin:0.75em 0;font-family:APLFont;font-size:9pt;padding:0;border:1pt solid #b3b3b3;border-collapse:collapse;}li > table{margin:10pt 0 10pt 0;}tr{margin:20pt;}th{font-weight:bold;}tfoot td{font-weight:bold;}blockquote{border-left:2pt solid #595959;padding-left:5pt;margin:8pt 3pt 8pt 8pt;}nav{background-color:#f8f8f8;border:1pt solid Gray;width:auto;padding:5pt 5pt 5pt 0;margin:5pt 0;overflow:hidden;}nav ul{list-style-type:none;margin:5pt 0 2pt 0;padding:0;}nav ul li{margin-top:2pt;margin-bottom:2pt;}nav li p{margin:0;padding:0;line-height:1;margin:0;padding:0;}nav li{line-height:1;padding:0;margin-top:0;margin-bottom:0;margin-left:8pt;}dl{margin-top:0;margin-bottom:10pt;}dt{margin-top:10pt;margin-bottom:0;font-weight:800;page-break-inside:avoid;}dd{margin-top:2pt;}label#hide_toc_label{font-size:65%;}.toc-container{background-color:inherit;}.toc-container h3{margin:0 0 2pt 7pt;}[type="checkbox"]{display:none;}label{display:block;width:100%;height:1.1em;top:0;padding-left:10pt;}a.external_link::before{content:" 🔗\FE0E\0020";}a.bookmark_link::before{content:" ➯ ";}a.mailto_link::before{content:" ✉ "}nav a.bookmark_link{font-style:normal;}nav p{margin-left:10pt;font-weight:bold;font-size:9pt;}nav a{font-style:normal;}nav a.bookmark_link::before{content:"";}div#footnotes_div a::before{content:"";}div#footnotes_div a{font-style:normal;}div#footnotes_div{page-break-inside:avoid;}@font-face{font-family:"APLFont";src:local("APL385 Unicode"), url("https://misc.aplteam.com/apl385.ttf") format("truetype");}.no_print{display:none;}.hide{display:none;}.red{color:red;}.center{text-align:center;margin:0 auto;}.left{text-align:left;margin-right:0;}.right{text-align:right;margin-left:0;}.avoid_page_break{page-break-inside:avoid;}.page_break_before{page-break-before:always;}@page landscape{size:landscape;}.landscape{page:landscape;}img.landscape{display:block;}div.leanpub{margin:10pt 0 10pt 8pt;page-break-inside:avoid;display:grid;grid-template-columns:auto 1fr;grid-gap:10px;align-items:center;}div.leanpub_A{border:1pt solid black;background-color:#f9f9f9;padding:5pt;margin:10pt 0 10pt 0;page-break-inside:avoid;}div.leanpub h3,div.leanpub_A h3{font-size:1.2em;padding:3pt 0 0 0;margin:0;}div.leanpub h4,div.leanpub_A h4{font-size:1.1em;padding:3pt 0 0 0;margin:0;}div.leanpub h5,div.leanpub h5{font-size:1.0em;padding:3pt 0 0 0;margin:0;}div.leanpub_A h5,div.leanpub_A h5{font-size:1.0em;padding:3pt 0 0 0;margin:0;}div.leanpub img{padding:0;margin:0 10pt 2pt 0;}div.leanpub_A > p:first-child{padding-top:0;margin-top:0;}div.leanpub > div > h1:first-child{padding-top:5pt;}div.leanpub img{float:left;padding:0;margin:5pt 10pt 0 0;clear:both;}div.leanpub p{padding:3pt 0 0 0;margin:0;}span.leanpub_code{font-weight:bold;}div.leanpub p{display:block;padding:8pt 0 0 0;}div.leanpub > div{margin-left:35pt;}sup{font-size:0.75em;line-height:0;position:relative;vertical-align:baseline;top:-0.4em;}pre[class*="language-"]{position:relative;margin:5pt 0;padding:1.75rem 0 1.75rem 1rem;}pre[class*="language-"] button{position:absolute;top:5pt;right:5pt;}div.accordion{padding:0;margin:0.5em 0;}div.accordion > div{border:1pt solid silver;padding:0.5em;margin:0 0;}div.accordion > div p,div.accordion > div ul,div.accordion > div ol,div.accordion > div img,div.accordion > div table{margin-block-end:0.1em;}summary{display:block;}summary::before{content:"\25BE ";}div.collapsible{border:1pt solid silver;padding:0.5em;margin:0.5em 0;}div.collapsible p,div.collapsible ul,div.collapsible ol,div.collapsible img,div.collapsible table{margin-block-end:0.1em;}li{padding-left:0.25rem;text-indent:0;}li.checkbox{list-style:none;}li.checkbox::before{content:"☐";display:inline-block;width:1.3em;margin-left:-1.3em;}li.checkbox.checked::before{content:"☒";}pre > button{display:none;}#toc-toggle{display:none;}#toc-list{display:block !important;}#toc-list,#toc-list li,#toc-list a{font-size:9pt;font-weight:normal;}#toc-list ul{margin-left:12pt;}#main_nav h2{margin:0;padding:0.5em 1em;border-bottom:1pt solid silver;}
+</style>
+<meta name="author" content="kai">
+</head>
+<body>
+<div class="h_tag">
+<a href="#aplgit2---findings-not-addressed" id="aplgit2---findings-not-addressed" class="autoheader_anchor">
+<h1 data-id="APLGit2---findings-not-addressed">APLGit2 - findings not addressed<br>(review of 2026-12-09)</h1>
+</a>
+</div>
+<p>On 2026-12-09 six review passes covered the whole project: the main functions (in two halves), <code>U</code> and <code>Admin</code>, the user-command layer with its help files and the README, the <code>Test_API</code> test cases, and all other test cases. Seven of the bugs they found were fixed the same day and are listed in History under 2.0.0: <code>CurrentBranch</code> on a detached HEAD, Git running in the current directory when no project was open, the Cider version check, <code>]StashPush</code> with deleted and renamed files, <code>Squash</code> in a clone without a local “main”, <code>GetMostRecentAncestor</code> without “main” or “master”, and <code>AddGitIgnore</code> damaging an existing .gitignore. Everything else is below. Items marked “unconfirmed” were only read; all others were confirmed by following the code path, by running it in Dyalog 21.0, or with Git. Line numbers are APL line numbers, with the header as line 0; in <code>APLGit2_uc.dyalog</code> they are file lines.</p>
+<div class="h_tag">
+<a href="#1-bugs-in-the-package" id="1-bugs-in-the-package" class="autoheader_anchor">
+<h2 data-id="1-Bugs-in-the-package">1. Bugs in the package</h2>
+</a>
+</div>
+<div class="h_tag">
+<a href="#11-log-with-name-blanks-and-deleted-files" id="11-log-with-name-blanks-and-deleted-files" class="autoheader_anchor">
+<h3 data-id="11-Log-with-name-blanks-and-deleted-files">1.1 <code>Log</code> with <code>name</code>: blanks and deleted files</h3>
+</a>
+</div>
+<p><code>Log[56]</code> appends the path that <code>IdentifyObject</code> returns without quotes and without <code>--</code>. A path with a blank fails with <code>fatal: ambiguous argument 'Has'</code>, and without <code>--</code> Git takes a deleted file for a revision and fails with “ambiguous argument … unknown revision”. That rules out the log of a deleted file, which is the main use of a log by name. Fix: <code>cmd,←' -- ',U.QuotePath …</code>.</p>
+<div class="h_tag">
+<a href="#12-log-with-branch-detached-head-and-worktrees" id="12-log-with-branch-detached-head-and-worktrees" class="autoheader_anchor">
+<h3 data-id="12-Log-with-branch-detached-HEAD-and-worktrees">1.2 <code>Log</code> with <code>branch</code>: detached HEAD and worktrees</h3>
+</a>
+</div>
+<p><code>Log[44]</code> removes only <code>' *'</code> from the output of <code>ListBranches</code>. A detached HEAD contributes <code>(HEADdetachedat30ef9ed)</code>, and a branch checked out in another worktree has the prefix <code>+</code>. Both end up after <code>--not</code>, and Git fails (<code>ambiguous argument '+feature'</code>). Fix: get the names from <code>git branch --format=%(refname:short)</code> or <code>git for-each-ref refs/heads</code>.</p>
+<div class="h_tag">
+<a href="#13-comparecommits--and-an-intent-to-add-file" id="13-comparecommits--and-an-intent-to-add-file" class="autoheader_anchor">
+<h3 data-id="13-CompareCommits--and-an-intent-to-add-file">1.3 <code>CompareCommits '.'</code> and an intent-to-add file</h3>
+</a>
+</div>
+<p>A file added with <code>git add -N</code> has the status <code>" A"</code>. <code>CombineStatus[12]</code> tests <code>'A'=⊃⍵</code> and misses it, so it is combined to <code>M</code>. <code>CompareCommits_</code> then runs <code>git show HEAD:path</code>, gets rc 128, and asserts because <code>M</code> is not one of <code>AD?</code>: “Cannot read APLSource/Bar.aplf from 118562e7; RC=128”. Fix: <code>'A'∊⍵:'A'</code> on line 12, which already comes after the <code>'AD'</code> and <code>'D'∊</code> guards.</p>
+<div class="h_tag">
+<a href="#14-commit-hides-why-git-refused" id="14-commit-hides-why-git-refused" class="autoheader_anchor">
+<h3 data-id="14-Commit-hides-why-Git-refused">1.4 <code>Commit</code> hides why Git refused</h3>
+</a>
+</div>
+<p><code>Commit[40]</code> builds its error message from Git's stdout only. Hook rejections, gpg failures and <code>index.lock</code> errors arrive on stderr, which <code>RunGitCommand</code> returns in <code>msg</code>, so the user is told the command but not the reason. When <code>RunGitCommand</code> signals (128, “Author identity unknown”), lines 34 to 36 never run and the temporary message file stays in TEMP. Fix: include stderr in the message, and delete the file before asserting.</p>
+<div class="h_tag">
+<a href="#15-isgitproject-and-a-worktree-or-submodule" id="15-isgitproject-and-a-worktree-or-submodule" class="autoheader_anchor">
+<h3 data-id="15-IsGitProject-and-a-worktree-or-submodule">1.5 <code>IsGitProject</code> and a worktree or submodule</h3>
+</a>
+</div>
+<p><code>IsGitProject[6]</code> tests <code>F.IsDir path,'/.git'</code>, but in a linked worktree or a submodule <code>.git</code> is a file, so the result is 0. <code>GitProjects</code> and <code>Init[13]</code> inherit this, and <code>GetPathFromProject[20]</code> and <code>U.GetOpenProjects</code> make the same test. Fix: <code>⎕NEXISTS</code>, or ask <code>git rev-parse --is-inside-work-tree</code>.</p>
+<div class="h_tag">
+<a href="#16-addgitignore-and-an-acre-project" id="16-addgitignore-and-an-acre-project" class="autoheader_anchor">
+<h3 data-id="16-AddGitIgnore-and-an-acre-project">1.6 <code>AddGitIgnore</code> and an acre project</h3>
+</a>
+</div>
+<p><code>AddGitIgnore</code> reads <code>(⍎space).CiderConfig</code> whenever <code>space</code> is not empty, but <code>EstablishProject</code> also returns acre projects, which have no <code>CiderConfig</code>. Unconfirmed: no acre project was available to run it. Fix: test <code>9=(⍎space).⎕NC'CiderConfig'</code> first. Note that the LX now requires Cider anyway (see 3.1).</p>
+<div class="h_tag">
+<a href="#17-stashlistcontent-and-a-stash-that-does-not-exist" id="17-stashlistcontent-and-a-stash-that-does-not-exist" class="autoheader_anchor">
+<h3 data-id="17-StashListContent-and-a-stash-that-does-not-exist">1.7 <code>StashListContent</code> and a stash that does not exist</h3>
+</a>
+</div>
+<p>Lines 18 to 21 run <code>log -1 --format=%P stash@{n}</code> first, which fails for a missing stash with <code>fatal: ambiguous argument 'stash@{0}'</code> and is asserted at line 20. So the branch for “No stash entries found” at lines 27 and 28 can never run, and the user gets Git's raw message instead of an empty result.</p>
+<div class="h_tag">
+<a href="#18-stashlistcontent-on-a-subfolder" id="18-stashlistcontent-on-a-subfolder" class="autoheader_anchor">
+<h3 data-id="18-StashListContent-on-a-subfolder">1.8 <code>StashListContent</code> on a subfolder</h3>
+</a>
+</div>
+<p>Called with a subfolder such as <code>…/APLSource</code>, <code>EstablishProject</code> returns the subfolder as the path, and <code>StashListContent</code> puts it in front of Git's paths, which are relative to the root: the result was <code>…/APLSource\APLSource/PI.aplf</code>, with <code>APLSource</code> twice and mixed separators (<code>F.AddTrailingSep</code> adds <code>\</code> on Windows). <code>Test_Stash_012</code> locks this result in (see 4.1).</p>
+<div class="h_tag">
+<a href="#19-init" id="19-init" class="autoheader_anchor">
+<h3 data-id="19-Init">1.9 <code>Init</code></h3>
+</a>
+</div>
+<p><code>Init[12]</code> sets <code>path</code>, and declining at line 15 or 24 does not clear it, so the function returns the path although its comment (line 8) promises an empty vector. For a path that is not an open project, <code>space</code> is empty and the question at line 15 starts with an empty name: “ is already managed by Git; …”. “Init command files with RC=” (probably “fails”) appears three times (lines 17, 26, 35).</p>
+<div class="h_tag">
+<a href="#110-comparecommits-with-an-empty-first-hash" id="110-comparecommits-with-an-empty-first-hash" class="autoheader_anchor">
+<h3 data-id="110-CompareCommits-with-an-empty-first-hash">1.10 <code>CompareCommits</code> with an empty first hash (API only)</h3>
+</a>
+</div>
+<p>When exactly one item of <code>y</code> is empty, <code>CompareCommits[31-37]</code> takes <code>1⊃,y</code>, which is the empty one: <code>path G.CompareCommits '' 'fb81580'</code> signals “The length of the hashes must be 4 or more characters”. Three items with one empty also reach this branch, and three non-empty items give a LENGTH ERROR at line 42. The user command always passes two items, so only API users are affected. Fix: <code>⊃y~⊂''</code>.</p>
+<div class="h_tag">
+<a href="#111-diffbetweens-default" id="111-diffbetweens-default" class="autoheader_anchor">
+<h3 data-id="111-DiffBetweens-default">1.11 <code>DiffBetween</code>'s default</h3>
+</a>
+</div>
+<p><code>DiffBetween[9-10]</code> defaults to <code>'main' 'dev'</code>, which fails on a <code>master</code> project or one without <code>dev</code>. The only caller (<code>CompareCommits[57]</code>) always passes two hashes, and the function is not public, so the default is never used. Fix: drop it, or use <code>GetMainOrMaster</code>.</p>
+<div class="h_tag">
+<a href="#112-establishproject-compares-folders-case-sensitively" id="112-establishproject-compares-folders-case-sensitively" class="autoheader_anchor">
+<h3 data-id="112-EstablishProject-compares-folders-case-sensitively">1.12 <code>EstablishProject</code> compares folders case-sensitively</h3>
+</a>
+</div>
+<p>On Windows, <code>'c:/users/kai/projects/usercommands/aplgit2'</code> gives an empty namespace while that project is open (<code>EstablishProject[25]</code>). <code>AddGitIgnore</code> then leaves out the Tatin and Dist entries without a word.</p>
+<div class="h_tag">
+<a href="#113-opengitshell-fails-silently" id="113-opengitshell-fails-silently" class="autoheader_anchor">
+<h3 data-id="113-OpenGitShell-fails-silently">1.13 <code>]OpenGitShell</code> fails silently</h3>
+</a>
+</div>
+<p><code>UC/OpenGitShell[4-5]</code> discards <code>success</code>, so when no Git Bash or terminal is found the user gets an empty result and no message. On Linux, <code>OpenGitShell[24]</code> runs <code>command -v a b c d e</code>, which exits with 1 when none of the five exists, and <code>⎕SH</code> signals on a non-zero exit there, where the comment promises 0. The Linux part is unconfirmed: it was read, not run on Linux.</p>
+<div class="h_tag">
+<a href="#114-the-⎕sh-path" id="114-the-⎕sh-path" class="autoheader_anchor">
+<h3 data-id="114-The-⎕SH-path">1.14 The <code>⎕SH</code> path (Linux and macOS without a usable .NET)</h3>
+</a>
+</div>
+<p>All confirmed by reading only, since Windows <code>⎕SH</code> does not signal on a non-zero exit.</p>
+<ul>
+<li><code>RunProcess[92-105]</code>: when <code>⎕SH</code> signals, <code>StdErr</code> is set from <code>⎕DMX.Message</code>, and the file that <code>2&gt;</code> wrote is deleted unread. So Git's own text is lost, “Who are you?” in <code>RunGitCommand[11]</code> never fires, and every exit code other than 127 and 128 becomes 1. Fix: read the file into <code>StdErr</code> first.</li>
+<li><code>U.QuotePath</code> and <code>RunGitCommand</code>'s <code>-C "path"</code> use double quotes, inside which <code>sh</code> still expands <code>$</code>, backticks and <code>\</code> (checked with <code>sh -c</code>). <code>QuotePath</code>'s comment promises the opposite. <code>⍵~'"'</code> also removes quotes inside a name, so <code>a"b</code> becomes <code>ab</code>. Fix: single quotes on non-Windows, and strip only an enclosing pair.</li>
+<li><code>StashPush[21]</code> puts <code>-m "…"</code> on the command line, so the shell expands <code>$</code> and backticks in the message. <code>Commit</code> and <code>Squash</code> moved to <code>-F</code> for exactly this reason; <code>StashPush</code> also strips double quotes from the message (<code>parms.msg~'"'</code>).</li>
+</ul>
+<p>Unconfirmed on the same path: <code>RunProcess[107]</code> may decode UTF-8 twice, if <code>⎕SH</code> already returns characters (settle with <code>⎕UCS⊃⎕SH'printf "\342\210\206"'</code> on Linux); <code>RunProcess[51]</code> matches only the Windows wording of “file not found”, so on Linux with .NET a missing <code>git</code> would probably be signalled as a .NET error rather than rc 127; <code>RunProcess[41]</code> redirects stdin and never closes it, so a Git that prompts for credentials might hang.</p>
+<div class="h_tag">
+<a href="#115-restore-and-a-file-named-like-a-rename" id="115-restore-and-a-file-named-like-a-rename" class="autoheader_anchor">
+<h3 data-id="115-Restore-and-a-file-named-like-a-rename">1.15 <code>Restore</code> and a file named like a rename</h3>
+</a>
+</div>
+<p><code>Status[42]</code> joins the two paths of a rename into the text <code>old -&gt; new</code>, and <code>Restore[10]</code> splits it again with <code>HandleRenames</code>. A file that was not renamed but is called <code>a -&gt; b.aplf</code> (legal on Linux and macOS) becomes <code>b.aplf</code>. Fix: let <code>Status</code> keep the pair available rather than have callers parse it back.</p>
+<div class="h_tag">
+<a href="#116-initializeproject-ignores-ciders-batch-mode" id="116-initializeproject-ignores-ciders-batch-mode" class="autoheader_anchor">
+<h3 data-id="116-InitializeProject-ignores-Ciders-batch-mode">1.16 <code>InitializeProject</code> ignores Cider's batch mode</h3>
+</a>
+</div>
+<p><code>InitializeProject[5]</code> has <code>⍝:AndIf ~parms.batch</code> commented out, and <code>parms</code> does not exist in a monadic function. Cider 0.55.0 passes <code>parms</code> only to a dyadic or ambivalent init function (<code>ExecProjectFunction_</code>). So opening the project with <code>batch←1</code> still asks “Set DEVELOPMENT←1 …?”. Fix: <code>{parms}InitializeProject config</code> and test <code>parms.batch</code>. The function has no leading comments either.</p>
+<div class="h_tag">
+<a href="#117-fetchheader" id="117-fetchheader" class="autoheader_anchor">
+<h3 data-id="117-FetchHeader">1.17 <code>FetchHeader</code></h3>
+</a>
+</div>
+<ul>
+<li><code>'f'FetchHeader,⊂'r←x Foo(a b)'</code> returns <code>x</code>: line 26 cuts at <code>(</code>, leaving <code>x Foo</code>, and the branch for a single blank (line 32) takes the first word.</li>
+<li><code>'o'FetchHeader'Op←{' …</code> returns <code>{</code>: dfn operators are not handled.</li>
+<li>Line 3 says leading blank lines are removed, but <code>'f'FetchHeader'' 'r←Foo y'</code> returns <code>''</code>.</li>
+<li>The comments on lines 21 and 22 are swapped.</li>
+<li>Nothing except <code>Test_Misc_100</code> calls it (see 5.1).</li>
+</ul>
+<div class="h_tag">
+<a href="#118-smaller-ones" id="118-smaller-ones" class="autoheader_anchor">
+<h3 data-id="118-Smaller-ones">1.18 Smaller ones</h3>
+</a>
+</div>
+<ul>
+<li>The Squash fallback to History (<code>Squash[63]</code>, <code>:ElseIf 0&lt;|⎕NC⊂historyPath</code>) is taken only when <code>⎕NC</code> gives <code>¯1</code>, that is when <code>space</code> is empty and <code>historyPath</code> is <code>'..History'</code>. It then relies on <code>:Trap 0</code> around a bare <code>180⌶</code>, which breaks two conventions (no cover function, no specific error numbers). <code>Squash[42]</code> <code>:If 0&lt;≢commits</code> is always true after the assertion before it.</li>
+<li><code>GetPathFromProject</code> with a project that is not open says “Not a Git-managed folder: ” with an empty path instead of saying the project is not open.</li>
+<li><code>LatestRelease[4]</code> asserts “Windows only”, but GitHubAPIv3 2.1.1 has no OS-specific code, and <code>ListIssues</code> has no such restriction. Both trap with <code>:Trap 0</code>.</li>
+<li><code>ListBranches[9]</code> accepts the scalar <code>'a'</code> but rejects <code>,'a'</code>.</li>
+<li><code>StashPush[8]</code> uses <code>326=⎕DR y</code>, which an enclosed path satisfies too; <code>9=⎕NC'y'</code> is exact.</li>
+<li>After <code>more U.Assert 0=rc</code>, the test <code>'fatal:'{⍺≢(≢⍺)↑⍵}more</code> can never fire (<code>StashList[11]</code>, <code>StashListContent[21]</code> and <code>[31]</code>, <code>Status[24]</code>).</li>
+<li><code>U.FormatLog</code> pads an empty subject with blanks, while <code>ListSquashCandidates</code> parses the same format with <code>A.Split</code> and gets <code>''</code>. Lines 2 to 5 of <code>FormatLog</code> join “multi-line messages”, but with <code>%s</code> no line ever lacks <code>⍙</code>.</li>
+<li><code>U.NormalizeFolder</code> keeps the trailing separator of a two-character path: <code>'a/'</code> stays <code>'a/'</code>, against its “no trailing separator” contract. Fix: test <code>1&lt;≢folder</code> and drop every trailing slash.</li>
+<li><code>U.RunGitCommand[18-19]</code> makes up <code>msg</code> (<code>command,' =&gt; ',path</code>) when Git succeeded with nothing on stderr. No caller read so far depends on it, but it is undocumented, and the function has no leading comments at all.</li>
+<li><code>]Squash 3.5</code> and <code>]Squash 2026-01-01</code> are routed past project detection, and <code>UC.Squash[5]</code> reads <code>_2</code>, which is 0, so both silently mean “let me choose”.</li>
+<li><code>]CompareVersions obj abc</code>: <code>A.ToNum'abc'</code> is empty, so <code>UC/CompareVersions[21]</code> <code>:ElseIf 10000000&lt;⍬</code> probably signals instead of giving a message. Unconfirmed.</li>
+<li><code>U.UnquotePath</code> does not decode Git's C escapes: <code>'"a\tb"'</code> gives <code>a\tb</code>. That matters only for control characters in file names.</li>
+<li><code>IdentifyObject[30]</code> cuts the absolute path by <code>≢path</code>, where <code>path</code> comes from <code>git rev-parse --show-toplevel</code>. With a symlinked or <code>subst</code> path the two can differ. Unconfirmed.</li>
+<li>With a non-English Git locale, the tests for English text break: “ambiguous argument” in <code>GetLastCommit[6]</code>, “No stash entries found” in <code>StashListContent[27]</code>, “nothing to commit” in <code>UC.Commit</code>, and the English strings in <code>ChangeLog[13]</code> and <code>Commit[37]</code>. Git for Windows printed English even with <code>LANG=de_DE.UTF-8</code>, so this is unconfirmed; settle it on Linux, and consider passing <code>LC_ALL=C</code> in <code>RunGitCommand</code>.</li>
+</ul>
+<div class="h_tag">
+<a href="#2-help-readme-and-leading-comments-that-contradict-the-code" id="2-help-readme-and-leading-comments-that-contradict-the-code" class="autoheader_anchor">
+<h2 data-id="2-Help-README-and-leading-comments-that-contradict-the-code">2. Help, README and leading comments that contradict the code</h2>
+</a>
+</div>
+<div class="h_tag">
+<a href="#21-help-files" id="21-help-files" class="autoheader_anchor">
+<h3 data-id="21-Help-files">2.1 Help files</h3>
+</a>
+</div>
+<ul>
+<li><code>CompareVersions.apla:12-13</code> says YYYYMMDD means “all hashes up to and including the given date”. <code>UC/CompareVersions[34]</code> keeps the commits dated on or after it.</li>
+<li>The <code>Desc:</code> of <code>UC.Diff</code> (and so both command tables) and <code>README.md:82</code> say the command lists changed files; it returns the patch. <code>Diff.apla</code> (“Returns a diff”) is right.</li>
+<li><code>StashList.apla:9-10</code>, <code>StashListContent.apla:7-8</code> and <code>StashPush.apla:18-19</code> say that answering “no” to “Act on the current directory?” throws an error. <code>GetSpaceAndFolder[30]</code> returns a message, which <code>Run</code> passes back. For <code>]StashListContent</code> without an argument and <code>]StashPush ?</code> the question is never asked.</li>
+<li><code>StashPush.apla:24-25</code> says <code>-u</code> influences the default of the question “Include untracked files?”, which does not exist. Without <code>-u</code> untracked files are left out of the selection. Since 2026-12-09 <code>]StashPush</code> without “?” stashes everything, and “?” refuses a staged rename; the help should say both.</li>
+<li><code>UC/StashPush[1]</code> says “Stashes all files in the working area”. <code>UC/StashPush[11-13]</code> (<code>:ElseIf ' '=1↑0⍴Args._1</code>) cannot be reached, because <code>Run</code> always sets <code>Args._2</code> to a nested vector. With Parse <code>999s</code>, arguments after the second are ignored.</li>
+<li><code>Log.apla:2</code> says the log is shown “with ⎕ED”; it is returned.</li>
+<li><code>Commit.apla:10</code> says “Since 1.3.0 quotes … are allowed”; History puts <code>-F</code> in 1.2.0.</li>
+<li><code>ChangeLog.apla:7</code> says the date is “strict ISO 8601”; <code>--date=short</code> gives <code>YYYY-MM-DD</code>. Typo “Commiter's”.</li>
+<li><code>Status.apla:16-17</code>: <code>-verbose</code> returns a one-column matrix rather than printing, and <code>-view</code> returns <code>''</code> rather than <code>⍬</code>.</li>
+<li><code>OpenGitShell.apla:2-3</code> says no argument means the current directory; it means the open project, and asks before falling back to the current directory.</li>
+<li>Help level 0 prints the raw Parse string as the syntax line, for example <code>]APLGit2.Squash 2s -m=</code>.</li>
+<li><code>]Version -???</code> prints the paragraph about project options, which does not apply to <code>Version</code> (<code>Help[41-42]</code>).</li>
+</ul>
+<div class="h_tag">
+<a href="#22-readme" id="22-readme" class="autoheader_anchor">
+<h3 data-id="22-README">2.2 README</h3>
+</a>
+</div>
+<ul>
+<li>Lines 43, 48 and 54, and <code>UC/help/ProjectOptions1.apla:2-4</code>, say Cider is not required and acre works the same way. The LX now refuses to load without Cider (see 3.1).</li>
+<li>Line 30 says all functions are available in the API, while line 96 lists <code>]Restore</code>, which is not.</li>
+<li>Line 32 says <code>]Commit</code> offers <code>git add .</code>; the code runs <code>add -A</code>.</li>
+<li>Line 106 says <code>]Status</code> reports the current branch; it does only with <code>-verbose</code>.</li>
+</ul>
+<div class="h_tag">
+<a href="#23-history-200" id="23-history-200" class="autoheader_anchor">
+<h3 data-id="23-History-200">2.3 History, 2.0.0</h3>
+</a>
+</div>
+<ul>
+<li>The Cider requirement is stated twice (the line “APLGit2 now needs at least Cider 0.55.0, therefore LX checks for it. ”, which also has a trailing blank, and the end of the #21 entry), and is not listed under “Breaking changes”, although an acre-only user can no longer use APLGit2.</li>
+<li>The two <code>]Restore</code> entries lack the “Bug fix:” label, and the second does not say what happens now.</li>
+</ul>
+<div class="h_tag">
+<a href="#24-leading-comments" id="24-leading-comments" class="autoheader_anchor">
+<h3 data-id="24-Leading-comments">2.4 Leading comments</h3>
+</a>
+</div>
+<ul>
+<li><code>Status</code>: line 9 says “a matrix with 3 columns” and lists four; lines 10 and 11 say “one of ADM”, but Git also reports <code>R</code>, <code>C</code>, <code>U</code>, <code>?</code>, <code>T</code> and blank; line 14 spells <code>noAPLnames</code>, the variable is <code>noAplNames</code>; “th WS”.</li>
+<li><code>CompareCommits</code>: line 2 says an empty <code>⍵</code> compares with “the checkout commit”; it compares HEAD with HEAD~1 on main or master, and with the merge-base elsewhere. Line 7 says it returns two items; it returns four. Typo “ingored”.</li>
+<li><code>CompareCommits_</code>: line 2 says “Suppress copies and renames”, but renames are compared (as <code>M</code>); what it suppresses is C, T and U.</li>
+<li><code>Log</code> documents only <code>since</code> and <code>verbose</code>; <code>branch</code>, <code>max</code>, <code>name</code> and <code>commit</code> are missing. <code>commit</code> returns the commits newer than the given one (<code>Log[62-68]</code>), and nothing says so. Typo <code>'YYY-MM-DD'</code> (line 11).</li>
+<li><code>Squash</code> uses a single <code>\</code> at the end of its comment lines where every other function uses <code>\\</code>, so the row <code>Methods</code> shows for it ends in a stray <code>\</code>. Line 17 says it returns 0 “in case the user quit”, but declining the main/master question signals “Cancelled by user”.</li>
+<li><code>ChangeLog[5]</code> says “strict ISO 8601”.</li>
+<li><code>Commit[5]</code> says <code>y</code> “must come with a second” Boolean (and the sentence is unfinished); the second item is optional. It does not say that a message given with amend replaces the old one.</li>
+<li><code>AddGitAttributes[4]</code> promises a message but returns <code>⍬</code> when the user declines the first question.</li>
+<li><code>AddGitIgnore</code> reports “created” after the user chose Replace, and its header never says what <code>y</code> is or what is returned.</li>
+<li><code>EstablishProject[6]</code>: “effect” for “affect”. <code>ADOC_Doc</code>: “# APGit2”, “an exceptions”.</li>
+<li><code>U.QuotePath</code>: see 1.14. <code>U.GetOpenProjects[4-5]</code> describes what <code>SelectProject</code> needs rather than what it does itself.</li>
+<li><code>Admin.InjectListOfObjectsIntoUserCommandScript</code> has no leading comments, and <code>Make</code> does not document <code>flag</code>.</li>
+<li>Typos: “uncommited” (<code>IsDirty</code>, <code>Status</code>), “qualfied” (<code>ListBranches</code>, <code>StashList</code>, <code>Status</code>), “udated_at” and “senstitive” (<code>ListIssues</code>), “create” for “created” (<code>StashPush[4]</code>), “seperator” (<code>GetLogFormat[4]</code>), “ridden us of” (<code>FormatLog[6]</code>), “UseShellEexecute” (<code>RunProcess[3]</code>).</li>
+</ul>
+<div class="h_tag">
+<a href="#3-decisions-that-are-yours" id="3-decisions-that-are-yours" class="autoheader_anchor">
+<h2 data-id="3-Decisions-that-are-yours">3. Decisions that are yours</h2>
+</a>
+</div>
+<div class="h_tag">
+<a href="#31-cider-as-a-requirement" id="31-cider-as-a-requirement" class="autoheader_anchor">
+<h3 data-id="31-Cider-as-a-requirement">3.1 Cider as a requirement</h3>
+</a>
+</div>
+<p><code>InitializeGitUserCommand</code> asserts <code>9=⎕SE.⎕NC'Cider'</code>, so in a session without Cider every <code>]APLGit2.*</code> command signals “Cider is required but not available”. Either soften the check, or update the README, <code>ProjectOptions1.apla</code> and History (as a breaking change). <code>UC.GetSpaceAndFolder[30]</code> <code>(9=⎕SE.⎕NC'Cider')/…</code> is now always true.</p>
+<div class="h_tag">
+<a href="#32-functions-without-a-caller" id="32-functions-without-a-caller" class="autoheader_anchor">
+<h3 data-id="32-Functions-without-a-caller">3.2 Functions without a caller</h3>
+</a>
+</div>
+<p><code>LatestRelease</code>, <code>ListIssues</code> and <code>LogForBranch</code> are called only by tests (<code>ListIssues</code> not even by one: it is in neither <code>Public</code> nor <code>UC</code>). <code>GetTagOfLatestRelease</code> was their last caller. Removing <code>LatestRelease</code> and <code>ListIssues</code> would remove GitHubAPIv3, and with it HttpCommand and OS, from the dependencies. <code>Branch</code> (a synonym of <code>ListBranches</code>), <code>DiffBranches</code> and <code>FetchHeader</code> are in neither <code>Public</code> nor <code>UC</code> and are called only by <code>Test_API_001</code>, <code>Test_API_020</code> and <code>Test_Misc_100</code>. Publish or remove.</p>
+<div class="h_tag">
+<a href="#33-which-code-the-user-command-tests-run" id="33-which-code-the-user-command-tests-run" class="autoheader_anchor">
+<h3 data-id="33-Which-code-the-user-command-tests-run">3.3 Which code the user-command tests run</h3>
+</a>
+</div>
+<p>In batch, <code>Initial[30]</code> erases <code>DEVELOPMENT</code>, and interactively the default answer (Enter) picks <code>⎕SE</code>. Either way every <code>Test_UC</code> runs the installed package, and only two <code>⎕←</code> lines in the session say so. So a fix in the source passes the <code>Test_UC</code> tests only after Make and a reinstall; that is what happened with <code>Test_UC_120</code> on 2026-12-09. Options: print <code>⎕SE.UCMD'APLGit2.Version'</code>, assert in batch that <code>⎕SE.APLGit2.Version≡G.Version</code>, or default to <code>DEVELOPMENT←1</code>. <code>Initial[38]</code> also keeps its own copy of the rule in <code>UC.GetRefToAPLGit2</code> (without the <code>9=#.⎕NC'APLGit2.APLGit2'</code> part), and the question at line 32 (“Run code in ⎕SE when a user command (rather than #.APLGit2) ?”) is hard to parse.</p>
+<p>The fixes made to <code>APLGit2_uc.dyalog</code> on 2026-12-09 (<code>]StashPush</code>) take effect only after Make and a reinstall for the same reason: the uc script is always the installed one.</p>
+<div class="h_tag">
+<a href="#34-createstashpushparms-is-not-in-the-api" id="34-createstashpushparms-is-not-in-the-api" class="autoheader_anchor">
+<h3 data-id="34-CreateStashPushParms-is-not-in-the-API">3.4 <code>CreateStashPushParms</code> is not in the API</h3>
+</a>
+</div>
+<p><code>StashPush</code>'s documentation sends API users to it, but it is in neither <code>Public</code> nor <code>API</code>, so an API user has to build the namespace by hand with all four variables, or line 18 gives a VALUE ERROR.</p>
+<div class="h_tag">
+<a href="#4-tests" id="4-tests" class="autoheader_anchor">
+<h2 data-id="4-Tests">4. Tests</h2>
+</a>
+</div>
+<div class="h_tag">
+<a href="#41-tests-that-cannot-fail-or-check-the-wrong-thing" id="41-tests-that-cannot-fail-or-check-the-wrong-thing" class="autoheader_anchor">
+<h3 data-id="41-Tests-that-cannot-fail-or-check-the-wrong-thing">4.1 Tests that cannot fail, or check the wrong thing</h3>
+</a>
+</div>
+<ul>
+<li><code>Test_UC_200</code> loops over <code>Public</code> (API functions) rather than the user commands. Six names are not commands, and they pass because SALT's answer “No commands or groups match ]aplgit2.currentbranch …” contains the searched string. <code>]Restore -?</code> is never tried. Fix: iterate over <code>G.UC.List ⍬</code> and check for text only real help contains.</li>
+<li><code>Test_ZZZ_998[20]</code> uses <code>report←</code> where <code>[12]</code> used <code>report,←</code>, so the CHECK hits are thrown away, and the report is printed only inside the TODO branch.</li>
+<li><code>Test_API_172</code> sets neither <code>R←T._Failed</code> nor <code>⎕TRAP</code>, so a failing <code>PassesIf</code> leaves <code>R</code> undefined. Its input <code>'1999-10-20 09:08:07'</code> is already the output format, so an identity function passes; GitHub's <code>…T…Z</code> is never tested.</li>
+<li><code>Test_API_160</code> checks only that <code>Commit</code> returned two non-empty lines, which “nothing to commit” also does.</li>
+<li><code>Test_Misc_001</code> checks only in the <code>:Else</code> branch of its traps, so it passes if <code>U.Assert</code> signals nothing.</li>
+<li><code>Test_UC_015[29]</code> compares the number of squashed commits with the number the fixture had before; both happen to be 3.</li>
+<li><code>Test_Misc_009</code> repeats the implementation of <code>U.IsNetCore</code> (<code>1 1≡2↑2250⌶0</code>) and cannot fail; it also calls the I-beam inline.</li>
+<li><code>Test_Stash_012</code> expects the wrong path of 1.8, and its comment on line 16 gives a wrong reason for the empty APL names (the files are no longer on disk).</li>
+<li><code>Test_API_037[22]</code> demands only fewer rows where exactly 1 is right; <code>Test_API_101</code> and <code>102</code> check only <code>0&lt;≢</code>.</li>
+<li><code>Test_UC_006[24]</code> never checks <code>result3</code>.</li>
+<li><code>Test_UC_110[18]</code> returns <code>_NoBatchTest</code> when the user declines; Tester2 5.0.0 has <code>_SkippedByUser</code>.</li>
+</ul>
+<div class="h_tag">
+<a href="#42-tests-that-leave-state-behind" id="42-tests-that-leave-state-behind" class="autoheader_anchor">
+<h3 data-id="42-Tests-that-leave-state-behind">4.2 Tests that leave state behind</h3>
+</a>
+</div>
+<ul>
+<li><code>Test_API_021[50]</code> uses <code>RmDir</code> on a repository with commits, which cannot delete <code>.git</code>'s read-only files (<code>1 19 FILE ACCESS ERROR</code>), and discards the result. Every run leaves a folder <code>APLGit2-Test_API_021_*</code> in TEMP; three were there on 2026-12-09. <code>Test_UC_110[43]</code> does the same (unconfirmed whether it fails). Fix: <code>RmDirByForce</code> with an assertion.</li>
+<li><code>Test_API_020[17]</code>, <code>Test_UC_004[20-21]</code> and <code>Test_UC_110[34]</code> use <code>→T.PassesIf</code>, which returns 0 on failure and so skips <code>∆TidyUp</code>. <code>Test_API_020</code> then leaves <code>#.CommTools</code> open; <code>Test_UC_004</code> leaves automation in CommTools, and the next <code>AddAutomation</code> for the same ID asks “overwrite?”, which stops a batch run. Fix: <code>→T.GoToTidyUp</code>.</li>
+<li><code>Test_Stash_003</code>, <code>Test_UC∆Stash1_003</code> and <code>Test_UC∆Stash2_003</code> do not clear the stash in their tidy-up, so a failure between push and pop also fails <code>Test_Stash_011</code> and <code>Test_UC∆Stash1_011</code>.</li>
+<li><code>Test_Stash_012</code> and <code>_013</code> work in the shared <code>#.Proj_1</code> although <code>Initial_Stash</code> creates <code>∆StashDir</code> for that purpose; each <code>StashPush</code> sweeps up everything pending in <code>∆Folder1</code>. <code>_013</code> re-fixes <code>#.Proj_1.WhoAmI</code> with an extra comment, then stashes the file and clears the stash; with <code>watch:"ns"</code> the workspace keeps the comment while the file reverts.</li>
+<li><code>Test_UC∆Stash2_001</code> never writes <code>file_1.txt</code>, so its first stash takes the untracked <code>cider.config</code> that <code>CreateProject</code> left behind, and the <code>clear</code> deletes it for good. <code>Test_UC∆Stash2_003[17]</code> depends on that.</li>
+<li><code>Test_UC∆Stash1_030[38]</code> deletes <code>'file_2.txt '</code> with a trailing blank.</li>
+<li><code>Cleanup_Stash[4]</code> and <code>Cleanup_UC∆Stash1[4]</code> expunge <code>∆StashDir</code> only inside the <code>IsDir</code> branch.</li>
+<li><code>Test_API_141[13]</code> uses <code>Assert</code> rather than <code>GoToTidyUp</code>, so a failure leaves automation behind; its comment “the user did not enter 2” is stale.</li>
+<li><code>Test_API_005[8]</code> calls <code>∆ModifyCounter ∆Folder1</code> for no stated reason and leaves an untracked <code>Counter.aplf</code>, which <code>Test_API_160</code> then commits.</li>
+<li>Unconfirmed: two <code>APLGit2-CompareVersions_*</code> folders were left in TEMP on 2026-12-09; their origin is not known.</li>
+</ul>
+<div class="h_tag">
+<a href="#43-tests-that-depend-on-the-order-they-run-in" id="43-tests-that-depend-on-the-order-they-run-in" class="autoheader_anchor">
+<h3 data-id="43-Tests-that-depend-on-the-order-they-run-in">4.3 Tests that depend on the order they run in</h3>
+</a>
+</div>
+<ul>
+<li><code>Test_API_002</code> expects <code>Status ∆Folder1</code> to be exactly one row; it passes only because Tester2 sorts by name.</li>
+<li><code>Test_UC_014[13]</code> expects exactly 5 commits in <code>∆Folder1</code>: 2 from <code>Initial</code>, 2 from <code>Test_API_160</code>, 1 from <code>Test_UC_004</code>.</li>
+<li><code>Test_Stash_012</code> and <code>_013</code> need <code>Test_API_160</code> to have committed the staged change <code>Initial[61-62]</code> leaves in <code>Proj_1</code>.</li>
+<li><code>Test_UC_006</code> expects a diff in <code>Proj_3</code> after <code>Test_UC_004[37]</code> has committed there.</li>
+<li>Unconfirmed: <code>Test_UC_002</code> and <code>Test_UC_020</code> to <code>022</code> pick project 1 of whatever <code>GetOpenProjects</code> lists; a user project without <code>main</code> listed first would fail <code>Test_UC_022</code>.</li>
+</ul>
+<div class="h_tag">
+<a href="#44-not-covered" id="44-not-covered" class="autoheader_anchor">
+<h3 data-id="44-Not-covered">4.4 Not covered</h3>
+</a>
+</div>
+<ul>
+<li>No <code>Test_UC</code> for <code>]AddGitIgnore</code>, <code>]Restore</code> or <code>]Version</code> (the command <code>CLAUDE.md</code> describes as once silently broken). <code>]CompareCommits</code> and <code>]OpenGitShell</code> are covered only by tests that skip themselves in batch, <code>]StashListContent -noAPLnames</code> only on directories.</li>
+<li><code>IsDirty</code> returning 1 is never checked, so an <code>IsDirty</code> that always returned 0 would pass the whole suite, and <code>Squash</code>'s guard depends on it.</li>
+<li><code>GetLastCommit</code> with a branch, and its “Branch is unknown” path; <code>Init</code> without quiet.</li>
+<li>Only 3 of the 28 API covers are ever called through <code>G.API</code>, and <code>Test_API_180</code> checks only their nameclass.</li>
+<li><code>Test_AAA_001</code> compares <code>UC.List</code> with its injected copy but not with the <code>Desc:</code>, <code>Parse:</code> and <code>Project:</code> comments, so a changed <code>Parse:</code> line without Make passes; it skips the injected <code>MinimumVersionOfDyalog</code> line too. Fix: compare <code>##.Admin.GetCommandTable</code> with <code>↑(G.UC.List ⍬).(Name Parse _Project Desc)</code>.</li>
+<li><code>Test_API_142</code> (manual, ⎕ED) could run in batch with the <code>AskForText 'NoOfSquashsComment@'</code> automation <code>Test_UC_121</code> uses.</li>
+<li><code>Test_API_148</code> needs a network and has no guard, so offline it errors rather than returning <code>_NotApplicable</code>.</li>
+</ul>
+<div class="h_tag">
+<a href="#45-comments-in-tests" id="45-comments-in-tests" class="autoheader_anchor">
+<h3 data-id="45-Comments-in-tests">4.5 Comments in tests</h3>
+</a>
+</div>
+<p>About 30 first comment lines break the rule (one complete sentence, no Markdown):</p>
+<ul>
+<li>Cut off mid-sentence: <code>Test_API_024</code>, <code>025</code>, <code>026</code>, <code>028</code>, <code>030</code>, <code>031</code>, <code>032</code>, <code>033</code>, <code>035</code>, <code>036</code>, <code>039</code>, <code>040</code>, <code>132</code>, <code>133</code>; <code>153</code> runs into line 2; <code>Test_AAA_001</code>, <code>Test_UC_031</code>, <code>Test_Misc_012</code>.</li>
+<li>Markdown: <code>Test_API_028</code> and <code>Test_AAA_001</code> (backticks); <code>Test_API_021</code> ends in <code>\\</code>.</li>
+<li>“Runs ”X“” without a full stop and without saying what is checked: <code>Test_API_001</code> to <code>014</code>, <code>016</code> to <code>018</code>, <code>022</code>, <code>023</code>, <code>100</code> to <code>102</code>, <code>140</code> to <code>144</code>, <code>151</code>, <code>160</code> to <code>162</code>, <code>170</code>, <code>171</code>, <code>174</code>, and many <code>Test_UC</code> tests.</li>
+<li>Wrong: <code>Test_API_020</code> says “Runs Diff” but tests <code>DiffBranches</code>; <code>Test_API_173</code> says “Runs BeautifyDateTime” but tests <code>IsGitInstalled</code>; <code>Test_API_148</code> says “ListIssues on ”main“ with negative confirmation”; <code>Test_UC_009</code> repeats <code>Test_UC_008</code>'s line; <code>Test_UC_020</code> to <code>022</code> name “]GetLastCommitHash”; <code>Test_UC_101</code> says “Runs all user commands” (it runs 10 of 23); <code>Test_API_100</code> refers to a “Test_ZZZ_900” that never existed.</li>
+<li>Imperative, and “AddGitignore”: <code>Test_API_152</code>, <code>153</code>. Typos: “squased” (<code>141</code>, <code>142</code>), “positiv” and “APL2Git” (<code>143</code>), “everwhere” (<code>100</code>).</li>
+<li>Other comments: <code>Test_API_161[13]</code> “Without confirmation an error must be thrown” (copied from <code>162</code>), <code>[16]</code> “One less than before” where it checks one more, and no <code>⍝Done</code>. <code>Initial[1-5]</code> says “two namespaces” and “two Cider projects”; it builds three and opens a fourth. <code>Prepare[1]</code> ends mid-sentence, and “is creates” (line 4). <code>∆UCMD</code> has no leading comment.</li>
+</ul>
+<div class="h_tag">
+<a href="#46-style-in-tests" id="46-style-in-tests" class="autoheader_anchor">
+<h3 data-id="46-Style-in-tests">4.6 Style in tests</h3>
+</a>
+</div>
+<ul>
+<li><code>Test_UC_005[10]</code> assigns <code>buff</code> without localising it, so it lands in <code>TestCases</code>.</li>
+<li>In <code>Test_API_001</code>, <code>029</code>, <code>035</code>, <code>144</code>, <code>160</code> and <code>162</code>, <code>→T.FailsIf 1</code> or <code>→T.GoToTidyUp 1</code> sits inside <code>:Trap 0</code>, so with <code>stopFlag</code> set the 999 is caught and the stop happens a line later.</li>
+<li>The three guards “fixture must be clean” (<code>Test_API_015[9]</code>, <code>042[12]</code>, <code>133[16]</code>) are bare <code>→0</code>, which records no line number.</li>
+<li><code>##.APLGit2</code> and <code>G</code> are mixed for the same namespace (<code>Test_API_016</code> to <code>018</code>, <code>141</code>, <code>142</code>, <code>148</code>); <code>Test_API_140</code> uses “First test commit” three times.</li>
+<li>Unused locals: <code>was</code> (<code>Initial</code>, <code>Test_UC_120</code>, <code>121</code>), <code>dir2</code> (<code>Initial_Stash</code>, <code>Initial_UC∆Stash1</code>), <code>msg2</code> (<code>∆Initialize</code>), <code>ask answer options</code> (<code>Prepare</code>), <code>ref</code> (<code>Test_UC_001</code>), <code>rc msg</code> (<code>Cleanup</code>, <code>Test_Stash_012</code>, <code>013</code>), <code>msg</code> (the <code>UC∆Stash2</code> tests).</li>
+<li><code>Cleanup</code> erases <code>A</code> and <code>F</code> but not <code>G</code> or <code>APLGit2</code>. <code>Test_Misc_100</code> has two pairs of identical lines (15/16, 36/37). <code>Test_Stash_011[13]</code> and <code>[17]</code> and <code>Initial_UC∆Stash2[13]</code> leave a result on display. <code>Test_Misc_004[5]</code> is not indented.</li>
+<li><code>∆Initialize[9]</code> matches the old wording “warning: LF will be replaced by CRLF”; current Git says “warning: in the working copy of '…', LF will be replaced…”. The branch runs only when rc≠0, so it is effectively dead.</li>
+</ul>
+<div class="h_tag">
+<a href="#5-dead-code-and-duplication" id="5-dead-code-and-duplication" class="autoheader_anchor">
+<h2 data-id="5-Dead-code-and-duplication">5. Dead code and duplication</h2>
+</a>
+</div>
+<div class="h_tag">
+<a href="#51-dead-or-unused" id="51-dead-or-unused" class="autoheader_anchor">
+<h3 data-id="51-Dead-or-unused">5.1 Dead or unused</h3>
+</a>
+</div>
+<ul>
+<li>From the 2026-09 review, still true: <code>UC.AddTitles</code> and <code>UC.AddSlash</code> (no caller; <code>UC.AddSlash</code> duplicates <code>U.AddSlash</code>); <code>U.MassageMsg</code> (no caller, and its comment about quotes is wrong); the three unused parameters of <code>CompareCommits_</code> (<code>branch1</code>, <code>branch2</code>, <code>currentBranch</code>); unused locals in <code>Status</code> (<code>short</code>, <code>aplNames</code>), <code>StashPush</code> (<code>msg</code>, and <code>folder</code> too), <code>LogForBranch</code>, <code>StashList</code>, <code>OpenGitShell</code> (<code>space</code>), <code>Diff</code> (<code>path</code>, <code>short</code>, <code>buff</code>), <code>CurrentBranch</code> (gone with its rewrite on 2026-12-09), <code>GitProjects</code> (<code>l</code>), <code>Commit</code> (<code>project</code>, and <code>space</code>), <code>U.GetNumberOfCommits</code> (<code>flag</code>, <code>b</code>), <code>UC.StashListContent</code> (<code>n</code>), <code>UC.AddGitIgnore</code> (<code>args</code>); <code>UC.Commit[35]</code> computes <code>currentBranch</code> and never reads it. <code>UC.GetChangeLog</code> is gone.</li>
+<li>New: <code>ChangeLog</code> declares <code>project</code>, <code>space</code>, <code>allProjects</code> and <code>bool</code> and uses none; <code>IsGitProject</code> localises <code>list</code>; <code>GetMostRecentAncestor</code>'s <code>space</code> is never read; <code>IdentifyObject[29]</code> assigns <code>space</code>, which nothing reads; <code>GetLogFormat</code> localises <code>TAB</code>.</li>
+<li><code>U.GetGitAttributes</code> is called only by tests and <code>∆Initialize</code>; <code>AddGitAttributes</code> writes a different list inline, so the tests check, and the fixture uses, content no user gets. <code>U.GetValidFileExtensions</code> is called only by <code>Test_Misc_008</code>, duplicates <code>ListOfDyalogFilesExtensions</code>, contains <code>'array'</code> and lacks <code>apla</code>. <code>U.IsNetCore</code> is called only by <code>Test_Misc_009</code>.</li>
+<li><code>CompareCommits_[42-46]</code>: <code>CompareCommits[65]</code> already filters the list to <code>ListOfDyalogFilesExtensions</code>, so the <code>:Else</code> branch cannot run, and <code>header</code> (line 44) is never read. Line 5 lower-cases the extension, but <code>CompareCommits[65]</code> compares case-sensitively, so a <code>.APLF</code> file is dropped before it gets there. <code>header1</code> and <code>header2</code> (lines 38, 39) are the same expression.</li>
+<li><code>U.RunGitCommand[15-16]</code> tests for cmd.exe's “'git' is not recognized”, which cannot happen: on Windows <code>RunProcess</code> never uses <code>⎕SH</code>, and on .NET a missing executable is already rc 127.</li>
+<li><code>U.AcreIsAvailable[11]</code> traps with <code>:Trap 0</code>; <code>⎕SE.UCMD</code> on an unknown command signals 911, so <code>:Trap 911</code> is enough.</li>
+</ul>
+<div class="h_tag">
+<a href="#52-duplicated-facts" id="52-duplicated-facts" class="autoheader_anchor">
+<h3 data-id="52-Duplicated-facts">5.2 Duplicated facts</h3>
+</a>
+</div>
+<ul>
+<li><code>'main' 'master'</code> is written out in <code>GetMainOrMaster</code>, <code>GetMostRecentAncestor</code>, <code>ListSquashCandidates</code>, <code>Squash</code>, <code>Status[30]</code> and <code>CompareCommits[21]</code>.</li>
+<li>The <code>⍙</code> separator: <code>GetLogFormat</code>, <code>FormatLog</code>, <code>GetCommitCaption</code>, <code>ListSquashCandidates</code>, <code>U.GetPathsInCommits[10]</code> and <code>Log[65]</code>. One parser for <code>GetLogFormat</code>'s output would remove most of them (see 1.18 for how the two current parsers differ).</li>
+<li>Five <code>Assert</code> functions: <code>Assert</code> (EN 11), <code>U.Assert</code> and <code>UC.Assert</code> (EN 811), <code>Admin.Assert</code>, and <code>A.Assert</code>, which already takes <code>cond EN</code>. They behave differently too: <code>U.Assert 1 1</code> signals, <code>A.Assert 1 1</code> passes. The <code>⊃∊⍵</code> in <code>1↓(⊃∊⍵),11</code> is dead. Functions that trap 811 mix both, so <code>Diff[12-13]</code> signal 11 while <code>Diff[25]</code> signals 811, and <code>Test_API_013</code> depends on that split.</li>
+<li>811 is defined in <code>U.ErrNo</code> and <code>UC.ErrNo</code>, and written as a literal in 11 more files.</li>
+<li>“It appears that Git is not installed” is written four times (<code>RunGitCommand</code> twice, <code>RunProcess</code> twice); <code>RunProcess</code> is general, yet it reports a Git-specific message.</li>
+<li><code>U.AddSlash</code> is <code>'/'F.AddTrailingSep</code>, and <code>GetSourceFolder[12]</code> has another inline copy.</li>
+<li>The version parser <code>{⊃⊃(//)⎕VFI ⍵/⍨2&gt;+\⍵='.'}</code> is in <code>RunProcess[24]</code> and <code>UC.AtLeastVersion</code>, and is <code>A.AtLeastVersion</code>; only the copy in the uc script has to stand alone.</li>
+<li><code>cider.config</code>'s <code>USER.MinimumAplVersion</code> duplicates <code>apl-package.json</code>'s <code>minimumAplVersion</code>, and nothing reads it. <code>Admin.UpdateCommandTable[7]</code> hard-codes <code>APLSource/APLGit2/UC</code>, which <code>apl-package.json</code>'s <code>source</code> already says.</li>
+<li>The commands that take <code>-project=</code> are listed by hand in <code>UC.Help[21,25]</code>; they could be derived from the Parse strings in <code>List</code>. <code>'Version'</code> is special-cased in <code>Run[142]</code>, <code>GetSpaceAndFolder[8]</code> and <code>Help[10]</code>, where the table could supply it.</li>
+<li>The Status column legend is in both <code>Status.apla:4-9</code> and <code>UC.Help[34]</code>. <code>'all'</code> as Diff's default is in both <code>UC/Diff[6]</code> and <code>Diff[11]</code>.</li>
+<li><code>GetPathFromProject[3-18]</code> rebuilds the list of Cider and acre projects that <code>U.GetOpenProjects</code> already builds; <code>OpenGitShell[4-9]</code> special-cases <code>'.'</code>, which <code>EstablishProject</code> already handles.</li>
+<li><code>Initial_Stash</code> and <code>Initial_UC∆Stash1</code> are identical, and so are <code>Cleanup_Stash</code> and <code>Cleanup_UC∆Stash1</code>; <code>Initial_UC∆Stash2[7-11]</code> repeats the same five lines. The <code>'stash@'</code> parser is copied into six tests. <code>Test_UC_030[14,31]</code> set <code>∆OPEN_PROJECTS</code> by hand instead of calling <code>∆SetOpenProjects</code>. Checks for <code>IsGitInstalled</code> (<code>Test_API_010</code>, <code>151</code>, <code>173</code>), <code>Methods</code> (<code>017</code>, <code>023</code>, <code>174</code>) and <code>Version</code> (<code>022</code>, <code>171</code>, with different expectations) are repeated.</li>
+</ul>
+<div class="h_tag">
+<a href="#53-style" id="53-style" class="autoheader_anchor">
+<h3 data-id="53-Style">5.3 Style</h3>
+</a>
+</div>
+<ul>
+<li><code>AddGitIgnore</code> uses both <code>F.</code> and <code>FilesAndDirs.</code> for the same package; <code>U</code> uses both <code>F.</code> and <code>##.F.</code>.</li>
+<li><code>RunProcess</code> names the <code>⎕DMX</code> copy <code>dmx</code>, and line 58 (<code>dmx.Message ⎕SIGNAL dmx.EN</code>) loses <code>EM</code> while <code>Message</code> is often empty. Two paths set <code>StdOut</code> to <code>''</code> rather than a vector of lines. Lines 5 and 6 use <code>⍵[0]</code>/<code>⍵[1]</code> notation.</li>
+<li><code>F.Dir</code>, deprecated in FilesAndDirs 7.1.1, is still used in <code>FindFileInSourceFolder[9]</code> and <code>Admin.GetCommandTable[14]</code>.</li>
+<li><code>Log[65]</code> has two diamonds in one dfn line.</li>
+<li><code>CompareCommits[46]</code> truncates hashes to 8 characters, which could become ambiguous in a very large repository. Unconfirmed.</li>
+</ul>
+<div class="h_tag">
+<a href="#6-outside-the-project" id="6-outside-the-project" class="autoheader_anchor">
+<h2 data-id="6-Outside-the-project">6. Outside the project</h2>
+</a>
+</div>
+<p><code>~/.claude/apl.md</code> says (lines 26-28 and 63) that a dfn falling off the end on an assignment returns nothing, so <code>x←Foo 5</code> with <code>Foo←{y←⍵+1}</code> is a VALUE ERROR. In 18.2 and 21.0, <code>x←Foo 5</code> gives 6, and so does a guarded dfn whose taken path ends on an assignment; <code>Foo 5</code> alone displays nothing. So the dfn returns the assigned value as a shy result, and that section needs correcting.</p>
+</body>
+</html>
