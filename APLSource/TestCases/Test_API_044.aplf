@@ -1,0 +1,25 @@
+ R←Test_API_044(stopFlag batchFlag);⎕TRAP;tempDir;rc;msg;buff
+⍝ GetMostRecentAncestor says so when a project has neither a "main" nor a "master" branch, rather than fail with INDEX ERROR.
+ ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
+ R←T._Failed
+
+ tempDir←FilesAndDirs.GetTempSubDir'APLGit2-',⊃⎕SI
+ (##.CiderConfig.HOME,'/TestData/CiderProject4.zip')ZipArchive.UnzipTo tempDir
+ (rc msg buff)←tempDir G.U.RunGitCommand'checkout -q feature'
+ →T.GoToTidyUp 0≠rc
+ (rc msg buff)←tempDir G.U.RunGitCommand'branch -m main trunk'
+ →T.GoToTidyUp 0≠rc
+
+ :Trap 811
+     {}G.GetMostRecentAncestor tempDir
+     →T.GoToTidyUp 1
+ :Else
+     →T.GoToTidyUp~∨/'Neither a "main" nor a "master" branch'⍷⎕DMX.EM
+ :EndTrap
+
+ R←T._OK
+
+∆TidyUp:
+ (rc msg)←FilesAndDirs.RmDirByForce tempDir
+ msg Assert rc=0
+⍝Done
