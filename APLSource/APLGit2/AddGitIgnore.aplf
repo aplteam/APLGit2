@@ -1,7 +1,7 @@
  r←{quiet}AddGitIgnore y;buff;space;path;ref;cfg;installFolders;q;ind;plural
 ⍝ Add a .gitignore file to a project, or merge default values into an existing one.\\
 ⍝ The user is questioned several times, and she may edit the result before it is written to file.\\
-⍝ All interrogations as well as the ability to edit the file can be supressed by passing a 0 as `⍺` ("quiet").\\
+⍝ All interrogations as well as the ability to edit the file can be suppressed by passing a 1 as `⍺` ("quiet").\\
  quiet←{0<⎕NC ⍵:⍎⍵ ⋄ 0}'quiet'
  r←'AddGitIgnore: no action taken'
  (space path)←EstablishProject y
