@@ -114,7 +114,6 @@ MinimumVersionOfDyalog←'18.2'
               (r space folder)←G.##.UC.GetSpaceAndFolder Cmd Args
               :If ≡/⎕C'StashPush'Cmd
                   :If 0<≢list←G.##.Status folder
-                      list←('D'≠list[;2])⌿list        ⍝ We cannot stash anything deleted from the work tree
                       :If 0=≢''Args.Switch'u'
                           list←('?'≠list[;1])⌿list    ⍝ Remove untracked
                       :EndIf
@@ -126,11 +125,14 @@ MinimumVersionOfDyalog←'18.2'
                               :If ¯1≡ind
                               :OrIf 0=≢ind
                                   r←'Cancelled by user' ⋄ →0
+                              :ElseIf ∨/{≢/G.##.HandleRenames ⍵}¨list[ind;3]
+                                  ⍝ Git cannot stash part of a staged rename: it no longer knows the old path, and the new one alone splits the rename
+                                  r←'A staged rename can be stashed only together with everything else: use ]StashPush without "?"' ⋄ →0
                               :Else
                                   Args._2←list←list[ind;3]
                               :EndIf
                           :Else
-                              Args._2←list←list[;3]
+                              Args._2←list←0⍴⊂''   ⍝ No paths: a full stash keeps a staged rename intact
                           :EndIf
                       :EndIf
                   :Else

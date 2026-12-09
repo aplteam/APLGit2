@@ -7,7 +7,7 @@
  parms.folder←folder
  parms.msg←''Args.Switch'm'
  :If 1<≡Args._2
-     ⍝ Then the user has asked for a list with "?" and selected from a list of all files
+     ⍝ The paths `Run` has established: those the user selected after "?", or none, which means everything
      parms.files←Args._2
  :ElseIf ' '=1↑0⍴Args._1
      ⍝ Then the user has specified files as argument

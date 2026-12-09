@@ -22,7 +22,7 @@
                  r←'Cancelled by user' ⋄ :Return
              :EndIf
              :If 0<≢ind
-                 folder ##.Add status[ind;3]
+                 folder ##.Add(⊃∘⌽∘##.HandleRenames)¨status[ind;3]   ⍝ For a rename Git reports "old -> new"
              :EndIf
          :EndIf
      :EndIf
