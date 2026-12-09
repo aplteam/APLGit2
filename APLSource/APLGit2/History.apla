@@ -8,6 +8,7 @@
  '      `]Repack`, `]StashApply`, `]StashPop`, `]StashDrop`, `]StashClear`, `]GetTagOfLatestRelease`'
  '      and `]CloneRepo`. Each was a thin cover for a single Git command, adding neither knowledge'
  '      of APL nor any safety; asking for the Git command directly does the same'
+ '  * APLGit2 now needs at least Cider 0.55.0, therefore LX checks for it. '
  '  * `]Restore`''s help says now that only the files are restored, not the workspace, and that'
  '    the changes discarded cannot be brought back'
  '  * When there was nothing to restore, `]Restore` said the working area was clean, even when it'
