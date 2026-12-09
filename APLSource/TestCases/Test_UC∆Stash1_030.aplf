@@ -26,7 +26,7 @@
  more Assert 0=rc
  →T.GoToTidyUp 2≠≢list
  →T.GoToTidyUp 0 1≢'stash@'∘{{⊃⊃(//)⎕VFI ⍵↑⍨¯1+⍵⍳'}'}⍵↓⍨(≢⍺)+1⍳⍨⍺⍷⍵}¨A.DLB∘A.DTB¨↓list
- {}∆StashDir ∆GitStash'clear'
+ {}dir ∆GitStash'clear'
  (rc more list)←∆UCMD'StashList'
  more Assert 0=rc
  →T.GoToTidyUp 0<≢list
@@ -34,7 +34,7 @@
  R←T._OK
 
 ∆TidyUp:
- {}∆StashDir ∆GitStash'clear'
+ {}dir ∆GitStash'clear'
  C.Cleanup
  FilesAndDirs.DeleteFile dir∘,¨'file_1.txt' 'file_2.txt '
  dir ##.APLGit2.Add ''
