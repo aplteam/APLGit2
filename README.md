@@ -36,7 +36,7 @@ For instance, the `Commit` API function simply executes `git commit`. The corres
 * Git Bash must be installed and reachable via the `PATH` environment variable.
 * The Git configuration parameters `user.name` and `user.email` must be set.
 
-One function, `GetTagOfLatestRelease`, requires the project to be hosted on GitHub. All other commands work independently of the hosting platform.
+The commands work independently of the hosting platform.
 
 ## APLGit2 and Cider
 
@@ -75,7 +75,6 @@ Names marked with `]` are available as user commands; the others are API functio
  ]Add                     Executes the Git "Add" command
  ]AddGitIgnore            Adds a .gitignore file with defaults useful for APLers
  ]ChangeLog               Takes an APL name and lists all commits the object was part of
- ]CloneRepo               Clones a repository, by default from GitHub into the current dir
  ]Commit                  Performs a commit on the current branch
  ]CompareCommits          Takes two hashes and compares all changes between them
  ]CompareVersions         Compares two versions of a file or an APL object
@@ -85,7 +84,6 @@ Names marked with `]` are available as user commands; the others are API functio
  ]GetLastCommit           Reports the latest commit
   GetPathFromProject      Gets the path on disk where the given project lives
   GetProjectFromPath      Gets the path in the workspace from a project's disk path
- ]GetTagOfLatestRelease   Returns the tag of the latest release
  ]Init                    Initialises a project with Git, including .gitignore & .gitattributes
  ]IsDirty                 Are there any uncommitted changes?
   IsGitInstalled          Checks whether Git is installed and returns 1 in case it is
@@ -95,24 +93,14 @@ Names marked with `]` are available as user commands; the others are API functio
   Methods                 Like Public, plus the comment in the first line
  ]NoOfUntrackedFiles      Returns the number of untracked files in a project or folder
  ]OpenGitShell            Opens a Git shell for a Git-managed project
- ]Push                    Pushes the current branch
- ]RefLog                  Prints a log of all references to the session
- ]Repack                  Optimises Git's internal storage, saving space & speeding things up
  ]Restore                 Restores file(s) from the index that were modified or deleted
  ]ShowLastVersionInIndex  Shows the last version of an APL object in the index
  ]Squash                  Squashes some commits; the user is asked which ones
- ]StashApply              Applies the last or the given stash, keeps it in the stash cache
- ]StashClear              Drops all saved stashes from the stash cache
- ]StashDrop               Drops the given stash (default: latest) from the stash cache
  ]StashList               Prints a list with all currently saved stashes
  ]StashListContent        Lists the contents (tracked and untracked files) of a stash
- ]StashPop                Applies a given stash and removes it from the stash cache
  ]StashPush               Saves modifications as a new stash entry and rolls them back
  ]Status                  Reports all untracked files and/or all uncommitted changes
  ]Version                 Returns APLGit2's version number as a text vector
 ```
 
-Some names in that list are asymmetric:
-
-* The six without a `]` - `CurrentBranch`, `EstablishProject`, `GetPathFromProject`, `GetProjectFromPath`, `IsGitInstalled` and `Methods` - are API functions but not user commands. They are used internally a great deal, and user commands like `]ListBranches` and `]Status` already report the current branch anyway.
-* `]CloneRepo` is a user command only: cloning is interactive by nature, so there is no API function for it.
+The six names without a `]` - `CurrentBranch`, `EstablishProject`, `GetPathFromProject`, `GetProjectFromPath`, `IsGitInstalled` and `Methods` - are API functions but not user commands. They are used internally a great deal, and user commands like `]ListBranches` and `]Status` already report the current branch anyway.

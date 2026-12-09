@@ -13,12 +13,11 @@
  (rc more res)←∆UCMD'StashListContent '
  more Assert 0=rc
  →T.GoToTidyUp~∨/'file_1.txt'⍷∊res
- (rc more res)←∆UCMD'StashClear '
- more Assert 0=rc
+ {}∆StashDir ∆GitStash'clear'
 
  R←T._OK
 
 ∆TidyUp:
- ##.APLGit2.StashClear dir
+ {}dir ∆GitStash'clear'
  FilesAndDirs.DeleteFile(⊂dir,'/'),¨'file_1.txt' 'file_2.txt'
 ⍝Done

@@ -12,13 +12,12 @@
  (rc more res)←∆UCMD'StashListContent ',∆StashDir
  more Assert 0=rc
  →T.GoToTidyUp~∨/'SourceCode/file_1.txt'⍷∊res
- (rc more res)←∆UCMD'StashClear ',∆StashDir
- more Assert 0=rc
+ {}∆StashDir ∆GitStash'clear'
 
  R←T._OK
 
 ∆TidyUp:
- ##.APLGit2.StashClear ∆StashDir
+ {}∆StashDir ∆GitStash'clear'
  (rc msg)←FilesAndDirs.RmDirByForce dir
  msg Assert 0=rc
 ⍝Done

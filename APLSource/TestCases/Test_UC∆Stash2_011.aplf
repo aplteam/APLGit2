@@ -27,6 +27,6 @@
  R←T._OK
 
 ∆TidyUp:
- ##.APLGit2.StashClear dir
+ {}dir ∆GitStash'clear'
  FilesAndDirs.DeleteFile(⊂dir,'/'),¨'file_1.txt' 'file_2.txt'
 ⍝Done

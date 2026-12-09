@@ -17,5 +17,5 @@
  R←T._OK
 
 ∆TidyUp:
- ##.APLGit2.StashClear dir
+ {}dir ∆GitStash'clear'
 ⍝Done

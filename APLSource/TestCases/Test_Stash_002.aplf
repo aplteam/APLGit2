@@ -1,5 +1,5 @@
  R←Test_Stash_002(stopFlag batchFlag);⎕TRAP;dir;rc;msg;list;parms;buff
-⍝ Executes StashList, StashPush (with a particular message) and StashClear
+⍝ StashPush stores the message it is given, and StashList shows it.
  ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
  R←T._Failed
 
@@ -29,14 +29,14 @@
  →T.GoToTidyUp 2≠≢list
  →T.GoToTidyUp 0 1≢'stash@'∘{{⊃⊃(//)⎕VFI ⍵↑⍨¯1+⍵⍳'}'}⍵↓⍨(≢⍺)+1⍳⍨⍺⍷⍵}¨list
  →T.GoToTidyUp 1 1≢∨/¨'First stash' 'Second stash'⍷¨⊂∊list
- ##.APLGit2.StashClear ∆StashDir
+ {}∆StashDir ∆GitStash'clear'
  list←##.APLGit2.StashList ∆StashDir
  →T.GoToTidyUp 0<≢list
 
  R←T._OK
 
 ∆TidyUp:
- ##.APLGit2.StashClear ∆StashDir
+ {}∆StashDir ∆GitStash'clear'
  (rc msg)←FilesAndDirs.RmDirByForce dir
  msg Assert 0=rc
 ⍝Done

@@ -24,7 +24,7 @@
  R←T._OK
 
 ∆TidyUp:
- ##.APLGit2.StashClear ∆StashDir
+ {}∆StashDir ∆GitStash'clear'
  (rc msg)←FilesAndDirs.RmDirByForce dir
  msg Assert 0=rc
 ⍝Done

@@ -26,7 +26,6 @@
  noOf2←tempDir G.Squash'This is my message' 3
  →T.GoToTidyUp 3≠noOf2
  →T.GoToTidyUp(noOf+1)≠≢G.Log tempDir
- →T.GoToTidyUp~>/≢¨tempDir∘G.RefLog¨0 1
 
  R←T._OK
 

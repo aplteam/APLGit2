@@ -6,7 +6,7 @@
      (space folder)←##.EstablishProject''
      args._2←args._1
      args._1←folder
- :ElseIf ~(⊂Cmd)∊'Version' 'CloneRepo'
+ :ElseIf 'Version'≢Cmd
      list←List ⍬
      i←⍸list.Name≡¨⊂Cmd
     ⍝ No hit means that the command table in the user command script offers something <List> does

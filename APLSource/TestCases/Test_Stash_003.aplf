@@ -1,5 +1,5 @@
  R←Test_Stash_003(stopFlag batchFlag);⎕TRAP;dir;rc;msg;list;buff;parms
-⍝ Executes StashPush on a tracked and an untracked file and restore them with StashPop
+⍝ StashPush with addUntracked stashes an untracked file as well as a tracked one.
  ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
  R←T._Failed
 
@@ -16,8 +16,7 @@
  parms.addUntracked←1
  buff←##.APLGit2.StashPush parms
  →T.GoToTidyUp~∨/'Saved working directory and index state'⍷∊buff
- buff←##.APLGit2.StashPop ∆StashDir
- →T.GoToTidyUp 1≠∨/'stash pop stash@{0}'⍷∊buff  ⍝ Untracked files are NOT listed. Not recognized as a bug by the Git team.
+ {}∆StashDir ∆GitStash'pop'                     ⍝ Both files must come back from the stash
  →T.GoToTidyUp'file_1.txt' 'file_2.txt'{⍺≢⍺{((-≢⍺)↑∊⍵)}¨FilesAndDirs.ListFiles ⍵}dir
 
  R←T._OK

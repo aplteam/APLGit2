@@ -27,7 +27,6 @@
  (rc msg noOf2)←stop ∆UCMD'Squash "',tempDir,'" 3 -m="This is my message"'
  msg Assert rc=0
  →T.GoToTidyUp(noOf+1)≠≢G.Log tempDir
- →T.GoToTidyUp~>/≢¨tempDir∘G.RefLog¨0 1
  →T.GoToTidyUp ⊃≠/∊¨noOf2 noOf
 
  R←T._OK

@@ -23,7 +23,7 @@
          r,←AddProjectOptions 1
          r,←⊂,' '
          r,←AddFileArgOptions
-     :CaseList ⎕C¨'CompareCommits' 'RefLog'
+     :CaseList ⎕C¨'CompareCommits' ''
          r,←AddProjectOptions 1
      :CaseList ⎕C¨'Log' ''
          r,←AddProjectOptions 0
