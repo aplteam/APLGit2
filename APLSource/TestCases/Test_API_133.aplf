@@ -14,7 +14,7 @@
  R←T._Failed
  fn1←fn2←''
  NA←'>>> Not available <<<'
- →0/⍨0<≢0 1 G.Status ∆Folder4     ⍝ The fixture must be clean: the tidy-up would destroy anything else
+ 'Proj_4 is not clean: an earlier test left changes behind'Assert 0=≢0 1 G.Status ∆Folder4   ⍝ The tidy-up would destroy them
 
  (⊂' r←Counter' ' r←4712')⎕NPUT(∆Folder4,'/APLSource/Counter.aplf')1
  {}∆Folder4 G.U.RunGitCommand'add APLSource/Counter.aplf'

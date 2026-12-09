@@ -10,7 +10,7 @@
 ⍝ Acts on the fixture, because the files must be known to Link; it therefore restores it.
  ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
  R←T._Failed
- →0/⍨0<≢0 1 G.Status ∆Folder4     ⍝ The fixture must be clean: the tidy-up would destroy anything else
+ 'Proj_4 is not clean: an earlier test left changes behind'Assert 0=≢0 1 G.Status ∆Folder4   ⍝ The tidy-up would destroy them
  warnWas←⎕SE.Link.U.WARN
  logWas←⎕SE.Link.U.WARNLOG
  ⎕SE.Link.U.WARN←1                ⍝ Whether the user has warnings switched on must not matter here
