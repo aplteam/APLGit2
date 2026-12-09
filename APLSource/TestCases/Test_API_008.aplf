@@ -4,7 +4,7 @@
  R←T._Failed
 
  :If batchFlag
-     →0 ⋄ R←T._NoBatchTest
+     R←T._NoBatchTest ⋄ →0
  :EndIf
 
  C←G.CommTools
@@ -12,6 +12,7 @@
 
  tempFolder←FilesAndDirs.GetTempSubDir'APLGit2-',⊃⎕SI
  (tempFolder,'/')⎕NCOPY⍠('Wildcard' 1)⊢##.CiderConfig.HOME,'/TestData/CiderProject/*'
+ {}tempFolder G.U.RunGitCommand'init -q'   ⍝ APLGit2 takes only a Git-managed folder for a project
  parms←⎕SE.Cider.CreateOpenParms''
  parms.folder←tempFolder
  parms.batch←1
@@ -32,9 +33,9 @@
  1 C.AddAutomation'YesOrNo' 'AddDestinationFolder@' ''
  C.AddAutomation'Select' 'SelectActionOnGitIgnore@' 2
  res←G.AddGitIgnore tempFolder
- expected←'aplcore' 'CONTINUE' 'CONTINUE.dws' 'conga.crash' '/packages_dev/*' '!/packages_dev/apl-dependencies.txt' '!/packages_dev/apl-buildlist.json' 'Dist/'
+ expected←'aplcore' 'CONTINUE' 'CONTINUE.dws' 'conga.crash' '/packages_dev/*' '!/packages_dev/apl-dependencies.txt' '!/packages_dev/apl-buildlist.json' '/Dist/'
  data←⊃FilesAndDirs.NGET(tempFolder,'/.gitignore')1
- →T.GoToTidyUp A.LazyMatch/FilesAndDirs.EnforceSlash¨¨expected data
+ →T.GoToTidyUp~A.LazyMatch/FilesAndDirs.EnforceSlash¨¨expected data
 
  R←T._OK
 
