@@ -22,7 +22,8 @@
      :EndIf
  :Case 'lin'
      terms←'x-terminal-emulator' 'konsole' 'gnome-terminal' 'xfce4-terminal' 'xterm'
-     term←⊃⎕SH'command -v ',(⊃,/terms,¨⊂' '),'2>/dev/null'
+     ⍝ `command -v` exits with 1 when any of them is missing, and ⎕SH signals on that: hence "|| true"
+     term←⊃(⎕SH'command -v ',(⊃,/terms,¨⊂' '),'2>/dev/null || true'),⊂''
      :If ~0∊⍴term
          {}⎕SH'cd "',path,'" && setsid ',term,' >/dev/null 2>&1 &'
          success←1

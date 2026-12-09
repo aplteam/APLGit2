@@ -72,6 +72,8 @@
  '    * `StashListContent` failed for a stash that does not exist; it now returns an empty result.'
  '      Given a folder below the root of the project it returned wrong paths'
  '    * On Windows, a project path given in a different case was not recognised as an open project'
+ '    * `]OpenGitShell` said nothing when it found no shell to open; on Linux it failed unless all'
+ '      five terminal emulators it looks for were installed'
  '* 1.3.1 ⋄ 2026-10-08'
  '  * Bug fixes'
  '    * `Add` did not cope with a path that Git had already put into double-quotes'

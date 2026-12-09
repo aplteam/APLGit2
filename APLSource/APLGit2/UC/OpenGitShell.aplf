@@ -3,5 +3,7 @@
 ⍝ Parse: 1s
 ⍝ Project: 1
  r←''
- {}##.OpenGitShell folder
+ :If ~##.OpenGitShell folder
+     r←'No Git shell found: neither Git Bash (Windows) nor a terminal emulator (Linux)'
+ :EndIf
 ⍝Done
