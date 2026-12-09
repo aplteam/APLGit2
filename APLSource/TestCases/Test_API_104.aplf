@@ -1,0 +1,25 @@
+ R←Test_API_104(stopFlag batchFlag);⎕TRAP;tempDir;cider;rc;msg;list
+⍝ Without Cider in ⎕SE, a project specified by its folder works, and no Cider project counts as open.
+ ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
+ R←T._Failed
+ 'The test needs Cider to hide it'Assert 9=⎕SE.⎕NC'Cider'
+ 'The test needs the real list of open projects'Assert 0=G.U.⎕NC'∆OPEN_PROJECTS'
+ tempDir←FilesAndDirs.GetTempSubDir'APLGit2-',⊃⎕SI
+ {}1 G.Init tempDir
+ (⊂'Hello')⎕NPUT tempDir,'/a.txt'
+ cider←⎕SE.Cider
+ {}⎕SE.⎕EX'Cider'                         ⍝ Restored in the tidy-up, whatever happens
+
+ →T.GoToTidyUp~(⊂'a.txt')∊(G.Status tempDir)[;3]
+ →T.GoToTidyUp 0≠≢G.GetProjectFromPath tempDir
+ list←G.GitProjects''
+ →T.GoToTidyUp 2≠⍴⍴list
+ →T.GoToTidyUp∨/list[;1]∊'#.Proj_1' '#.Proj_2' '#.Proj_4'   ⍝ Those are open in Cider only
+
+ R←T._OK
+
+∆TidyUp:
+ ⎕SE.Cider←cider
+ (rc msg)←FilesAndDirs.RmDirByForce tempDir
+ msg Assert rc=0
+⍝Done

@@ -35,24 +35,24 @@ For instance, the `Commit` API function simply executes `git commit`. The corres
 
 * Git Bash must be installed and reachable via the `PATH` environment variable.
 * The Git configuration parameters `user.name` and `user.email` must be set.
-* Cider 0.55.0 or later must be available in `⎕SE` (see below).
+* Neither Cider nor acre is required. When Cider is available, APLGit2 uses it, and then it must be Cider 0.55.0 or later.
 
 The commands work independently of the hosting platform.
 
 ## APLGit2 and Cider
 
-`APLGit2` requires [Cider](https://github.com/aplteam/Cider "Link to Cider on GitHub") 0.55.0 or later, available in `⎕SE`. `APLGit2` checks this when it is loaded, and when Cider is missing or older, every `]APLGit2.*` command fails with an error that says so. That holds even for a project that is not managed by Cider.
+If [Cider](https://github.com/aplteam/Cider "Link to Cider on GitHub") is available, `APLGit2` uses it when no folder is specified:
 
-* If a single Cider project is open, `APLGit2` acts on that project when no folder is specified.
+* If a single Cider project is open, `APLGit2` acts on that project.
 * If several Cider projects are open, you are prompted to choose which one to act on.
 
 For a project that is not open in Cider, specify its folder as an argument to the user command.
 
-Note that `APLGit2` works **locally** only: it does **not** accept URLs pointing to GitHub.
+Note that `APLGit2` works **locally** only: it does **not** accept URLs pointing to GitHub or any other hosting platform.
 
 ## APLGit2 and acre
 
-`]APLGit2` cooperates with the project manager [acre](https://github.com/the-carlisle-group/acre-desktop) in the same way it cooperates with Cider, so everything said above applies to acre as well. Cider must still be available, because `APLGit2` requires it in any case.
+`]APLGit2` cooperates with the project manager [acre](https://github.com/the-carlisle-group/acre-desktop) in the same way it cooperates with Cider, so everything said above applies to acre as well.
 
 ## Commands removed in 2.0.0
 

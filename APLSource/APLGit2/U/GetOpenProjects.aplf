@@ -7,12 +7,18 @@
 ⍝ When the global `∆OPEN_PROJECTS` exists it is returned instead, with `type` 3. That is a seam
 ⍝ for the test suite: it allows a test case to define what "open" means without opening or
 ⍝ closing anything, so a test run does not depend on what the user happens to have open, and
-⍝ does not disturb it either.
+⍝ does not disturb it either.\\
+⍝ Neither Cider nor acre is required: without them nothing is open, and a project must be
+⍝ specified by its folder. This is the only place that asks them which projects are open.
  :If 2=⎕NC'∆OPEN_PROJECTS'
      (list type)←∆OPEN_PROJECTS 3
      :Return
  :EndIf
- listCider←⎕SE.Cider.ListOpenProjects 0
+ :If 9=⎕SE.⎕NC'Cider'
+     listCider←⎕SE.Cider.ListOpenProjects 0
+ :Else
+     listCider←0 2⍴⍬
+ :EndIf
  :If AcreIsAvailable
      listAcre←⎕SE.acre.Projects 0
  :Else

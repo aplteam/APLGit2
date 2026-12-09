@@ -1,7 +1,7 @@
  r←GetProjectFromPath path;list;row
-⍝ Takes the path of an opened Cider project and returns its name.\\
-⍝ If path does not point to an opened Cider project then r is empty.
- list←⎕SE.Cider.ListOpenProjects 0
+⍝ Takes the path of an opened Cider/acre project and returns its name.\\
+⍝ If `path` does not point to an opened Git-managed project then `r` is empty.
+ list←⊃U.GetOpenProjects
  row←(U.ComparablePath¨list[;2])⍳⊂U.ComparablePath path
  :If row≤≢list
      r←1⊃list[row;]

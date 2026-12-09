@@ -28,9 +28,9 @@
              :EndIf
          :Else
              'Is not a fully qualified namespace name'U.Assert(⊃y)∊'#⎕'
-             'There are no open Cider projects'U.Assert 0<≢list
+             'There are no open Cider or acre projects'U.Assert 0<≢list
              bool←list[;1]≡¨⊂y
-             'Is not an opened Cider project'U.Assert 1=+/bool
+             'Is not an open Cider or acre project'U.Assert 1=+/bool
              (namespace folder)←2↑list[bool⍳1;]
          :EndIf
          'Folder does not exist'U.Assert ⎕NEXISTS folder
