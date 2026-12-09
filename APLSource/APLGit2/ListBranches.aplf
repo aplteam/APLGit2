@@ -5,9 +5,9 @@
 ⍝   * Fully qualfied name of a namespace  that is an opened Cider project
 ⍝   * Fully qualified path to a Git-managed project
  ⎕TRAP←(811 'E' '⎕DMX.EM ⎕signal 811')(0 'N')
- option←{0<⎕NC ⍵:⍎⍵ ⋄ ''}'option'
+ option←,{0<⎕NC ⍵:⍎⍵ ⋄ ''}'option'   ⍝ `,`: 'a' and ,'a' are the same request
  (space path)←EstablishProject y
- 'Invalid left argument: must be empty or "a" (all) or "r" (remote)'U.Assert(⊂option)∊''⍬'a' 'r' '-a' '-r'
+ 'Invalid left argument: must be empty or "a" (all) or "r" (remote)'U.Assert(⊂option)∊''⍬(,'a')(,'r')'-a' '-r'
  (rc more buff)←path U.RunGitCommand('branch --list',{0=≢⍵:⍵ ⋄ ' -',⍵~'-'}option)
  more U.Assert 0=rc
  r←{⍵/⍨0<≢¨⍵}⍣(0≠≢buff)⊣buff

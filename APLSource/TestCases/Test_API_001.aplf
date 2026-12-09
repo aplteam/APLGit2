@@ -15,6 +15,7 @@
  →T.PassesIf(,⊂'* main')≡buff←G.ListBranches'#.Proj_2'
  →T.PassesIf(,⊂'* main')≡buff←'a'G.ListBranches'#.Proj_2'
  →T.PassesIf 0=≢buff←'r'G.ListBranches'#.Proj_2'
+ →T.PassesIf(,⊂'* main')≡buff←(,'a')G.ListBranches'#.Proj_2'   ⍝ A one-item vector is as good as a scalar
 
  R←T._OK
 ⍝Done

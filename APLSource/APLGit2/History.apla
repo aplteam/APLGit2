@@ -20,6 +20,7 @@
  '      than two hashes; before, an empty item was taken for a hash'
  '    * `Init` returns the folder it initialised, or an empty vector when the user declined,'
  '      instead of nothing'
+ '    * `ListBranches` accepts a one-item vector like ,''a'' as well as the scalar'
  '  * `CreateStashPushParms` is now part of the API; the documentation of `StashPush` already'
  '    sent API users there'
  '  * `]Restore`''s help says now that only the files are restored, not the workspace, and that'
