@@ -1,8 +1,7 @@
  R←Test_API_041(stopFlag batchFlag);⎕TRAP
-⍝ Runs <HandleRenames> on the three shapes a path from `git status --short` can have. The take was
-⍝ computed as "¯2+b⍳1" with no floor, so a path that begins with "->" took from the END of the
-⍝ string: '-> new.aplf' used to give ('f' 'new.aplf'). Git does not emit such a path, so this is
-⍝ robustness rather than a defect met in the field.
+⍝ HandleRenames splits a rename at its " -> " and leaves every other path from git status --short whole.
+⍝ A quoted old path ends at its closing quote, so an arrow inside the quotes is part of the name,
+⍝ and an arrow without blanks around it ("a->b.aplf", legal on Linux and macOS) is no rename.
  ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
  R←T._Failed
 
@@ -10,8 +9,17 @@
  →T.PassesIf('APLSource/Counter.aplf' 'APLSource/Counter.aplf')≡G.HandleRenames'APLSource/Counter.aplf'
  ⍝ A rename: old and new, without the blanks around the arrow
  →T.PassesIf('old.aplf' 'new.aplf')≡G.HandleRenames'old.aplf -> new.aplf'
- ⍝ Nothing before the arrow: an empty old path, not the tail of the string
- →T.PassesIf('' 'new.aplf')≡G.HandleRenames'-> new.aplf'
+ ⍝ No blanks around the arrow: part of the name
+ →T.PassesIf('a->b.aplf' 'a->b.aplf')≡G.HandleRenames'a->b.aplf'
+ →T.PassesIf('-> new.aplf' '-> new.aplf')≡G.HandleRenames'-> new.aplf'
+ ⍝ Quoted paths: the quotes stay, a rename is split between them
+ →T.PassesIf('"a b.aplf"' '"c d.aplf"')≡G.HandleRenames'"a b.aplf" -> "c d.aplf"'
+ →T.PassesIf('a.aplf' '"c d.aplf"')≡G.HandleRenames'a.aplf -> "c d.aplf"'
+ ⍝ An arrow inside the quotes belongs to the name
+ →T.PassesIf('"x -> y.aplf"' '"x -> y.aplf"')≡G.HandleRenames'"x -> y.aplf"'
+ →T.PassesIf('"x -> y.aplf"' 'z.aplf')≡G.HandleRenames'"x -> y.aplf" -> z.aplf'
+ ⍝ An escaped double-quote does not end the quoted path
+ →T.PassesIf('"q\"x y"' 'n.aplf')≡G.HandleRenames'"q\"x y" -> n.aplf'
 
  R←T._OK
 ⍝Done

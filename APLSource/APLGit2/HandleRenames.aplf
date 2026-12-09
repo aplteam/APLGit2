@@ -1,6 +1,15 @@
  HandleRenames←{
 ⍝ Takes a path as reported by `git status --short` and returns `(oldPath newPath)`.
-⍝ For a rename Git reports "old -> new"; for anything else the two are the same.
-     ∧/~b←'->'⍷⍵:⍵ ⍵
-     ((0⌈¯2+b⍳1)↑⍵)((2+b⍳1)↓⍵)   ⍝ 0⌈ : without it a path starting with "->" takes from the END
+⍝ For a rename Git reports "old -> new"; for anything else the two are the same.\\
+⍝ The arrow always has a blank on either side, and Git puts any path that holds a blank into
+⍝ double-quotes, each side of a rename separately. So an old path without quotes holds no blank
+⍝ and the first " -> " is the arrow, while a quoted old path ends at its closing quote, which
+⍝ the arrow must follow. A name like "a->b.aplf" (Linux, macOS) is therefore not a rename.\\
+⍝ Quotes are left in place; see `U.UnquotePath`.\\
+⍝ A path that has been unquoted already is split at its first " -> ".
+     n←⊃('^"(?:[^"\\]|\\.)*"'⎕S 1⊢⍵),0   ⍝ Length of a quoted old path, 0 when not quoted
+     b←' -> '⍷n↓⍵
+     ~∨/b:⍵ ⍵
+     i←n+b⍳1
+     ((i-1)↑⍵)((i+3)↓⍵)
  }

@@ -1,4 +1,8 @@
 (
+ '* 2.0.0 ⋄ 2026-12-09'
+ '  * Bug fix: `HandleRenames` took any "->" in a path for the arrow of a rename, so a file named'
+ '    like "a->b.aplf" (possible on Linux and Mac OS) was split in two. It now requires a blank on'
+ '    either side of the arrow and respects the double-quotes Git puts around a path'
  '* 1.3.1 ⋄ 2026-10-08'
  '  * Bug fixes'
  '    * `Add` did not cope with a path that Git had already put into double-quotes'

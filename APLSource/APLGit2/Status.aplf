@@ -1,4 +1,4 @@
- r←{x}Status y;rc;more;path;⎕TRAP;short;space;ind;branch;msg;cmd;aplNames;verbose;noAplNames;allUntracked;thoseExist;list
+ r←{x}Status y;rc;more;path;⎕TRAP;short;space;ind;branch;msg;cmd;aplNames;verbose;noAplNames;allUntracked;thoseExist;list;pairs
 ⍝ Reports all unstaged/uncommited/untracked/deleted files.\\
 ⍝ `y` must be one of:
 ⍝   * Fully qualfied name of a namespace that is an opened Cider project
@@ -39,10 +39,11 @@
  :Else
      :If 0<≢r←{(↑2↑¨⍵),3↓¨⍵}⍣(0<≢r)⊢r
          ⍝ Git reports a path that holds a blank in double-quotes, a renamed file on both sides
-         r[;3]←{p←U.UnquotePath¨HandleRenames ⍵ ⋄ ≡/p:⊃p ⋄ ⊃{⍺,' -> ',⍵}/p}¨r[;3]
+         pairs←U.UnquotePath¨¨HandleRenames¨r[;3]       ⍝ Per file: old path, new path
+         r[;3]←{(⊃⍵),(~≡/⍵)/' -> ',⊃⌽⍵}¨pairs
          :If ~noAplNames
              r,←⊂''
-             list←(⊂path,'/'),¨(⊃∘⌽∘HandleRenames)¨r[;3]
+             list←(⊂path,'/'),¨⊃∘⌽¨pairs
              :If 0<≢thoseExist←⍸⎕NEXISTS list
                  r[thoseExist;4]←space∘GetItemName¨list[thoseExist]
              :EndIf
