@@ -1,4 +1,4 @@
- R←Test_API_181(stopFlag batchFlag);⎕TRAP;niladic;monadic
+ R←Test_API_181(stopFlag batchFlag);⎕TRAP;niladic;monadic;parms
 ⍝ The API covers that change nothing return the same as the functions they forward to.
  ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
  R←T._Failed
@@ -8,6 +8,8 @@
  monadic,←'GetLastCommit' 'Log' 'StashList' 'EstablishProject'
  →T.PassesIf∧/{(G.API⍎⍵)≡G⍎⍵}¨niladic
  →T.PassesIf∧/{((G.API⍎⍵)∆Folder1)≡(G⍎⍵)∆Folder1}¨monadic
+ parms←G.API.CreateStashPushParms G.CreateStashPushParms   ⍝ A new namespace each time: compare the contents
+ →T.PassesIf≡/{(⍵.⎕NL ¯2)(⍵⍎¨⍵.⎕NL ¯2)}¨parms
 
  R←T._OK
 ⍝Done

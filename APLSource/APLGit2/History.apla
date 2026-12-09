@@ -13,6 +13,8 @@
  '    * These functions are gone: `LatestRelease`, `ListIssues`, `LogForBranch`, `Branch` (a'
  '      synonym of `ListBranches`), `DiffBranches` and `FetchHeader`. None was part of the API,'
  '      and nothing but tests called them. With them go the dependencies GitHubAPIv3 and HttpCommand'
+ '  * `CreateStashPushParms` is now part of the API; the documentation of `StashPush` already'
+ '    sent API users there'
  '  * `]Restore`''s help says now that only the files are restored, not the workspace, and that'
  '    the changes discarded cannot be brought back'
  '  * When there was nothing to restore, `]Restore` said the working area was clean, even when it'

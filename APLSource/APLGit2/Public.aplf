@@ -6,6 +6,7 @@
  r,←⊂'Commit'
  r,←⊂'CompareCommits'
  r,←⊂'CompareVersions'
+ r,←⊂'CreateStashPushParms'
  r,←⊂'CurrentBranch'
  r,←⊂'Diff'
  r,←⊂'EstablishProject'
