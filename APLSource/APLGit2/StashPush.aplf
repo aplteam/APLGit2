@@ -4,6 +4,7 @@
 ⍝ * A folder holding a Git-managed project
 ⍝ * A parameter space, usually create by calling `CreateStashPushParms`, with a variable `folder` set.\\
 ⍝ By default untracked files are not stashed. You can change that by setting `addUntracked` to 1.\\
+⍝ Empty folders are left alone, even with untracked files: such a folder may be linked to a namespace.\\
 ⍝ Returns what Git reports; problems are signalled rather than returned.
  r←''
  :If 326=⎕DR y
@@ -20,6 +21,11 @@
      cmd,←⊃{⍺,' ',⍵}/U.QuotePath¨FilesAndDirs.EnforceSlash¨parms.files
  :EndIf
  cmd,←' ',((0<≢parms.msg)/'-m "',(parms.msg~'"'),'" '),(parms.addUntracked/'-u ')
+ :If parms.addUntracked∧0=≢parms.files
+     ⍝ Without any path Git runs `clean -d`, which removes empty folders, and `stash pop` never brings them
+     ⍝ back. ":/", the whole work tree as a path, stashes the same but leaves empty folders where they are.
+     cmd,←' -- :/'
+ :EndIf
  (rc more r)←parms.folder U.RunGitCommand cmd
  more U.Assert 0=rc
 ⍝Done

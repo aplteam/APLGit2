@@ -1,5 +1,5 @@
  R←Test_UC∆Stash2_003(stopFlag batchFlag);⎕TRAP;dir;rc;msg;list;more;res
-⍝ ]StashPush -u stashes an untracked file as well as a tracked one, with no argument.
+⍝ ]StashPush -u stashes an untracked file as well as a tracked one, with no argument, and keeps the empty source folder.
  ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
  R←T._Failed
 
@@ -14,8 +14,9 @@
  (rc more res)←∆UCMD'StashPush -u'
  more Assert 0=rc
  →T.GoToTidyUp~∨/'Saved working directory and index state'⍷∊res
+ →T.GoToTidyUp~FilesAndDirs.IsDir dir,'/APLSource'   ⍝ Empty, and linked: a stash must leave it alone
  {}∆StashDir ∆GitStash'pop'                     ⍝ Both files must come back from the stash
- →T.GoToTidyUp'file_1.txt' 'file_2.txt'≢(dir{(1+≢⍺)↓¨FilesAndDirs.ListFiles ⍵}dir,'/')~'.gitattributes' '.gitignore'
+ →T.GoToTidyUp'file_1.txt' 'file_2.txt'≢(dir{(1+≢⍺)↓¨FilesAndDirs.ListFiles ⍵}dir,'/')~'.gitattributes' '.gitignore' 'cider.config'
 
  R←T._OK
 

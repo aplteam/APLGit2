@@ -12,6 +12,8 @@
  'Something went wrong'Assert∧/∨/¨'Initial commit' ' 2 files changed'⍷¨⊂∊msg
  parms←⎕SE.Cider.CreateCreateProjectParms stashDir
  ⎕SE.Cider.CreateProject parms
+ stashDir ##.APLGit2.Add''   ⍝ The tests must stash only their own files, never cider.config
+ msg←'Cider project'##.APLGit2.Commit stashDir
  parms2←⎕SE.Cider.CreateOpenParms''
  parms2.batch←1
  parms2.folder←stashDir
