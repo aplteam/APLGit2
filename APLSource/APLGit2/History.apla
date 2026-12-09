@@ -1,5 +1,8 @@
 (
  '* 2.0.0 ⋄ 2026-12-09'
+ '  * Breaking changes'
+ '    * `FetchFromIndex` is not part of the API anymore: it asks the user to select files, so'
+ '      it is of no use to a program'
  '  * Bug fix: `HandleRenames` took any "->" in a path for the arrow of a rename, so a file named'
  '    like "a->b.aplf" (possible on Linux and Mac OS) was split in two. It now requires a blank on'
  '    either side of the arrow and respects the double-quotes Git puts around a path'

@@ -9,7 +9,6 @@
  r,←⊂'CurrentBranch'
  r,←⊂'Diff'
  r,←⊂'EstablishProject'
- r,←⊂'FetchFromIndex'
  r,←⊂'GetLastCommit'
  r,←⊂'GetPathFromProject'
  r,←⊂'GetProjectFromPath'
