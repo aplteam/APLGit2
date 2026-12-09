@@ -8,7 +8,7 @@
  :EndIf
  :If 0<≢status←Status project
  :AndIf 0<≢status←(status[;2]∊'MD')⌿status
-     files←(⊃∘⌽∘HandleRenames)¨status[;3]   ⍝ For a rename Git reports "old -> new"
+     files←status[;3]                        ⍝ For a rename the new path
      names←status[;4]{0=≢⍺:⍵ ⋄ ⍺}¨files     ⍝ <Status> has already established the APL names
      mat←names,⍪{('(Modified)' '(Deleted)')['MD'⍳⍵]}status[;2]
      ind←'SelectFilesToRestore@Select files from the working area you want to restore from the index:' 1 CommTools.Select↓⍕mat

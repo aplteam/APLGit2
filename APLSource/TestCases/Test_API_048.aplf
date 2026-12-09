@@ -1,0 +1,27 @@
+ R←Test_API_048(stopFlag batchFlag);⎕TRAP;tempDir;list;rc;msg;buff
+⍝ Status reports a staged rename with the new path in column 3 and the old one in the last column.
+ ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
+ R←T._Failed
+ tempDir←FilesAndDirs.GetTempSubDir'APLGit2-',⊃⎕SI
+ {}1 G.Init tempDir
+ (⊂'Hello')⎕NPUT tempDir,'/old.txt'
+ tempDir G.Add''
+ {}'Initial commit'G.Commit tempDir
+ (rc msg buff)←tempDir G.U.RunGitCommand'mv old.txt new.txt'
+ msg Assert 0=rc
+
+ list←G.Status tempDir
+ →T.GoToTidyUp 1≠≢list←(list[;1]='R')⌿list
+ →T.GoToTidyUp'new.txt'≢⊃list[;3]
+ →T.GoToTidyUp'old.txt'≢⊃⊢/list
+ →T.GoToTidyUp 0≠≢⊃list[;4]                 ⍝ Not APL source: no name
+
+ list←0 1 G.Status tempDir
+ →T.GoToTidyUp('R' ' ' 'new.txt' 'old.txt')≢,list[⍸list[;1]='R';]
+
+ R←T._OK
+
+∆TidyUp:
+ (rc msg)←FilesAndDirs.RmDirByForce tempDir
+ msg Assert rc=0
+⍝Done

@@ -7,12 +7,13 @@
 ⍝ `allUntracked`
 ⍝ * `verbose` defaults to 0
 ⍝   * verbose←1 gives a full report whith headers, usually useful only for the user command
-⍝   * verbose←0 returns a matrix with 3 columns:
-⍝     [;1] index indicators (one of ADM)
-⍝     [;2] working area indicators (one of ADM)
-⍝     [;3] the path
-⍝     [;4] absolute name in th WS (if appropriate)
-⍝ * `noAPLnames` defaults to 0. When set, no fourth column with APL names is returned.
+⍝   * verbose←0 returns a matrix with these columns:
+⍝     [;1] index indicator, as Git reports it (A, D, M, R, ? and others, or a blank)
+⍝     [;2] working area indicator, likewise
+⍝     [;3] the path; for a rename the new one
+⍝     [;4] absolute name in the WS (if appropriate); left out when `noAplNames` is 1
+⍝     Last column: for a rename the old path, otherwise empty
+⍝ * `noAplNames` defaults to 0. When set, no column with APL names is returned.
 ⍝ * `allUntracked` defaults to 0. When set, Git lists the files within an untracked folder rather
 ⍝   than just the folder itself. <CompareCommits> needs this, the user command does not.
  ⎕TRAP←(811 'E' '⎕DMX.EM ⎕signal 811')(0 'N')
@@ -40,14 +41,15 @@
      :If 0<≢r←{(↑2↑¨⍵),3↓¨⍵}⍣(0<≢r)⊢r
          ⍝ Git reports a path that holds a blank in double-quotes, a renamed file on both sides
          pairs←U.UnquotePath¨¨HandleRenames¨r[;3]       ⍝ Per file: old path, new path
-         r[;3]←{(⊃⍵),(~≡/⍵)/' -> ',⊃⌽⍵}¨pairs
+         r[;3]←⊃∘⌽¨pairs
          :If ~noAplNames
              r,←⊂''
-             list←(⊂path,'/'),¨⊃∘⌽¨pairs
+             list←(⊂path,'/'),¨r[;3]
              :If 0<≢thoseExist←⍸⎕NEXISTS list
                  r[thoseExist;4]←space∘GetItemName¨list[thoseExist]
              :EndIf
          :EndIf
+         r,←{≡/⍵:'' ⋄ ⊃⍵}¨pairs              ⍝ The old path of a rename: callers must not parse it out of [;3]
      :EndIf
  :EndIf
 ⍝Done

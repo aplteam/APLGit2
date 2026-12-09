@@ -12,15 +12,15 @@
  :EndTrap
 
  result←G.Status ∆Folder1
- →T.PassesIf(⍉⍪'M' ' ' 'APLSource/help.aplf' '#.Proj_1.Hello')≡result
+ →T.PassesIf(⍉⍪'M' ' ' 'APLSource/help.aplf' '#.Proj_1.Hello' '')≡result   ⍝ Last column: no rename
  result←G.Status'#.Proj_2'
- →T.PassesIf(⍉⍪'?' '?' 'APLSource/help2.aplf' '#.Proj_2.Hello2')≡result
+ →T.PassesIf(⍉⍪'?' '?' 'APLSource/help2.aplf' '#.Proj_2.Hello2' '')≡result
 
  result←G.Status ∆Folder1
  →T.PassesIf 1=≢result
 
  result←0 1 G.Status ∆Folder1
- →T.PassesIf 3=2⊃⍴result
+ →T.PassesIf 4=2⊃⍴result          ⍝ Status, path and the old path of a rename
 
  result←1 0 G.Status ∆Folder1
  →T.PassesIf 5 1≡⍴result

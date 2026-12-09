@@ -125,7 +125,7 @@ MinimumVersionOfDyalog←'18.2'
                               :If ¯1≡ind
                               :OrIf 0=≢ind
                                   r←'Cancelled by user' ⋄ →0
-                              :ElseIf ∨/{≢/G.##.HandleRenames ⍵}¨list[ind;3]
+                              :ElseIf ∨/0<≢¨(⊢/list)[ind]                  ⍝ The last column holds the old path of a rename
                                   ⍝ Git cannot stash part of a staged rename: it no longer knows the old path, and the new one alone splits the rename
                                   r←'A staged rename can be stashed only together with everything else: use ]StashPush without "?"' ⋄ →0
                               :Else

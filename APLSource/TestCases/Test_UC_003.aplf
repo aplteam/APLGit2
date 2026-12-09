@@ -28,7 +28,7 @@
  msg Assert rc=0
  →T.PassesIf 2=⍴⍴result5
  →T.PassesIf 0<≢result5
- →T.PassesIf 3=2⊃⍴result5
+ →T.PassesIf 4=2⊃⍴result5          ⍝ Status, path and the old path of a rename
 
  R←T._OK
 ⍝Done

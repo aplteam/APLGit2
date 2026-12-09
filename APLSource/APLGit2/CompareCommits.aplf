@@ -53,22 +53,22 @@
          list←0 1 1 Status folder            ⍝ "allUntracked": a new folder must not hide its files
          :If 0<≢list
              list[;2]←CombineStatus¨↓list[;1 2]  ⍝ Staged or not makes no difference to the working area
+             list[;4]←list[;4]{0=≢⍺:⍵ ⋄ ⍺}¨list[;3]   ⍝ The path in the commit: the old one for a rename
          :EndIf
      :Else
          list←folder DiffBetween hash1 hash2
-         list←(list,' ')[;3 1 2]
+         list←(list,' ')[;3 1 2 2]           ⍝ No renames ("--no-renames"), so the path is the same in both
      :EndIf
+     ⍝ From here on: [;3] the path now, [;4] the path in the commit
      :If 0<≢∊list
          ⎕←'Total number of files found: ',⍕≢list
          :If 0<≢source←U.GetSourceFolder folder
              list←(source{⍺∘≡¨(≢⍺)↑¨⍵}list[;3])⌿list
          :EndIf
-         list⌿⍨←ListOfDyalogFilesExtensions∊⍨{3⊃⎕NPARTS ⍵}¨⊢/list
+         list⌿⍨←ListOfDyalogFilesExtensions∊⍨{3⊃⎕NPARTS ⍵}¨list[;3]
          :If 0<≢list
              ⎕←(⍕≢list),' APL source file',((1<≢list)/'s'),' found to compare'
              (filename1 filename2)←'txt'∘F.GetTempFilename2¨2⍴⊂''
-             buff←↑HandleRenames¨list[;3]            ⍝ Per file: the path in the commit, the path now
-             list←list[;1 2],⌽buff                   ⍝ [;3] the path now, [;4] the path in the commit
              noofBytes←CompareCommits_ list(branch,': ',hash1)(branch,': ',hash2)folder branch hash1 hash2 filename1 filename2 space
              :If 0=noofBytes
                  ⎕NDELETE filename1 filename2
