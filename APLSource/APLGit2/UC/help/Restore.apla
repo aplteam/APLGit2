@@ -4,4 +4,10 @@
  ''
  'It will present a list of possible candidates to the user for selection. APL objects are'
  'listed by their APL name, every other file by its path relative to the root of the project.'
+ ''
+ 'Only the files are restored. Bringing the workspace in line with them is a matter for'
+ 'Link, not for this command.'
+ ''
+ 'Whatever changes the selected files had in the working area are lost; they cannot be'
+ 'brought back.'
 )

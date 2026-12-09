@@ -1,7 +1,7 @@
- r←FetchFromIndex(space folder);status;mat;ind;files;names;cmd;result;rc;msg;project
+ r←Restore(space folder);status;mat;ind;files;names;cmd;result;rc;msg;project
 ⍝ Fetch file(s) from the index that have been modified (or deleted) from the working area.\\
 ⍝ Files that are not APL source are offered as well; they are listed by their path.
- r←'Working area is clean, nothing can be brought back from the index'
+ r←'Nothing in the working area differs from the index, so there is nothing to restore'
  project←folder
  :If 0<≢space                       ⍝ The space identifies the project best when we have it
      project←⍕space

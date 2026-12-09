@@ -1,6 +1,6 @@
  R←Test_API_015(stopFlag batchFlag);⎕TRAP;C;warnWas;logWas;res
-⍝ Runs "FetchFromIndex" on a modified APL object, on a deleted one, and on a modified file that
-⍝ is not APL source at all. Until 1.2.1 the command filtered its candidates down to APL source,
+⍝ Restore brings back a modified APL object, a deleted one and a modified file that is not APL source.
+⍝ Until 1.2.1 the command (then called FetchFromIndex) filtered its candidates down to APL source,
 ⍝ so something like README.md could not be brought back with it, and it asked Link for the APL
 ⍝ name of every candidate a second time - including the deleted ones, which cannot be named and
 ⍝ which only made Link complain. It now takes both the paths and the names from <Status>.\\
@@ -19,7 +19,7 @@
 
  C.AddAutomation'Select' 'SelectFilesToRestore@' 'a'                    ⍝ "a" for "all"
  ⎕SE.Link.U.WARNLOG←0⍴⊂''
- res←G.FetchFromIndex'#.Proj_4'∆Folder4
+ res←G.Restore'#.Proj_4'∆Folder4
  →T.GoToTidyUp∨/∨/¨'Helper.aplf'∘⍷¨⎕SE.Link.U.WARNLOG   ⍝ Link was asked to name a file that is gone
 
  ⍝ All three were on offer, each of them named as well as it can be:

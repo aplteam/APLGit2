@@ -82,7 +82,6 @@ Names marked with `]` are available as user commands; the others are API functio
   CurrentBranch           Reports the current branch
  ]Diff                    Returns files in the working directory that differ from HEAD
   EstablishProject        Works out the project to act on
- ]FetchFromIndex          Fetches file(s) from the index that were modified or deleted
  ]GetLastCommit           Reports the latest commit
   GetPathFromProject      Gets the path on disk where the given project lives
   GetProjectFromPath      Gets the path in the workspace from a project's disk path
@@ -99,6 +98,7 @@ Names marked with `]` are available as user commands; the others are API functio
  ]Push                    Pushes the current branch
  ]RefLog                  Prints a log of all references to the session
  ]Repack                  Optimises Git's internal storage, saving space & speeding things up
+ ]Restore                 Restores file(s) from the index that were modified or deleted
  ]ShowLastVersionInIndex  Shows the last version of an APL object in the index
  ]Squash                  Squashes some commits; the user is asked which ones
  ]StashApply              Applies the last or the given stash, keeps it in the stash cache
