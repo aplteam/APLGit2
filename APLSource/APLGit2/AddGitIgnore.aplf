@@ -34,8 +34,10 @@
          q←⊂'AddDestinationFolder@Would you like to add the destination folder:'
          q,←⊂cfg.CIDER.distributionFolder
          q,←⊂'to .gitignore?'
-     :AndIf 1 CommTools.YesOrNo q
-         buff,←⊂{((~(⊃⍵)∊'/\')/'/'),FilesAndDirs.AddTrailingSep ⍵}cfg.CIDER.distributionFolder
+         :If quiet
+         :OrIf 1 CommTools.YesOrNo q
+             buff,←⊂{((~(⊃⍵)∊'/\')/'/'),FilesAndDirs.AddTrailingSep ⍵}cfg.CIDER.distributionFolder
+         :EndIf
      :EndIf
      ind←1
      :If ⎕NEXISTS path,'/.gitignore'

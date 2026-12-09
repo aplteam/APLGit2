@@ -1,0 +1,32 @@
+ R←Test_API_154(stopFlag batchFlag);⎕TRAP;tempFolder;parms;res;data;expected;C
+⍝ AddGitIgnore in quiet mode adds the distribution folder of a Cider project without asking (issue #23).
+⍝ The question is answered "N" by automation: if it is asked again, "/Dist/" goes missing and the
+⍝ test fails rather than waiting for an answer.
+ ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
+ R←T._Failed
+
+ C←G.CommTools
+ tempFolder←FilesAndDirs.GetTempSubDir'APLGit2-',⊃⎕SI
+ (tempFolder,'/')⎕NCOPY⍠('Wildcard' 1)⊢##.CiderConfig.HOME,'/TestData/CiderProject/*'
+ {}tempFolder G.U.RunGitCommand'init -q'   ⍝ APLGit2 takes only a Git-managed folder for a project
+ parms←⎕SE.Cider.CreateOpenParms''
+ parms.folder←tempFolder
+ parms.batch←1
+ parms.watch←'ns'
+ {}⎕SE.Cider.OpenProject parms
+
+ C.AddAutomation'YesOrNo' 'AddDestinationFolder@' 'N'
+ res←1 G.AddGitIgnore tempFolder
+ →T.GoToTidyUp~∨/'.gitignore created in'⍷res
+ data←⊃FilesAndDirs.NGET(tempFolder,'/.gitignore')1
+ expected←'aplcore' 'CONTINUE' 'CONTINUE.dws' 'conga.crash' '/packages_dev/*' '!/packages_dev/apl-dependencies.txt' '!/packages_dev/apl-buildlist.json' '/Dist/'
+ →T.GoToTidyUp expected≢data
+
+ R←T._OK
+
+∆TidyUp:
+ C.Cleanup
+ {}0 ⎕SE.Cider.CloseProject'#.BooBoo'
+ Assert 0=⊃FilesAndDirs.RmDir tempFolder
+ #.⎕EX'BooBoo'
+⍝Done

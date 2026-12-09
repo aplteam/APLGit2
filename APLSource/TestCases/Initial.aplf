@@ -13,7 +13,7 @@
 ⍝ * 131-133  CompareCommits
 ⍝ * 140-144  Squash
 ⍝ * 148      ListIssues
-⍝ * 151-153  IsGitInstalled and AddGitIgnore
+⍝ * 151-154  IsGitInstalled and AddGitIgnore
 ⍝ * 160-162  Add and Commit
 ⍝ * 170-174  NoOfUntrackedFiles, Version, BeautifyDateTime and Methods
 ⍝ * 180      Checks that every user command has an API equivalent
