@@ -1,5 +1,7 @@
  (rc msg result)←path RunGitCommand command;cmd;buff
  path←{'/'@(⍸'\'=⍵)⊣⍵}path
+ ⍝ Git takes an empty -C as the current directory, which might be any repository at all
+ 'No project folder: no project is open, or the selection was cancelled'Assert 0<≢path
  ⍝ Without "core.quotepath=off" Git escapes any non-ASCII character in a path (octal, and the
  ⍝ whole path in double quotes), so APL names like "Cleanup_UC∆Stash1" would not survive
  cmd←'-c core.quotepath=off -C "',path,'" ',command

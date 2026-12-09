@@ -1,10 +1,14 @@
  R←Test_API_003(stopFlag batchFlag);⎕TRAP;hash;dmx
-⍝ Runs "GetLastCommit"
+⍝ GetLastCommit returns the hash of the last commit, and refuses an empty folder rather than ask Git about the current directory.
  ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
  R←T._Failed
 
- hash←G.GetLastCommit''
- →T.PassesIf 40=≢hash
+ :Trap 811
+     {}G.GetLastCommit''
+     →T.FailsIf 1
+ :Else
+     →T.PassesIf∨/'No project folder'⍷⎕DMX.EM
+ :EndTrap
 
  hash←G.GetLastCommit ∆Folder1
  →T.PassesIf 40=≢hash
