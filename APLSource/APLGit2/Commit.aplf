@@ -1,4 +1,4 @@
-  r←{msg}Commit y;project;buff;rc;⎕TRAP;cb;path;cmd;tfn;msg_;space;msg;amendFlag
+  r←{msg}Commit y;project;buff;rc;⎕TRAP;cb;path;cmd;tfn;msg_;space;msg;amendFlag;qdmx
 ⍝ Commit changes.\\
 ⍝ `y` must be one of:
 ⍝   * Fully qualified name of a namespace that is an opened Cider project
@@ -31,14 +31,18 @@
      cmd←'commit -F "',tfn,'"'
  :EndIf
  msg_←msg                       ⍝ <RunGitCommand> overwrites `msg` with what Git has to say
- (rc msg buff)←path U.RunGitCommand cmd
- :If 0<≢tfn
-     F.DeleteFile tfn
- :EndIf
+ :Trap 127 128                      ⍝ What <RunGitCommand> signals; the message file must go anyway
+     (rc msg buff)←path U.RunGitCommand cmd
+ :Else
+     qdmx←⎕DMX
+     F.DeleteFile(0<≢tfn)/⊂tfn
+     qdmx.EM ⎕SIGNAL qdmx.EN
+ :EndTrap
+ F.DeleteFile(0<≢tfn)/⊂tfn
  :If ∨/'nothing to commit, working tree clean'⍷∊buff
      r←buff
  :Else
-     (cmd,' ⍝ Message: ',msg_,⊃,/(⎕UCS 13),¨⊆buff)U.Assert 0=rc
+     (cmd,' ⍝ Message: ',msg_,⊃,/(⎕UCS 13),¨(⊆msg),⊆buff)U.Assert 0=rc   ⍝ Hooks, gpg and index.lock speak on stderr
      r←buff
  :EndIf
 ⍝Done

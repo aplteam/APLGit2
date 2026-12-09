@@ -1,0 +1,24 @@
+ R←Test_API_163(stopFlag batchFlag);⎕TRAP;tempDir;qdmx;rc;msg
+⍝ Commit reports why Git refused, for example what a pre-commit hook wrote to stderr.
+ ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
+ R←T._Failed
+ tempDir←FilesAndDirs.GetTempSubDir'APLGit2-',⊃⎕SI
+ {}1 G.Init tempDir
+ (⊂∊'#!/bin/sh' 'echo "Rejected by the hook" >&2' 'exit 1',¨⎕UCS 10)⎕NPUT tempDir,'/.git/hooks/pre-commit'   ⍝ LF only: it is a shell script
+ (⊂'Hello')⎕NPUT tempDir,'/a.txt'
+ tempDir G.Add''
+
+ :Trap 0
+     {}'Should fail'G.Commit tempDir
+     →T.GoToTidyUp 1
+ :Else
+     qdmx←⎕DMX
+     →T.GoToTidyUp~∨/'Rejected by the hook'⍷qdmx.EM
+ :EndTrap
+
+ R←T._OK
+
+∆TidyUp:
+ (rc msg)←FilesAndDirs.RmDirByForce tempDir
+ msg Assert rc=0
+⍝Done
