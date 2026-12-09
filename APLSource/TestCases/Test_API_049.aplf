@@ -1,0 +1,36 @@
+ R←Test_API_049(stopFlag batchFlag);⎕TRAP;tempDir;parms;log;rc;msg;buff
+⍝ Log finds the history of a deleted file with a blank in its name, and works with HEAD detached.
+ ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
+ R←T._Failed
+ tempDir←FilesAndDirs.GetTempSubDir'APLGit2-',⊃⎕SI
+ {}1 G.Init tempDir
+ (⊂'Hello')⎕NPUT tempDir,'/a b.txt'
+ tempDir G.Add''
+ {}'Added'G.Commit tempDir
+ ⎕NDELETE tempDir,'/a b.txt'
+ tempDir G.Add''
+ {}'Deleted'G.Commit tempDir
+
+ parms←⎕NS''
+ parms.name←'./a b.txt'
+ log←parms G.Log tempDir
+ →T.GoToTidyUp'Deleted' 'Added'≢log[;4]
+
+ (rc msg buff)←tempDir G.U.RunGitCommand'checkout -q -b feature'
+ msg Assert 0=rc
+ (⊂'More')⎕NPUT tempDir,'/c.txt'
+ tempDir G.Add''
+ {}'On feature'G.Commit tempDir
+ (rc msg buff)←tempDir G.U.RunGitCommand'checkout -q --detach'
+ msg Assert 0=rc
+ parms←⎕NS''
+ parms.branch←'feature'
+ log←parms G.Log tempDir
+ →T.GoToTidyUp(,⊂'On feature')≢log[;4]
+
+ R←T._OK
+
+∆TidyUp:
+ (rc msg)←FilesAndDirs.RmDirByForce tempDir
+ msg Assert rc=0
+⍝Done

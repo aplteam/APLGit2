@@ -42,7 +42,10 @@
  cmd←'log '
  :If 0<≢parms.branch
      cmd,←parms.branch,' '
-     unwantedBranches←((⊂' *')~⍨¨ListBranches folder)~⊂parms.branch
+     ⍝ The names as such: what `ListBranches` shows carries markers like "* " and "+ ", and "(HEAD detached at …)"
+     (rc msg buff)←folder U.RunGitCommand'for-each-ref --format=%(refname:short) refs/heads'
+     msg U.Assert 0=rc
+     unwantedBranches←((0<≢¨buff)/buff)~⊂parms.branch
      cmd,←⊃,/{'--not ',⍵,' '}¨unwantedBranches
  :EndIf
  :If ¯1≢parms.max
@@ -54,7 +57,7 @@
  :EndIf
  cmd,←'--date=',U.GetDateFormat
  :If 0<≢parms.name
-     cmd,←' ',⊃project IdentifyObject parms.name
+     cmd,←' -- ',U.QuotePath⊃project IdentifyObject parms.name   ⍝ "--": a deleted file is no revision
  :EndIf
  (rc msg buff)←folder U.RunGitCommand cmd
  msg U.Assert 0=rc
