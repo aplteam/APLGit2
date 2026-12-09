@@ -43,6 +43,8 @@
  '      remote-tracking "main" or "master" already holds. Those are now left out as well'
  '    * `GetMostRecentAncestor`, and with it `CompareCommits`, failed with INDEX ERROR when'
  '      a project had neither a "main" nor a "master" branch'
+ '    * When merging into an existing .gitignore, `AddGitIgnore` removed blank lines and'
+ '      repeated lines, and turned backslashes into slashes in lines the user had written'
  '* 1.3.1 ⋄ 2026-10-08'
  '  * Bug fixes'
  '    * `Add` did not cope with a path that Git had already put into double-quotes'

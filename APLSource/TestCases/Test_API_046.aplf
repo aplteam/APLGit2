@@ -1,0 +1,22 @@
+ R←Test_API_046(stopFlag batchFlag);⎕TRAP;tempDir;rc;msg;buff;existing;expected;data
+⍝ AddGitIgnore merging into an existing .gitignore keeps its blank lines, repeated lines and escapes, and appends only what is missing.
+ ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
+ R←T._Failed
+
+ tempDir←FilesAndDirs.GetTempSubDir'APLGit2-',⊃⎕SI
+ (rc msg buff)←tempDir G.U.RunGitCommand'init -q'
+ →T.GoToTidyUp 0≠rc
+ existing←'# Section A' 'aplcore' '' '# Section B' '\#literal' '' '# Section A'
+ (⊂existing)FilesAndDirs.NPUT(tempDir,'/.gitignore')1
+
+ {}1 G.AddGitIgnore tempDir
+ data←⊃FilesAndDirs.NGET(tempDir,'/.gitignore')1
+ expected←existing,'CONTINUE' 'CONTINUE.dws' 'conga.crash'   ⍝ "aplcore" is there already
+ →T.GoToTidyUp expected≢data
+
+ R←T._OK
+
+∆TidyUp:
+ (rc msg)←FilesAndDirs.RmDirByForce tempDir
+ msg Assert rc=0
+⍝Done
