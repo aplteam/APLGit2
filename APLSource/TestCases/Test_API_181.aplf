@@ -1,0 +1,13 @@
+ R←Test_API_181(stopFlag batchFlag);⎕TRAP;niladic;monadic
+⍝ The API covers that change nothing return the same as the functions they forward to.
+ ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
+ R←T._Failed
+
+ niladic←'Version' 'IsGitInstalled' 'Methods'
+ monadic←'CurrentBranch' 'IsDirty' 'Status' 'ListBranches' 'IsGitProject' 'NoOfUntrackedFiles'
+ monadic,←'GetLastCommit' 'Log' 'StashList' 'EstablishProject'
+ →T.PassesIf∧/{(G.API⍎⍵)≡G⍎⍵}¨niladic
+ →T.PassesIf∧/{((G.API⍎⍵)∆Folder1)≡(G⍎⍵)∆Folder1}¨monadic
+
+ R←T._OK
+⍝Done

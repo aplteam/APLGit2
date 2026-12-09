@@ -27,4 +27,5 @@
      3 ⎕MKDIR testPath  ⍝
      T.codeCoverage←⎕NEW CodeCoverage(,⊂'#.',{⍵,'.',⍵}2↓⍕⎕THIS.##)
      T.codeCoverage.filename←testFilename
+ T.codeCoverage.ignore←'#.',({⍵,'.',⍵}2↓⍕⎕THIS.##),'.API'   ⍝ One-line covers; the tests call what they forward to
  :EndIf
