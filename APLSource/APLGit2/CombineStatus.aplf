@@ -4,12 +4,12 @@
 ⍝ commit, no matter whether a change is staged or not:
 ⍝ * "?" untracked
 ⍝ * "D" gone from the working area
-⍝ * "A" unknown to the last commit
+⍝ * "A" unknown to the last commit, whether staged ("A ") or only announced with `git add -N` (" A")
 ⍝ * "M" anything else, a rename included: the last commit knows that file under its old name
 ⍝ * " " a file that was added and deleted again: there is nothing to compare
      '??'≡⍵:'?'
      'AD'≡⍵:' '
      'D'∊⍵:'D'
-     'A'=⊃⍵:'A'
+     'A'∊⍵:'A'
      'M'
  }

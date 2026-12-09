@@ -1,0 +1,24 @@
+ R←Test_API_135(stopFlag batchFlag);⎕TRAP;fn1;fn2;rc;msg;buff
+⍝ CompareCommits on a dot handles a file that was only announced with "git add -N".
+⍝ Acts on the fixture, because the file must be known to Link; it therefore restores it.
+ ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
+ R←T._Failed
+ fn1←fn2←''
+ 'Proj_4 is not clean: an earlier test left changes behind'Assert 0=≢0 1 G.Status ∆Folder4   ⍝ The tidy-up would destroy them
+
+ →T.GoToTidyUp'A'≢G.CombineStatus' A'
+
+ (⊂' r←New9' ' r←1')⎕NPUT ∆Folder4,'/APLSource/New9.aplf'
+ (rc msg buff)←∆Folder4 G.U.RunGitCommand'add -N APLSource/New9.aplf'
+ msg Assert 0=rc
+ (fn1 fn2)←2↑∆Folder4 G.CompareCommits'.'
+ →T.GoToTidyUp~∧/⎕NEXISTS fn1 fn2
+
+ R←T._OK
+
+∆TidyUp:
+ {}∆Folder4 G.U.RunGitCommand'reset -q -- APLSource/New9.aplf'   ⍝ Leave the fixture as we found it
+ FilesAndDirs.DeleteFile ∆Folder4,'/APLSource/New9.aplf'
+ :Trap 0 ⋄ FilesAndDirs.DeleteFile fn1 ⋄ :EndTrap
+ :Trap 0 ⋄ FilesAndDirs.DeleteFile fn2 ⋄ :EndTrap
+⍝Done
