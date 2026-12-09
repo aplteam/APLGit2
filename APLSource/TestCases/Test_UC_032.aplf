@@ -1,0 +1,41 @@
+ R←Test_UC_032(stopFlag batchFlag);⎕TRAP;tempDir;stop;rc;msg;buff;C;log
+⍝ ]Commit shows changes staged before it ran and commits nothing when the user declines them.
+ ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
+ R←T._Failed
+ stop←0
+ C←∆GetRefToCommTools
+ tempDir←FilesAndDirs.GetTempSubDir'APLGit2-',⊃⎕SI
+ {}1 G.Init tempDir
+ (⊂'a')⎕NPUT tempDir,'/a.txt'
+ (⊂'b')⎕NPUT tempDir,'/b.txt'
+ tempDir G.Add''
+ {}'Initial commit'G.Commit tempDir
+ (rc msg buff)←tempDir G.U.RunGitCommand'rm -q b.txt'   ⍝ Staged before ]Commit runs
+ msg Assert 0=rc
+ (⊂'a2')⎕NPUT(tempDir,'/a.txt')1
+
+ C.AddAutomation'YesOrNo' 'StageAll@' 'n'
+ C.AddAutomation'Select' 'SelectFiles2Stage@' 'a'
+ C.AddAutomation'YesOrNo' 'CommitStaged@' 'n'
+ (rc msg buff)←stop ∆UCMD'Commit "',tempDir,'" -m="Should not happen"'
+ msg Assert rc=0
+ →T.GoToTidyUp~∨/'Cancelled by user'⍷∊buff
+ log←G.Log tempDir
+ →T.GoToTidyUp 1≠≢log
+ buff←0 1 G.Status tempDir
+ →T.GoToTidyUp~∨/(buff[;1]='D')∧buff[;3]≡¨⊂'b.txt'   ⍝ Still staged
+
+ 1 C.AddAutomation'YesOrNo' 'CommitStaged@' 'y'
+ (rc msg buff)←stop ∆UCMD'Commit "',tempDir,'" -m="Both"'
+ msg Assert rc=0
+ log←G.Log tempDir
+ →T.GoToTidyUp'Both'≢⊃log[;4]
+ →T.GoToTidyUp 0≠≢G.Status tempDir
+
+ R←T._OK
+
+∆TidyUp:
+ C.Cleanup
+ (rc msg)←FilesAndDirs.RmDirByForce tempDir
+ msg Assert rc=0
+⍝Done

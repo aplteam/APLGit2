@@ -1,15 +1,17 @@
- r←Commit(space folder args);ref;branch;rc;data;flag;currentBranch;status;ind;noOf;buff;amend;commitMsg;msg
+ r←Commit(space folder args);ref;branch;rc;data;flag;currentBranch;status;ind;noOf;buff;amend;commitMsg;msg;stagedAll;staged;q
 ⍝ Desc: Performs a commit on the current branch
 ⍝ Parse: 1s -m= -amend
 ⍝ Project: 1
  branch←##.CurrentBranch folder
  amend←0 args.Switch'amend'
  commitMsg←''args.Switch'm'
+ stagedAll←0
  :If 0<noOf←##.NoOfUntrackedFiles folder
      buff←branch,'" has ',(⍕noOf),' unstaged change',((1<noOf)/'s'),' - shall Git''s "Add -A" command be executed?'
      :If ##.CommTools.YesOrNo'StageAll@Branch "',buff
          (rc msg data)←folder ##.U.RunGitCommand'add -A'
          msg Assert 0=rc
+         stagedAll←1
      :Else
          status←##.Status folder
          :If ∨/(↓status[;1 2])∊'UU' 'AA' 'DD' '!!'
@@ -24,6 +26,20 @@
              :If 0<≢ind
                  folder ##.Add status[ind;3]   ⍝ For a rename the new path
              :EndIf
+         :EndIf
+     :EndIf
+ :EndIf
+ ⍝ Git commits everything staged, including what was staged before this command ran (by a commit
+ ⍝ cancelled after "Add -A", for example). The list above shows only what is not staged, so what
+ ⍝ goes into the commit is shown here. Not after "Add -A": then the user asked for everything.
+ :If ~stagedAll
+     status←0 1 ##.Status folder
+     :If 0<≢staged←(~status[;1]∊' ?')⌿status
+         q←⊂'CommitStaged@These changes are staged and will be committed:'
+         q,←{'  ',(⊃⍵),' ',(2⊃⍵),(0<≢3⊃⍵)/' (renamed from ',(3⊃⍵),')'}¨↓staged[;1 3 4]
+         q,←⊂'Continue?'
+         :If ~##.CommTools.YesOrNo q
+             r←'Cancelled by user: nothing was committed, and what is staged stays staged' ⋄ :Return
          :EndIf
      :EndIf
  :EndIf

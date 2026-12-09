@@ -16,6 +16,7 @@
  C←∆GetRefToCommTools
  C.AddAutomation'YesOrNo' 'StageAll@' 'n'
  C.AddAutomation'Select' 'SelectFiles2Stage@' 'a'
+ C.AddAutomation'YesOrNo' 'CommitStaged@' 'y'   ⍝ The confirmation of what is staged
  (rc msg result)←stop ∆UCMD'Commit "',∆Folder1,'" -m="It''s a message"'
  msg Assert rc=0
  →T.PassesIf 2≤≢result
