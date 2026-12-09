@@ -39,6 +39,8 @@
  '      a staged rename. It now stashes everything; with "?" a staged rename is refused with a'
  '      message, because Git cannot stash part of one. `]Commit` failed on a renamed file the user'
  '      selected for staging'
+ '    * In a clone without a local "main" or "master", `Squash` offered commits that the'
+ '      remote-tracking "main" or "master" already holds. Those are now left out as well'
  '    * `GetMostRecentAncestor`, and with it `CompareCommits`, failed with INDEX ERROR when'
  '      a project had neither a "main" nor a "master" branch'
  '* 1.3.1 ⋄ 2026-10-08'

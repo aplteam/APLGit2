@@ -1,12 +1,13 @@
-r←{x}Squash y;msg;noOf;folder;currentBranch;buff;rc;more;commits;historyPath;space;noOf_;caption;tfn
+ r←{x}Squash y;msg;noOf;folder;currentBranch;buff;rc;more;commits;historyPath;space;noOf_;caption;tfn
 ⍝ Squashes some commits of the current branch into a single one.\
 ⍝ You can provide as a right argument:\
 ⍝  * A char vector; treated as commit message
 ⍝  * An integer; treated as number of commits to be squashed
 ⍝  * Any combination of message and number of commits in any sequence
 ⍝  * An empty vector\
-⍝ The candidates are the commits of the current branch since it branched off "main" or "master";
-⍝ on "main" or "master" itself all commits are candidates. See `ListSquashCandidates`.\
+⍝ The candidates are the commits of the current branch that "main" or "master" (local or
+⍝ remote-tracking) do not hold yet; on "main" or "master" itself all commits are candidates.
+⍝ See `ListSquashCandidates`.\
 ⍝ If the number of commits to be squashed was not defined or is 0, a list of all candidates
 ⍝ (commits) will be presented to you for selection.\
 ⍝ You may provide a meaningful message as the first right argument but if you don't you will be prompted.

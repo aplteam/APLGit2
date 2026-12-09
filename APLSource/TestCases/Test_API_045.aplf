@@ -1,0 +1,25 @@
+ R←Test_API_045(stopFlag batchFlag);⎕TRAP;tempDir;rc;msg;buff;list
+⍝ ListSquashCandidates leaves out what a remote-tracking "main" holds when there is no local "main", as in a clone of a feature branch.
+ ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
+ R←T._Failed
+
+ tempDir←FilesAndDirs.GetTempSubDir'APLGit2-',⊃⎕SI
+ (##.CiderConfig.HOME,'/TestData/CiderProject4.zip')ZipArchive.UnzipTo tempDir
+ (rc msg buff)←tempDir G.U.RunGitCommand'checkout -q feature'
+ →T.GoToTidyUp 0≠rc
+ ⍝ Turn the local "main" into a remote-tracking one: then only "origin/main" knows the shared history
+ (rc msg buff)←tempDir G.U.RunGitCommand'update-ref refs/remotes/origin/main main'
+ →T.GoToTidyUp 0≠rc
+ (rc msg buff)←tempDir G.U.RunGitCommand'branch -D main'
+ →T.GoToTidyUp 0≠rc
+
+ list←G.ListSquashCandidates tempDir'feature'
+ →T.GoToTidyUp 1≠≢list
+ →T.GoToTidyUp'Extra added on the feature branch'≢⊃list[1;4]
+
+ R←T._OK
+
+∆TidyUp:
+ (rc msg)←FilesAndDirs.RmDirByForce tempDir
+ msg Assert rc=0
+⍝Done

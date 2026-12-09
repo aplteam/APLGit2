@@ -2,15 +2,20 @@
 ⍝ Returns the commits `Squash` may combine on `branch`, the current branch, most recent first.\\
 ⍝ They come from following the first parent from HEAD, so the first n rows are exactly the
 ⍝ commits that "git reset --soft HEAD~n" takes back.\\
-⍝ On a branch other than "main" or "master" the list ends where the branch left that branch,
-⍝ because what is there already must not be squashed. On "main" or "master" itself, or when
-⍝ there is neither, all commits are listed.\\
+⍝ On a branch other than "main" or "master" the list stops at the first commit that "main" or
+⍝ "master" already holds, the local branches as well as the remote-tracking ones such as
+⍝ "origin/main", because what is there already must not be squashed. The remote-tracking ones
+⍝ matter in a clone that has no local "main". On "main" or "master" itself, or when there is
+⍝ neither, all commits are listed.\\
 ⍝ Columns are those of `GetLogFormat`: [;1] hash, [;2] committer, [;3] date, [;4] subject.
  r←0 4⍴⊂''
  range←'HEAD'
  :If ~(⊂branch)∊'main' 'master'
- :AndIf ∨/'main' 'master'∊2↓¨ListBranches folder
-     range←(GetMostRecentAncestor folder),'..HEAD'
+     (rc more buff)←folder U.RunGitCommand'for-each-ref --format="%(refname:short)" "refs/heads/main" "refs/heads/master" "refs/remotes/*/main" "refs/remotes/*/master"'
+     more U.Assert 0=rc
+     :If 0<≢buff
+         range,←' --not',∊' ',¨buff
+     :EndIf
  :EndIf
  (rc more buff)←folder U.RunGitCommand'log --first-parent --date=short --pretty=format:"',U.GetLogFormat,'" ',range
  more U.Assert 0=rc
