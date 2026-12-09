@@ -1,9 +1,10 @@
- {r}←InitializeGitUserCommand dummy;version
+ {r}←InitializeGitUserCommand dummy;version;minimum
 ⍝ Propagate refs
  r←⍬
  'Cider is required but not available'Assert 9=⎕SE.⎕NC'Cider'
- version←⊃⊃(//)⎕VFI{⍵/⍨2>+\⍵='.'}{⍵↑⍨¯1+⌊/⍵⍳'+-'}⎕SE.Cider.Version
- 'APLGitt2 needs at least Cider 0.55.0'Assert 0.55≤version
+ minimum←0 55 0
+ version←3↑⊃(//)⎕VFI' '@('.'∘=){⍵↑⍨¯1+⌊/⍵⍳'+-'}⎕SE.Cider.Version
+ ('APLGit2 needs at least Cider ',1↓∊'.',¨⍕¨minimum)Assert 1=⊃⍋↑minimum version   ⍝ Grading the rows compares major, minor and patch in turn
  U.A←A←APLTreeUtils2
  U.F←F←FilesAndDirs
 ⍝Done
