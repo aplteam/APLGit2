@@ -1,7 +1,7 @@
 (
- 'The ]APLGit2.* user commands are particularly useful when used in conjunction with the project'
- 'manager Cider or acre, but they can be used without Cider/acre as well, though you must then'
- 'specify the folder you wish the user command to act on.'
+ 'The ]APLGit2.* user commands need Cider 0.55.0 or later in ⎕SE, even for a project that Cider'
+ 'does not manage. Without it every command fails with an error that says so.'
+ 'For a folder that is not an open Cider or acre project, specify the folder as an argument.'
  ''
  'Note that APLGit2 does not accept URLs pointing to GitHub, it works only locally.'
  ''
