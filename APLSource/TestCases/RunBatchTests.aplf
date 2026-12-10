@@ -1,0 +1,12 @@
+ RunBatchTests;htmlFilename;verbose;rc;msg
+ Prepare
+ (rc msg)←T.RunBatchTests 1
+ :If 0≠rc
+     ⎕←↑{⍵↑⍨-1⍳⍨'----- '∘≡¨6↑¨⌽⍵}(¯30⌊-≢msg)↑msg
+ :EndIf
+ :If 0<≢T.codeCoverage
+     {}CodeCoverage.ProcessData T.codeCoverage.filename
+     verbose←2='Type of code coverage report' 0 1 CommTools.Select'Overview' 'Verbose'
+     htmlFilename←verbose CodeCoverage.CreateReport T.codeCoverage.filename
+     ⎕←']Open ',htmlFilename
+ :EndIf
