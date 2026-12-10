@@ -1,4 +1,6 @@
  (rc msg result)←{stopFlag}∆UCMD arg;qdmx
+⍝ Runs the user command ]APLGit2.`arg` and returns the error number (0 for none), the error
+⍝ message and the result. With `stopFlag` set, errors are not trapped.
  rc←0 ⋄ result←msg←''
  stopFlag←{0<⎕NC ⍵:⍎⍵ ⋄ 0}'stopFlag'
  :Trap (~stopFlag)/0

@@ -3,7 +3,7 @@
  ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
  R←T._Failed
 
- :Trap 0
+ :Trap G.U.ErrNo
      {}G.ListBranches'Does-not-exist'
      →T.FailsIf 1
  :Else

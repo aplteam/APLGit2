@@ -22,6 +22,7 @@
  R←T._OK
 
 ∆TidyUp:
+ {}∆StashDir ∆GitStash'clear'                   ⍝ A failure between push and pop leaves a stash behind
  (rc msg)←FilesAndDirs.RmDirByForce dir
  msg Assert 0=rc
 ⍝Done

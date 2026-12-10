@@ -21,7 +21,7 @@
  ⍝ Neither: an error rather than a wrong answer
  {}tempDir G.U.RunGitCommand'checkout -q -b dev'
  {}tempDir G.U.RunGitCommand'branch -D master'
- :Trap 0
+ :Trap G.U.ErrNo
      {}G.GetMainOrMaster tempDir
      →T.GoToTidyUp 1
  :Else

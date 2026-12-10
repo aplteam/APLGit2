@@ -1,5 +1,5 @@
  R←Test_Stash_010(stopFlag batchFlag);⎕TRAP;dir;rc;msg;buff;parms
-⍝ Executes StashListContent without a stash number (defaults to 0)
+⍝ StashListContent without a stash number lists the files of the latest stash.
  ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
  R←T._Failed
 

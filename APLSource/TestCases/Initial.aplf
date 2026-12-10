@@ -1,21 +1,21 @@
- Initial ns;result;buff;was;parms
+ Initial ns;result;buff;parms
 ⍝ 1. Create the needed references
 ⍝ 2. Set global `DEVELOPMENT` depending on user decision (if not running in batch mode)
-⍝ 3. Create two namespaces with (very little) content
-⍝ 4. Create two Cider projects from those two namespaces
-⍝ 5. Initialize both Cider projects as local Git repositories
+⍝ 3. Create three namespaces with (very little) content, Proj_1 to Proj_3
+⍝ 4. Create a Cider project from each of them, and initialise each as a local Git repository
+⍝ 5. Unzip the ready-made fixture Proj_4 and open it as a Cider project
 ⍝ The test cases of the "API" group are numbered in blocks, one per topic. That is what keeps
 ⍝ related test cases together without giving each of them a group of its own:
 ⍝ * 001-023  One test case per API function
 ⍝ * 024-028  Whatever needs the ready-made fixture Proj_4
 ⍝ * 029-042  Regression tests for the defects found in the 2026-09 review
-⍝ * 043-050  Regression tests for the defects found in the 2026-12 review
+⍝ * 043-052  Regression tests for the defects found in the 2026-12 review
 ⍝ * 100-104  Establishing a project from a name or a path
 ⍝ * 131-135  CompareCommits
 ⍝ * 140-144  Squash
-⍝ * 151-154  IsGitInstalled and AddGitIgnore
+⍝ * 152-154  AddGitIgnore
 ⍝ * 160-163  Add and Commit
-⍝ * 170-174  NoOfUntrackedFiles, Version, BeautifyDateTime and Methods
+⍝ * 170      NoOfUntrackedFiles
 ⍝ * 180-181  The API: every user command has an equivalent, and the covers reach their functions
 ⍝ A new test case joins the block it belongs to; every block has plenty of gaps left. Only a
 ⍝ family that needs setup and tear-down of its own gets a real group, like "Stash" does with

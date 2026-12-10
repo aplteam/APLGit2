@@ -1,21 +1,17 @@
- R←Test_API_142(stopFlag batchFlag);⎕TRAP;tempFolder;allCommits1;allCommits2;zipfile;noOf;msg;rc
-⍝ Runs "Squash" with the number of commits to be squased but no message on branch "dev"
+ R←Test_API_142(stopFlag batchFlag);⎕TRAP;tempFolder;allCommits1;allCommits2;zipfile;noOf;msg;rc;C
+⍝ Squash with a number but no message asks for one, and squashes that many commits into one carrying it.
  ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
  R←T._Failed
-
- :If batchFlag
-     R←T._NoBatchTest ⋄ →0
- :EndIf
-
- CommTools.Pause'This test needs you: when a ⎕ED window pops up, plug in "---" (three hyphens)'
 
  tempFolder←FilesAndDirs.GetTempSubDir⊃⎕SI
  zipfile←##.CiderConfig.HOME,'/TestData/TestProject.zip'
  zipfile ZipArchive.UnzipTo tempFolder
+ C←∆GetRefToCommTools
+ C.AddAutomation'AskForText' 'NoOfSquashsComment@' '---'   ⍝ Otherwise an edit window asks for the message
 
- allCommits1←##.APLGit2.Log tempFolder
- noOf←tempFolder ##.APLGit2.Squash 2
- allCommits2←##.APLGit2.Log tempFolder
+ allCommits1←G.Log tempFolder
+ noOf←tempFolder G.Squash 2
+ allCommits2←G.Log tempFolder
 
  →T.GoToTidyUp 0≠+/allCommits1[1 2;4]∊allCommits2[;4]
  →T.GoToTidyUp 2≠≢allCommits2
@@ -24,6 +20,7 @@
  R←T._OK
 
 ∆TidyUp:
+ C.Cleanup
  (rc msg)←FilesAndDirs.RmDirByForce tempFolder
  msg Assert rc=0
 ⍝Done

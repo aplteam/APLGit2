@@ -1,5 +1,5 @@
  R←Test_UC_022(stopFlag batchFlag);⎕TRAP;stop;rc;msg;hash;C
-⍝ Runs ]GetLastCommitHash on a specific branch
+⍝ ]GetLastCommit with -branch= returns the short hash of that branch.
  ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
  R←T._Failed
 

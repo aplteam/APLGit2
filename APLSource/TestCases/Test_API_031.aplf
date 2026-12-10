@@ -1,4 +1,5 @@
  R←Test_API_031(stopFlag batchFlag);⎕TRAP;tempDir;rc;msg;buff;res
+⍝ Status with verbose works on a detached HEAD.
 ⍝ Runs "Status" with "verbose" on a DETACHED HEAD. Git does not print an "On branch" line then,
 ⍝ so ⍸ returned an empty vector; ⍬⊃r hands back all of r, and the line that picks the branch name
 ⍝ out of it used to fail with DOMAIN ERROR.

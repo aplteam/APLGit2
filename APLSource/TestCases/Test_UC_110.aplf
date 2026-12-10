@@ -1,5 +1,5 @@
- R←Test_UC_110(stopFlag batchFlag);⎕TRAP;stop;rc;msg;buff;tempFolder;folder;q;parms;log;success;sourcePath;C
-⍝ Attempts to run "]CompareCommits" (uses ]CompareFiles for putting diffs on display)
+ R←Test_UC_110(stopFlag batchFlag);⎕TRAP;stop;rc;msg;buff;tempFolder;q;parms;log;success;sourcePath;C
+⍝ ]CompareCommits shows the differences in a comparison utility, which the user confirms.
  ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
  R←T._Failed
 
@@ -16,7 +16,7 @@
  q,←⊂' Would you like to run this test?'
  C←∆GetRefToCommTools
  :If 0=1 C.YesOrNo q
-     →0,R←T._NoBatchTest
+     →0,R←T._SkippedByUser
  :EndIf
 
  sourcePath←##.CiderConfig.HOME,'/TestData/CommTools.zip'
@@ -32,7 +32,7 @@
  stop←0
  (rc msg buff)←stop ∆UCMD'CompareCommits -project=#.CommTools'
  msg Assert rc=0
- →T.PassesIf 0=≢msg
+ →T.GoToTidyUp 0≠≢msg
 
  →T.GoToTidyUp~1 C.YesOrNo'Did a comparison utility show up?'
 
@@ -41,5 +41,6 @@
 ∆TidyUp:
  Assert 0 ⎕SE.Cider.CloseProject'#.CommTools'
  #.⎕EX'CommTools'
- {}FilesAndDirs.RmDir tempFolder
+ (rc msg)←FilesAndDirs.RmDirByForce tempFolder
+ msg Assert rc=0
 ⍝Done

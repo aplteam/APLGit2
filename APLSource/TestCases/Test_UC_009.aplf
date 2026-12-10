@@ -1,5 +1,5 @@
  R←Test_UC_009(stopFlag batchFlag);⎕TRAP;rc;msg;stop;result;C
-⍝ Runs ]IsGitProject
+⍝ ]IsGitProject without an argument says "yes" for the open project.
  ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
  R←T._Failed
 

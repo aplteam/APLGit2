@@ -1,4 +1,5 @@
  R←Test_API_028(stopFlag batchFlag);⎕TRAP;tempDir;rc;msg;buff;log;fn1;fn2;h1;h2;folders;folder
+⍝ CompareVersions works for a file that a commit renamed.
 ⍝ Runs "CompareVersions" on a file that was renamed by a commit. `ChangeLog` follows the file
 ⍝ across the rename, so it hands out commits that know the file only under its OLD name: asking
 ⍝ Git for "hash:new" fails.\\

@@ -1,5 +1,5 @@
  R←Test_Stash_011(stopFlag batchFlag);⎕TRAP;dir;rc;msg;buff;parms
-⍝ Executes StashListContent with an explicit stash number
+⍝ StashListContent with a stash number lists the files of that stash.
  ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
  R←T._Failed
 
@@ -11,11 +11,11 @@
  parms←##.APLGit2.CreateStashPushParms
  parms.addUntracked←1
  parms.folder←∆StashDir
- ##.APLGit2.StashPush parms
+ {}##.APLGit2.StashPush parms
 
  'Create!'FilesAndDirs.CheckPath dir
  (⊂'Hello2')⎕NPUT dir,'/file_2.txt'
- ##.APLGit2.StashPush parms
+ {}##.APLGit2.StashPush parms
  →T.GoToTidyUp 2≠≢##.APLGit2.StashList ∆StashDir
 
  buff←##.APLGit2.StashListContent ∆StashDir 1

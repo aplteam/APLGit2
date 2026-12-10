@@ -1,5 +1,5 @@
- R←Test_UC_121(stopFlag batchFlag);⎕TRAP;stop;rc;buff;was;tempFolder;allCommits2;allCommits1;zipfile;msg;C
-⍝ Attempts a Squash operation without a message
+ R←Test_UC_121(stopFlag batchFlag);⎕TRAP;stop;rc;buff;tempFolder;allCommits2;allCommits1;zipfile;msg;C
+⍝ ]Squash without -m= asks for the message and squashes the selected commits into one carrying it.
  ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
  R←T._Failed
 

@@ -1,4 +1,4 @@
- R←Test_UC∆Stash2_002(stopFlag batchFlag);⎕TRAP;dir;rc;msg;list;more;res
+ R←Test_UC∆Stash2_002(stopFlag batchFlag);⎕TRAP;dir;rc;list;more;res
 ⍝ ]StashPush stores the message it is given, and ]StashList shows it, with no argument.
  ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
  R←T._Failed
@@ -24,7 +24,7 @@
  (rc more list)←∆UCMD'StashList '
  more Assert rc=0
  →T.GoToTidyUp 2≠≢list
- →T.GoToTidyUp 0 1≢'stash@'∘{{⊃⊃(//)⎕VFI ⍵↑⍨¯1+⍵⍳'}'}⍵↓⍨(≢⍺)+1⍳⍨⍺⍷⍵}¨A.DLB∘A.DTB¨↓list
+ →T.GoToTidyUp 0 1≢∆StashNumbers list
  →T.GoToTidyUp 1 1≢∨/¨'First stash' 'Second stash'⍷¨⊂∊list
  {}∆StashDir ∆GitStash'clear'
  (rc more list)←∆UCMD'StashList '

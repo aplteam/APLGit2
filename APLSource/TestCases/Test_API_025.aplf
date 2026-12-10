@@ -1,6 +1,5 @@
  R←Test_API_025(stopFlag batchFlag);⎕TRAP;tempDir;filename1;filename2;hash1;hash2;rc;msg;folder1;folder2
-⍝ Runs "CompareVersions": checks that the two files it produces really do carry the two
-⍝ versions the two commits are holding.
+⍝ The two files CompareVersions produces carry the versions the two commits hold.
  ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
  R←T._Failed
  folder1←folder2←''

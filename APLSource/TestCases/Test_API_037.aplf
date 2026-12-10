@@ -20,7 +20,7 @@
  parms←⎕NS''
  parms.commit←∊buff
  res←parms G.Log tempDir
- →T.GoToTidyUp(≢res)≥≢log               ⍝ Something must have been filtered out
+ →T.GoToTidyUp 1≠≢res                    ⍝ Only HEAD is newer than HEAD~1
 
  ⍝ -name= must be resolved in THIS project, not in an open one
  parms←⎕NS''

@@ -1,5 +1,5 @@
  R←Test_API_152(stopFlag batchFlag);⎕TRAP;tempFolder;res
-⍝ Create a .gitignore file with AddGitignore
+⍝ AddGitIgnore with quiet creates a .gitignore and says so.
  ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
  R←T._Failed
 

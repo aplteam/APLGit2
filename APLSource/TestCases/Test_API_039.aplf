@@ -1,6 +1,6 @@
  R←Test_API_039(stopFlag batchFlag);⎕TRAP;tempDir;rc;msg;list;filename
-⍝ Checks that Git does not escape non-ASCII characters in a path. With "core.quotepath" at its
-⍝ default Git reports such a path octal-escaped and in double quotes, which turns a name like
+⍝ Paths with non-ASCII characters come back from Git unescaped, even with core.quotepath switched on.
+⍝ With "core.quotepath" at its default Git reports such a path octal-escaped and in double quotes, which turns a name like
 ⍝ "Cleanup_UC∆Stash1.aplf" into something no caller can use. <RunGitCommand> therefore passes
 ⍝ "-c core.quotepath=off" with every call.\\
 ⍝ The private copy has "core.quotepath" switched ON deliberately: that is what Git does without

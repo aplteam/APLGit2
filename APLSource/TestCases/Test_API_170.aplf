@@ -1,5 +1,5 @@
  R←Test_API_170(stopFlag batchFlag);⎕TRAP;tempFolder;zipfile;rc;msg;noOf1;noOf2
-⍝ Runs "NoOfUntrackedFiles"
+⍝ NoOfUntrackedFiles counts the untracked files that were added.
  ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
  R←T._Failed
 

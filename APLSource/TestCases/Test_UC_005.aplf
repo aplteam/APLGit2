@@ -1,5 +1,5 @@
- R←Test_UC_005(stopFlag batchFlag);⎕TRAP;rc;tempDir;stop;msg
-⍝ Runs ]Init (initialize a folder for Git)
+ R←Test_UC_005(stopFlag batchFlag);⎕TRAP;rc;tempDir;stop;msg;buff
+⍝ ]Init with -quiet initialises a folder and adds .gitignore and .gitattributes.
  ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
  R←T._Failed
 

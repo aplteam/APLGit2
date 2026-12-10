@@ -1,4 +1,5 @@
  R←Test_API_133(stopFlag batchFlag);⎕TRAP;fn1;fn2;text1;text2;NA
+⍝ CompareCommits on a dot treats staged and unstaged changes of every kind alike.
 ⍝ Runs "CompareCommits" on a dot with every kind of change in the working area at once. The
 ⍝ working area is compared with the last commit, so whether a change is staged or not must not
 ⍝ make any difference:

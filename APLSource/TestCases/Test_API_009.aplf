@@ -1,5 +1,5 @@
  R←Test_API_009(stopFlag batchFlag);⎕TRAP;result
-⍝ Runs "ChangeLog"
+⍝ ChangeLog finds the commits of an APL name, a name relative to the project and a filename.
  ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
  R←T._Failed
 

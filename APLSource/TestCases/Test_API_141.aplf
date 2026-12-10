@@ -1,5 +1,5 @@
  R←Test_API_141(stopFlag batchFlag);⎕TRAP;tempFolder;allCommits1;allCommits2;zipfile;noOf;msg;rc;C
-⍝ Runs "Squash" with just a message but not the number of commits to be squased on branch "dev"
+⍝ Squash without a number asks for one, and squashes that many commits into one with the given message.
  ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
  R←T._Failed
 
@@ -8,11 +8,11 @@
  zipfile←##.CiderConfig.HOME,'/TestData/TestProject.zip'
  zipfile ZipArchive.UnzipTo tempFolder
 
- allCommits1←##.APLGit2.Log tempFolder
+ allCommits1←G.Log tempFolder
  C.AddAutomation'AskForNumber' 'NoOfSquashs@' 2
- noOf←tempFolder ##.APLGit2.Squash'All my changes'
- Assert 2=noOf  ⍝ If that fails the user did not enter "2"
- allCommits2←##.APLGit2.Log tempFolder
+ noOf←tempFolder G.Squash'All my changes'
+ →T.GoToTidyUp 2≠noOf
+ allCommits2←G.Log tempFolder
 
  →T.GoToTidyUp 0≠+/allCommits1[1 2;4]∊allCommits2[;4]
  →T.GoToTidyUp 2≠≢allCommits2

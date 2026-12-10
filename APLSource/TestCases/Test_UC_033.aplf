@@ -1,0 +1,17 @@
+ R←Test_UC_033(stopFlag batchFlag);⎕TRAP;rc;msg;result;stop;before;arg
+⍝ ]Squash refuses a number of commits that is not a non-negative integer, such as 3.5 or a date.
+ ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
+ R←T._Failed
+ stop←0
+ before←≢G.Log ∆Folder1
+
+ :For arg :In '3.5' '2026-01-01'
+     (rc msg result)←stop ∆UCMD'Squash "',∆Folder1,'" ',arg,' -m="Must not happen"'
+     →T.GoToTidyUp~∨/'non-negative integer'⍷msg
+ :EndFor
+ →T.GoToTidyUp before≠≢G.Log ∆Folder1        ⍝ Nothing was squashed
+
+ R←T._OK
+
+∆TidyUp:
+⍝Done

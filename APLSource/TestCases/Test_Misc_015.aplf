@@ -1,0 +1,14 @@
+ R←Test_Misc_015(stopFlag batchFlag);⎕TRAP;U
+⍝ U.UnquotePath removes Git's quotes and decodes its C escapes, the octal ones included.
+ ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
+ R←T._Failed
+ U←G.U.UnquotePath
+
+ →T.PassesIf'a b'≡U'"a b"'
+ →T.PassesIf'a"b\c'≡U'"a\"b\\c"'
+ →T.PassesIf('a',(⎕UCS 9),'b')≡U'"a\tb"'
+ →T.PassesIf('a',(⎕UCS 1),'b')≡U'"a\001b"'
+ →T.PassesIf'plain'≡U'plain'
+
+ R←T._OK
+⍝Done

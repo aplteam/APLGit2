@@ -1,21 +1,27 @@
- R←Test_Stash_013(stopFlag batchFlag);⎕TRAP;rc;msg;buff;dir
-⍝ Executes StashListContent with APL names
+ R←Test_Stash_013(stopFlag batchFlag);⎕TRAP;buff;dir;file;parms
+⍝ StashListContent reports the APL name of a stashed file that belongs to an open project.
  ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
  R←T._Failed
 
- dir←⊃{⍺,'/',⍵}/#.Proj_1.CiderConfig.(HOME CIDER.source)
+ dir←#.Proj_1.CiderConfig.HOME
+ file←⎕SE.Link.GetFileName'#.Proj_1.WhoAmI'
  Assert' '=1↑0⍴#.Proj_1.⎕FX↑{(⍵[1]),(⊂'⍝ '),(⍵[≢⍵])}⎕NR'#.Proj_1.WhoAmI'
  {}⎕SE.Link.Add'#.Proj_1.WhoAmI'
- buff←##.APLGit2.StashPush dir
- Assert∨/'Saved working directory and index state WIP on main:'⍷∊buff
+ parms←##.APLGit2.CreateStashPushParms
+ parms.folder←dir
+ parms.files←,⊂(1+≢F.EnforceSlash dir)↓F.EnforceSlash file   ⍝ Only this file: Proj_1 may hold other changes
+ buff←##.APLGit2.StashPush parms
+ →T.GoToTidyUp~∨/'Saved working directory and index state WIP on main:'⍷∊buff
  →T.GoToTidyUp 1≠≢##.APLGit2.StashList dir
 
  buff←##.APLGit2.StashListContent'#.Proj_1' 0
- →T.GoToTidyUp~F.IsFile buff[;1]
- →T.GoToTidyUp(,⊂'#.Proj_1.WhoAmI')≢buff[;2]
+ →T.GoToTidyUp~∧/F.IsFile¨buff[;1]
+ ⍝ A stash records the whole index, so whatever else is staged in Proj_1 is listed as well
+ →T.GoToTidyUp~(⊂'#.Proj_1.WhoAmI')∊buff[;2]
 
  R←T._OK
 
 ∆TidyUp:
  {}dir ∆GitStash'clear'
+ {}#.Proj_1.⎕FX⊃⎕NGET file 1                    ⍝ The file is back to what it was; the workspace must follow
 ⍝Done

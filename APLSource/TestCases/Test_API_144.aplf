@@ -1,5 +1,5 @@
  R←Test_API_144(stopFlag batchFlag);⎕TRAP;tempFolder;rc;msg;zipfile;qdmx;C
-⍝ Runs "Squash" on "main" with negative confirmation
+⍝ Squash on "main" signals "Cancelled by user" when the user declines.
  ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
  R←T._Failed
 
@@ -12,8 +12,8 @@
  Assert'main'≡G.CurrentBranch tempFolder
  C←G.CommTools
 
- :Trap 0
-     C.AddAutomation'YesOrNo' 'SquashOnMain@' 'n'  ⍝ Without confirmation an error must be thrown
+ :Trap G.U.ErrNo
+     C.AddAutomation'YesOrNo' 'SquashOnMain@' 'n'  ⍝ Declining signals an error
      {}tempFolder G.Squash'Squash first two commit' 2
      →T.GoToTidyUp 1
  :Else

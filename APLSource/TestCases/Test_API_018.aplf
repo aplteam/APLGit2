@@ -1,9 +1,9 @@
  R←Test_API_018(stopFlag batchFlag);⎕TRAP;result
-⍝ Runs "Public"
+⍝ Public returns a vector of names.
  ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
  R←T._Failed
 
- result←##.APLGit2.Public
+ result←G.Public
  →T.PassesIf 1≤≢result
  →T.PassesIf 1=⍴⍴result
  →T.PassesIf 2=|≡result

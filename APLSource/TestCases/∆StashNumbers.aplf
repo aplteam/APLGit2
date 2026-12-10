@@ -1,0 +1,6 @@
+ ∆StashNumbers←{
+ ⍝ Takes the lines `StashList` returns, a vector or a matrix, and returns the number N of
+ ⍝ "stash@{N}" in each of them.
+     list←{2=≢⍴⍵:A.DLB∘A.DTB¨↓⍵ ⋄ ⍵}⍵
+     'stash@'∘{{⊃⊃(//)⎕VFI ⍵↑⍨¯1+⍵⍳'}'}⍵↓⍨(≢⍺)+1⍳⍨⍺⍷⍵}¨list
+ }

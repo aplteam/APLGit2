@@ -1,12 +1,15 @@
- R←Test_API_022(stopFlag batchFlag);⎕TRAP;version
-⍝ Runs "Version"
+ R←Test_API_022(stopFlag batchFlag);⎕TRAP;version;number
+⍝ Version returns a text vector holding a semantic version number and a build number.
  ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
  R←T._Failed
 
  version←G.Version
- version←{⍵↑⍨¯1+⌊/⍵⍳'-+'}version
- →T.PassesIf 2=version+.='.'
- →T.PassesIf∧/(version~'.')∊⎕D
+ →T.PassesIf 1=≡version
+ →T.PassesIf' '=1↑0⍴version
+ →T.PassesIf'+'∊version
+ number←{⍵↑⍨¯1+⌊/⍵⍳'-+'}version
+ →T.PassesIf 2=number+.='.'
+ →T.PassesIf∧/(number~'.')∊⎕D
 
  R←T._OK
 ⍝Done

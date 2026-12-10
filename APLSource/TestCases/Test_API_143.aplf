@@ -1,5 +1,5 @@
- R←Test_API_143(stopFlag batchFlag);⎕TRAP;tempFolder;rc;msg;zipfile;log;noOf;log2;qdmx;C
-⍝ Runs "Squash" on "main" with positiv confirmation
+ R←Test_API_143(stopFlag batchFlag);⎕TRAP;tempFolder;rc;msg;zipfile;log;noOf;log2;C
+⍝ Squash on "main" squashes the commits when the user confirms.
  ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
  R←T._Failed
 
@@ -12,7 +12,7 @@
  {}'README polished'G.Commit tempFolder
  Assert'main'≡G.CurrentBranch tempFolder
  log←G.Log tempFolder
- C.AddAutomation'YesOrNo' 'SquashOnMain@' 'y'  ⍝ On "main", APL2Git must ask for confirmation
+ C.AddAutomation'YesOrNo' 'SquashOnMain@' 'y'  ⍝ On "main", APLGit2 must ask for confirmation
  noOf←tempFolder G.Squash'Squash first two commit' 2
  →T.GoToTidyUp noOf≠2
  log2←G.Log tempFolder

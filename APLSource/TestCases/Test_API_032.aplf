@@ -1,4 +1,5 @@
  R←Test_API_032(stopFlag batchFlag);⎕TRAP;tempDir;rc;msg;buff;parms
+⍝ StashPush stores the message as given, without a leading "=".
 ⍝ Runs "StashPush" with a message. The command used to be built as -m="..." and Git's option
 ⍝ parser takes everything after the option letter as the value, so every stash was stored with
 ⍝ a leading "=" in its message.

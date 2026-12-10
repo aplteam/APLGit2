@@ -1,4 +1,5 @@
  R←Test_Misc_010(stopFlag batchFlag);⎕TRAP;res
+⍝ U.RunProcess splits output that ends in CRLF into lines without a trailing CR.
 ⍝ Runs <U.RunProcess> against a process whose output ends in CRLF. The split tested for
 ⍝ `⎕UCS 10 13` - that is LF,CR - while CRLF is 13,10, so plain CRLF output was split on LF alone
 ⍝ and every line kept a trailing CR. Output containing a blank line matched and was split into

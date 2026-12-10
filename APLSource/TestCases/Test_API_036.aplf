@@ -1,4 +1,5 @@
  R←Test_API_036(stopFlag batchFlag);⎕TRAP;tempDir;rc;msg;buff;res
+⍝ ChangeLog returns a matrix with four columns for a repository without commits.
 ⍝ Runs "ChangeLog" against a repository without any commits. Git says "does not have any commits
 ⍝ yet", and that path used to return an empty VECTOR although the leading comment promises a
 ⍝ matrix with four columns.

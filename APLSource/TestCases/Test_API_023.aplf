@@ -1,5 +1,5 @@
  R←Test_API_023(stopFlag batchFlag);⎕TRAP;result
-⍝ Runs "Methods"
+⍝ Methods returns a matrix with three columns and at least one row.
  ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
  R←T._Failed
 

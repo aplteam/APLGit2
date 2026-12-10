@@ -1,4 +1,5 @@
  R←Test_API_035(stopFlag batchFlag);⎕TRAP;tempDir;rc;msg;qdmx
+⍝ Diff refuses an op-code that does not exist.
 ⍝ Runs "Diff" with an op-code that does not exist. The :Select had no :Else, so anything but
 ⍝ "all" or "stage" silently behaved like "work".
  ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
@@ -7,7 +8,7 @@
  tempDir←FilesAndDirs.GetTempSubDir'APLGit2-',⊃⎕SI
  (##.CiderConfig.HOME,'/TestData/CiderProject4.zip')ZipArchive.UnzipTo tempDir
 
- :Trap 0
+ :Trap 11                                   ⍝ What the top-level <Assert> signals
      {}'nonsense'G.Diff tempDir
      →T.GoToTidyUp 1
  :Else

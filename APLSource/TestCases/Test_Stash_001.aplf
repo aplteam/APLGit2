@@ -21,7 +21,7 @@
  →T.GoToTidyUp~∨/'Saved working directory and index state'⍷∊buff
  list←##.APLGit2.StashList ∆StashDir
  →T.GoToTidyUp 2≠≢list
- →T.GoToTidyUp 0 1≢'stash@'∘{{⊃⊃(//)⎕VFI ⍵↑⍨¯1+⍵⍳'}'}⍵↓⍨(≢⍺)+1⍳⍨⍺⍷⍵}¨list
+ →T.GoToTidyUp 0 1≢∆StashNumbers list
  {}∆StashDir ∆GitStash'clear'
  list←##.APLGit2.StashList ∆StashDir
  →T.GoToTidyUp 0<≢list

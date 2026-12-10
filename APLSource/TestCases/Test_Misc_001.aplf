@@ -1,20 +1,22 @@
  R←Test_Misc_001(stopFlag batchFlag);⎕TRAP;qdmx
-⍝ Runs the "Assert" method
+⍝ U.Assert signals U.ErrNo with the given message for anything but a 1, and nothing for a 1.
  ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
  R←T._Failed
 
- ##.APLGit2.U.Assert 1
- 'Does not show'##.APLGit2.U.Assert 1
+ G.U.Assert 1
+ 'Does not show'G.U.Assert 1
 
- :Trap 811
-     ##.APLGit2.U.Assert 10
+ :Trap G.U.ErrNo
+     G.U.Assert 10
+     →T.FailsIf 1
  :Else
      qdmx←⎕DMX
-     →T.PassesIf 811=qdmx.EN
+     →T.PassesIf G.U.ErrNo=qdmx.EN
  :EndTrap
 
- :Trap 811
-     'Does show'##.APLGit2.U.Assert 10
+ :Trap G.U.ErrNo
+     'Does show'G.U.Assert 10
+     →T.FailsIf 1
  :Else
      qdmx←⎕DMX
      →T.PassesIf'Does show'≡qdmx.EM

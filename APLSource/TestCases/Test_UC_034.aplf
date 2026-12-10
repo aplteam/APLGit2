@@ -1,0 +1,17 @@
+ R←Test_UC_034(stopFlag batchFlag);⎕TRAP;rc;msg;result;stop;tempDir
+⍝ ]CompareVersions says what it expects when its second argument is neither hashes, a number nor a date.
+ ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
+ R←T._Failed
+ stop←0
+ tempDir←FilesAndDirs.GetTempSubDir'APLGit2-',⊃⎕SI
+ (##.CiderConfig.HOME,'/TestData/CiderProject4.zip')ZipArchive.UnzipTo tempDir
+
+ (rc msg result)←stop ∆UCMD'CompareVersions APLSource/Counter.aplf abc -project="',tempDir,'" -files'
+ →T.GoToTidyUp~∨/'a number of commits or a date'⍷msg
+
+ R←T._OK
+
+∆TidyUp:
+ (rc msg)←FilesAndDirs.RmDirByForce tempDir
+ msg Assert rc=0
+⍝Done

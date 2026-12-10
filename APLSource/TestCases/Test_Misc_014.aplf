@@ -1,0 +1,15 @@
+ R←Test_Misc_014(stopFlag batchFlag);⎕TRAP;N
+⍝ U.NormalizeFolder drops every trailing separator, except for the root of the file system or a drive.
+ ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
+ R←T._Failed
+ N←G.U.NormalizeFolder
+
+ →T.PassesIf(,'a')≡N'a/'
+ →T.PassesIf(,'a')≡N'a//'
+ →T.PassesIf'C:/x'≡N'C:\x\'
+ →T.PassesIf'C:/'≡N'C:/'
+ →T.PassesIf(,'/')≡N'/'
+ →T.PassesIf''≡N''
+
+ R←T._OK
+⍝Done

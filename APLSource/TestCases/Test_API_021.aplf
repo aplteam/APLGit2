@@ -1,5 +1,5 @@
- R←Test_API_021(stopFlag batchFlag);⎕TRAP;qdmx;folder;status;ind;raw
-⍝ Runs "Status" and "Add" on a path that holds a blank.\\
+ R←Test_API_021(stopFlag batchFlag);⎕TRAP;qdmx;folder;status;ind;raw;rc;msg
+⍝ Status unquotes a path that holds a blank, so Add can stage it.
 ⍝ Git reports such a path in double-quotes, and <Status> used to pass those quotes on to its
 ⍝ caller. `]Commit` hands `status[ind;3]` straight to <Add> (see `UC.Commit[24]`), which put
 ⍝ quotes around it a second time, and `git add ""APLSource/Has Blanks.txt""` fails with
@@ -48,5 +48,6 @@
  R←T._OK
 
 ∆TidyUp:
- {}FilesAndDirs.RmDir folder
+ (rc msg)←FilesAndDirs.RmDirByForce folder
+ msg Assert rc=0
 ⍝Done

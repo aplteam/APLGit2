@@ -1,5 +1,5 @@
- R←Test_UC_001(stopFlag batchFlag);⎕TRAP;result;msg;rc;stop;ref
-⍝ Runs ]ListBranches with an argument
+ R←Test_UC_001(stopFlag batchFlag);⎕TRAP;result;msg;rc;stop
+⍝ ]ListBranches lists the branches of a folder and of a project namespace, with -a and -r.
  ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
  R←T._Failed
 

@@ -1,5 +1,5 @@
  R←Test_API_014(stopFlag batchFlag);⎕TRAP;result
-⍝ Runs "GetMainOrMaster"
+⍝ GetMainOrMaster returns "main" or "master".
  ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
  R←T._Failed
 

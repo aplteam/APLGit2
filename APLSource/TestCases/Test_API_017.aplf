@@ -1,9 +1,9 @@
  R←Test_API_017(stopFlag batchFlag);⎕TRAP;result
-⍝ Runs "Methods"
+⍝ Methods returns a matrix with at least one row.
  ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
  R←T._Failed
 
- result←##.APLGit2.Methods
+ result←G.Methods
  →T.PassesIf 1≤≢result
  →T.PassesIf 2=⍴⍴result
 

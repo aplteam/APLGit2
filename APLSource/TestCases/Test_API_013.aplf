@@ -1,5 +1,5 @@
  R←Test_API_013(stopFlag batchFlag);⎕TRAP;result1;result2;result3;result4;parms;qdmx
-⍝ Runs "Diff"
+⍝ Diff returns the patch for the default op-code and for each op-code given explicitly.
  ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
  R←T._Failed
 

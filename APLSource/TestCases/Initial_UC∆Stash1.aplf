@@ -1,8 +1,4 @@
- Initial_UC∆Stash1;dir2;msg
+ Initial_UC∆Stash1
 ⍝ Creates a project for the sole purpose of testing the stash user commands
- ∆StashDir←FilesAndDirs.GetTempSubDir''
- {}1 ##.APLGit2.Init ∆StashDir
- ∆StashDir ##.APLGit2.Add''
- msg←'Initial commit'##.APLGit2.Commit ∆StashDir
- 'Something went wrong'Assert∧/∨/¨'Initial commit' ' 2 files changed'⍷¨⊂∊msg
+ ∆CreateStashProject
 ⍝Done

@@ -1,5 +1,5 @@
  R←Test_API_012(stopFlag batchFlag);⎕TRAP;result
-⍝ Runs "Log"
+⍝ Log returns a nested matrix of text.
  ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
  R←T._Failed
 

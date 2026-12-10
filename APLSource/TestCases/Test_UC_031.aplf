@@ -1,4 +1,5 @@
  R←Test_UC_031(stopFlag batchFlag);⎕TRAP;tempDir;newFolder;rc;msg;result;stop
+⍝ ]Status reports an entirely new folder as one entry, and its files with -allUntracked.
 ⍝ Runs ]Status with and without -allUntracked on a project that has a folder which is entirely
 ⍝ new. Git names such a folder but not the files within it, which is what made <CompareCommits>
 ⍝ miss them when comparing the working area with the last commit.\\

@@ -1,5 +1,5 @@
  R←Test_UC_007(stopFlag batchFlag);⎕TRAP;rc;msg;stop;buff;C
-⍝ Runs ]OpenGitShell
+⍝ ]OpenGitShell opens a shell for a folder, a project namespace and the selected project, which the user confirms.
  ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
  R←T._Failed
 
@@ -14,11 +14,11 @@
  stop←0
  (rc msg buff)←stop ∆UCMD'OpenGitShell "',#.APLGit2.CiderConfig.HOME,'"'
  msg Assert rc=0
- →T.PassesIf 1 C.YesOrNo'Was the shell opened in ',#.APLGit2.CiderConfig.HOME,'?'
+ →T.GoToTidyUp~1 C.YesOrNo'Was the shell opened in ',#.APLGit2.CiderConfig.HOME,'?'
 
  (rc msg buff)←stop ∆UCMD'OpenGitShell #.APLGit2'
  msg Assert rc=0
- →T.PassesIf 1 C.YesOrNo'Was the shell opened in ',#.APLGit2.CiderConfig.HOME,'?'
+ →T.GoToTidyUp~1 C.YesOrNo'Was the shell opened in ',#.APLGit2.CiderConfig.HOME,'?'
 
  C.AddAutomation'Select' 'SelectPrjForAPLGIT2@' '#.Proj_1'
  (rc msg buff)←∆UCMD'OpenGitShell'

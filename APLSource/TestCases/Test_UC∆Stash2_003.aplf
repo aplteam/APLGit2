@@ -1,4 +1,4 @@
- R←Test_UC∆Stash2_003(stopFlag batchFlag);⎕TRAP;dir;rc;msg;list;more;res
+ R←Test_UC∆Stash2_003(stopFlag batchFlag);⎕TRAP;dir;rc;list;more;res
 ⍝ ]StashPush -u stashes an untracked file as well as a tracked one, with no argument, and keeps the empty source folder.
  ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
  R←T._Failed
@@ -21,5 +21,6 @@
  R←T._OK
 
 ∆TidyUp:
+ {}∆StashDir ∆GitStash'clear'                   ⍝ A failure between push and pop leaves a stash behind
  FilesAndDirs.DeleteFile(⊂dir,'/'),¨'file_1.txt' 'file_2.txt'
 ⍝Done

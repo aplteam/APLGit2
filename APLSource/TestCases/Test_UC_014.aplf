@@ -1,5 +1,5 @@
  R←Test_UC_014(stopFlag batchFlag);⎕TRAP;rc;msg;stop;result;result2;C
-⍝ Runs ]Log
+⍝ ]Log returns the commits of a folder, filtered by -commit=, a date or a number, and verbose.
  ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
  R←T._Failed
 
@@ -11,7 +11,8 @@
  →T.PassesIf' '=1↑0⍴∊∊result
 
  (rc msg result)←stop ∆UCMD'Log "',∆Folder1,'"'
- →T.PassesIf 5=≢result
+ →T.PassesIf(≢G.Log ∆Folder1)=≢result   ⍝ How many depends on the tests that ran before
+ →T.PassesIf 4≤≢result
 
  (rc msg result2)←stop ∆UCMD'Log "',∆Folder1,'" -commit=',⊃result[4;1]
  →T.PassesIf 3=≢result2

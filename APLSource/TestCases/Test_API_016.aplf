@@ -1,9 +1,9 @@
  R←Test_API_016(stopFlag batchFlag);⎕TRAP;result
-⍝ Runs "GitProjects"
+⍝ GitProjects returns a matrix with at least one open project.
  ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
  R←T._Failed
 
- result←##.APLGit2.GitProjects''
+ result←G.GitProjects''
  →T.PassesIf 1≤≢result
  →T.PassesIf 2=⍴⍴result
 

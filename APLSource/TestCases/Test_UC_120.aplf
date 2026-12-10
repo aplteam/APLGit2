@@ -1,5 +1,5 @@
- R←Test_UC_120(stopFlag batchFlag);⎕TRAP;stop;rc;buff;was;tempFolder;allCommits2;allCommits1;zipfile;msg;C
-⍝ Attempts a Squash operation with a message
+ R←Test_UC_120(stopFlag batchFlag);⎕TRAP;stop;rc;buff;tempFolder;allCommits2;allCommits1;zipfile;msg;C
+⍝ ]Squash with -m= squashes the selected commits into one carrying that message.
  ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
  R←T._Failed
 

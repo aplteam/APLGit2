@@ -1,5 +1,5 @@
  R←Test_API_006(stopFlag batchFlag);dmx;⎕TRAP
-⍝ Runs "OpenGitShell"
+⍝ OpenGitShell opens a shell in the project folder, which the user confirms.
  ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
  R←T._Failed
 

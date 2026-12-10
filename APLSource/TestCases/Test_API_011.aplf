@@ -1,5 +1,5 @@
  R←Test_API_011(stopFlag batchFlag);⎕TRAP;result
-⍝ Runs "IsDirty"
+⍝ IsDirty returns 0 for a project without uncommitted changes.
  ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
  R←T._Failed
 

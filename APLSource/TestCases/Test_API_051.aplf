@@ -1,0 +1,25 @@
+ R←Test_API_051(stopFlag batchFlag);⎕TRAP;tempDir;link;filename;path;rc;msg
+⍝ IdentifyObject finds a file reached through a directory junction, whose path Git reports differently.
+ ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
+ R←T._Failed
+ :If 'win'≢⎕C A.GetOperatingSystem ⍬
+     R←T._WindowsOnly ⋄ →0
+ :EndIf
+ tempDir←FilesAndDirs.GetTempSubDir'APLGit2-',⊃⎕SI
+ 3 ⎕MKDIR tempDir,'/r/sub'
+ {}1 G.Init tempDir,'/r'
+ (⊂'Hello')⎕NPUT tempDir,'/r/sub/a.txt'
+ link←tempDir,'/a-much-longer-link-name'
+ {}⎕CMD'mklink /J "',(FilesAndDirs.NormalizePath link),'" "',(FilesAndDirs.NormalizePath tempDir,'/r'),'"'
+ 'The test needs a junction'Assert ⎕NEXISTS link,'/sub/a.txt'
+
+ (filename path)←''G.IdentifyObject link,'/sub/a.txt'
+ →T.GoToTidyUp'sub/a.txt'≢filename
+
+ R←T._OK
+
+∆TidyUp:
+ {}⎕CMD'rmdir "',(FilesAndDirs.NormalizePath link),'"'   ⍝ The junction only, not what it points to
+ (rc msg)←FilesAndDirs.RmDirByForce tempDir
+ msg Assert rc=0
+⍝Done

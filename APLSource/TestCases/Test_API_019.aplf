@@ -1,0 +1,24 @@
+ R←Test_API_019(stopFlag batchFlag);⎕TRAP;folder;rc;msg
+⍝ IsDirty returns 1 for a changed tracked file, and 0 for a clean project or one with untracked files only.
+ ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
+ R←T._Failed
+
+ folder←FilesAndDirs.GetTempSubDir'APLGit2-',⊃⎕SI
+ {}1 G.Init folder
+ (⊂'one')⎕NPUT folder,'/a.txt'
+ folder G.Add''
+ {}'First'G.Commit folder
+ →T.GoToTidyUp 0≢G.IsDirty folder
+
+ (⊂'new')⎕NPUT folder,'/b.txt'
+ →T.GoToTidyUp 0≢G.IsDirty folder          ⍝ Untracked files do not count
+
+ (⊂'two')⎕NPUT(folder,'/a.txt')1
+ →T.GoToTidyUp 1≢G.IsDirty folder
+
+ R←T._OK
+
+∆TidyUp:
+ (rc msg)←FilesAndDirs.RmDirByForce folder
+ msg Assert rc=0
+⍝Done

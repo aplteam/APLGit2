@@ -1,5 +1,5 @@
- R←Test_UC_015(stopFlag batchFlag);⎕TRAP;tempDir;stop;rc;msg;res;noOf;noOf2
-⍝ Runs ]Squash
+ R←Test_UC_015(stopFlag batchFlag);⎕TRAP;tempDir;stop;rc;msg;res;noOf;result
+⍝ ]Squash turns the last three commits into one that carries the message given with -m=.
  ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
  R←T._Failed
 
@@ -24,10 +24,10 @@
  Assert∨/'1 file changed, 1 insertion(+)'⍷∊res
 
  stop←0
- (rc msg noOf2)←stop ∆UCMD'Squash "',tempDir,'" 3 -m="This is my message"'
+ (rc msg result)←stop ∆UCMD'Squash "',tempDir,'" 3 -m="This is my message"'
  msg Assert rc=0
  →T.GoToTidyUp(noOf+1)≠≢G.Log tempDir
- →T.GoToTidyUp ⊃≠/∊¨noOf2 noOf
+ →T.GoToTidyUp'This is my message'≢⊃(G.Log tempDir)[1;4]
 
  R←T._OK
 

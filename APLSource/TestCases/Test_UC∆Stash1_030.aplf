@@ -1,4 +1,4 @@
- R←Test_UC∆Stash1_030(stopFlag batchFlag);⎕TRAP;rc;msg;list;more;res;dir;C
+ R←Test_UC∆Stash1_030(stopFlag batchFlag);⎕TRAP;rc;list;more;res;dir;C
 ⍝ ]StashList lists and numbers the stashes ]StashPush creates, without argument (user selects project).
  ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
  R←T._Failed
@@ -25,7 +25,7 @@
  (rc more list)←∆UCMD'StashList'
  more Assert 0=rc
  →T.GoToTidyUp 2≠≢list
- →T.GoToTidyUp 0 1≢'stash@'∘{{⊃⊃(//)⎕VFI ⍵↑⍨¯1+⍵⍳'}'}⍵↓⍨(≢⍺)+1⍳⍨⍺⍷⍵}¨A.DLB∘A.DTB¨↓list
+ →T.GoToTidyUp 0 1≢∆StashNumbers list
  {}dir ∆GitStash'clear'
  (rc more list)←∆UCMD'StashList'
  more Assert 0=rc
@@ -36,6 +36,6 @@
 ∆TidyUp:
  {}dir ∆GitStash'clear'
  C.Cleanup
- FilesAndDirs.DeleteFile dir∘,¨'file_1.txt' 'file_2.txt '
+ FilesAndDirs.DeleteFile dir∘,¨'file_1.txt' 'file_2.txt'
  dir ##.APLGit2.Add ''
 ⍝Done

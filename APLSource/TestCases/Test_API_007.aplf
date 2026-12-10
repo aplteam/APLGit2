@@ -1,5 +1,5 @@
  R←Test_API_007(stopFlag batchFlag);⎕TRAP
-⍝ Runs "IsGitProject"
+⍝ IsGitProject returns 1 for a Git-managed folder and 0 for any other.
  ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
  R←T._Failed
 

@@ -7,10 +7,5 @@
      {}0 ⎕SE.Cider.CloseProject¨∆StashProject[;1]
      ⎕EX'∆StashProject'
  :EndIf
- :If 0<⎕NC'∆StashDir'
-     :If FilesAndDirs.IsDir ∆StashDir
-         {}FilesAndDirs.RmDirByForce ∆StashDir
-     :EndIf
-     ⎕EX'∆StashDir'
- :EndIf
+ ∆RemoveStashDir
 ⍝Done

@@ -1,4 +1,5 @@
  R←Test_UC_026(stopFlag batchFlag);⎕TRAP;tempDir;rc;msg;result;stop;C
+⍝ ]Init returns "Cancelled by user" and initialises nothing when the user answers "no".
 ⍝ Runs ]Init and answers "no". <UC.Init> had no :Else, so `r` was never assigned and the
 ⍝ dispatcher ended in a VALUE ERROR rather than reporting that nothing was done.
  ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')

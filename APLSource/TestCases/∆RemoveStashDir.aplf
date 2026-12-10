@@ -1,0 +1,9 @@
+ ∆RemoveStashDir
+⍝ Removes the folder `∆CreateStashProject` has created, and the global `∆StashDir` with it.
+ :If 0<⎕NC'∆StashDir'
+     :If FilesAndDirs.IsDir ∆StashDir
+         {}FilesAndDirs.RmDirByForce ∆StashDir
+     :EndIf
+     ⎕EX'∆StashDir'
+ :EndIf
+⍝Done

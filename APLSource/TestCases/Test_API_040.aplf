@@ -1,4 +1,5 @@
  R←Test_API_040(stopFlag batchFlag);⎕TRAP;tempDir;rc;msg;msg2;buff;subject
+⍝ Commit keeps quotes, a backtick and a dollar sign in the message as they are, with and without amend.
 ⍝ Commits with a message that carries everything which used to be a problem: quotes of both
 ⍝ kinds, a backtick and a "$". The message used to travel on the command line, where it must be
 ⍝ enclosed by quotes, so <MassageMsg> replaced every quote in it by a backtick - and on Linux and

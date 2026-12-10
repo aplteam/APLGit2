@@ -1,4 +1,5 @@
  R←Test_Stash_014(stopFlag batchFlag);⎕TRAP;dir;rc;msg;buff;vec
+⍝ StashListContent with noAPLnames returns a vector of filenames.
 ⍝ Executes StashListContent with "noAPLnames" in ⍺. The result is then a VECTOR of filenames
 ⍝ rather than the two-column matrix the default returns - the shape ]StashListContent promises
 ⍝ with -noAPLnames. Neither the shape nor the left argument itself was covered here.

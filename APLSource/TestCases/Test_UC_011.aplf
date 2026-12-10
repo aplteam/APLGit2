@@ -1,5 +1,5 @@
  R←Test_UC_011(stopFlag batchFlag);⎕TRAP;rc;msg;result;stop;C
-⍝ Runs ]ChangeLog
+⍝ ]ChangeLog lists the commits of an APL name, with and without -project=, and needs an argument.
  ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
  R←T._Failed
 

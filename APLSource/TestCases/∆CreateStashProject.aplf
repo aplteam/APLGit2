@@ -1,0 +1,9 @@
+ ∆CreateStashProject;msg
+⍝ Creates a Git-managed project with an initial commit in a temporary folder, for the stash tests,
+⍝ and assigns its folder to the global `∆StashDir`. `∆RemoveStashDir` removes both again.
+ ∆StashDir←FilesAndDirs.GetTempSubDir''
+ {}1 ##.APLGit2.Init ∆StashDir
+ ∆StashDir ##.APLGit2.Add''
+ msg←'Initial commit'##.APLGit2.Commit ∆StashDir
+ 'Something went wrong'Assert∧/∨/¨'Initial commit' ' 2 files changed'⍷¨⊂∊msg
+⍝Done

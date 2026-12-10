@@ -1,0 +1,33 @@
+ R←Test_UC_036(stopFlag batchFlag);⎕TRAP;folder;rc;msg;result;C
+⍝ ]Restore brings back a modified and a deleted file from the index after the user selected them.
+ ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
+ R←T._Failed
+
+ folder←FilesAndDirs.GetTempSubDir'APLGit2-',⊃⎕SI
+ {}1 G.Init folder
+ (⊂'one')⎕NPUT folder,'/a.txt'
+ (⊂'two')⎕NPUT folder,'/b.txt'
+ folder G.Add''
+ {}'First'G.Commit folder
+ C←∆GetRefToCommTools
+
+ (rc msg result)←∆UCMD'Restore "',folder,'"'
+ →T.GoToTidyUp 0≠rc
+ →T.GoToTidyUp~∨/'nothing to restore'⍷∊result
+
+ (⊂'changed')⎕NPUT(folder,'/a.txt')1
+ FilesAndDirs.DeleteFile folder,'/b.txt'
+ C.AddAutomation'Select' 'SelectFilesToRestore@' 'a'
+ (rc msg result)←∆UCMD'Restore "',folder,'"'
+ →T.GoToTidyUp 0≠rc
+ →T.GoToTidyUp~∨/'Restored from the index'⍷∊result
+ →T.GoToTidyUp(,⊂'one')≢⊃⎕NGET(folder,'/a.txt')1
+ →T.GoToTidyUp~⎕NEXISTS folder,'/b.txt'
+
+ R←T._OK
+
+∆TidyUp:
+ C.Cleanup
+ (rc msg)←FilesAndDirs.RmDirByForce folder
+ msg Assert rc=0
+⍝Done

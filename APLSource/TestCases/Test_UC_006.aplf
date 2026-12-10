@@ -1,5 +1,5 @@
- R←Test_UC_006(stopFlag batchFlag);⎕TRAP;rc;msg;stop;C;result1;result2;result3;result4
-⍝ Runs ]Diff with all possible op-codes
+ R←Test_UC_006(stopFlag batchFlag);⎕TRAP;rc;msg;stop;C;result1;result2;result3;result4;rc2;msg2;staged
+⍝ ]Diff returns the patch for each op-code and refuses an unknown one.
  ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
  R←T._Failed
 
@@ -25,6 +25,8 @@
  (rc msg result3)←stop ∆UCMD'diff -op=stage'
  msg Assert rc=0
  C.Cleanup
+ (rc2 msg2 staged)←∆Folder3 G.U.RunGitCommand'diff --staged'
+ →T.GoToTidyUp(∊staged)≢∊result3
 
  C.AddAutomation'Select' 'SelectPrjForAPLGIT2@' '#.Proj_3*'
  stop←0

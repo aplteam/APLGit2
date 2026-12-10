@@ -1,0 +1,13 @@
+ R←Test_UC_035(stopFlag batchFlag);⎕TRAP;rc;msg;result
+⍝ ]Version returns the version of APLGit2 together with the namespace it executes in.
+ ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
+ R←T._Failed
+
+ (rc msg result)←∆UCMD'Version'
+ →T.PassesIf 0=rc
+ →T.PassesIf 1=≡result                       ⍝ A text vector, not a strand built from one
+ →T.PassesIf G.Version≡(≢G.Version)↑result
+ →T.PassesIf∨/'(executing in '⍷result
+
+ R←T._OK
+⍝Done

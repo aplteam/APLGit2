@@ -1,4 +1,5 @@
  R←Test_UC_029(stopFlag batchFlag);⎕TRAP;tempDir;rc;msg;result;stop;status
+⍝ ]Add takes a file name with a slash as a file and reads the project from -project=.
 ⍝ Runs ]Add with a file name that contains a slash, together with -project=. The dispatcher had a
 ⍝ special case that took any argument containing a slash for the project folder - right for
 ⍝ ]AddGitIgnore, wrong for ]Add, whose argument is a file. It also bypassed <GetSpaceAndFolder>,

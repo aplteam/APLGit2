@@ -1,5 +1,5 @@
  R←Test_UC_008(stopFlag batchFlag);⎕TRAP;rc;msg;stop;result
-⍝ Runs ]IsGitProject
+⍝ ]IsGitProject says "yes" for a Git-managed folder and "no" for any other.
  ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
  R←T._Failed
 

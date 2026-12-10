@@ -1,5 +1,5 @@
  R←Test_UC_003(stopFlag batchFlag);⎕TRAP;msg;rc;stop;result1;result2;result3;result4;result5
-⍝ Runs ]Status
+⍝ ]Status reports the changes in a folder, a folder with a blank in its name and a project namespace.
  ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
  R←T._Failed
 

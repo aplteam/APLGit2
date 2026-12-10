@@ -1,4 +1,5 @@
  R←Test_Misc_012(stopFlag batchFlag);⎕TRAP;tempDir;rc;msg;args;space;folder;qdmx
+⍝ UC.GetSpaceAndFolder takes the project from the argument or from -project=, depending on the command's "Project:" flag.
 ⍝ <UC.GetSpaceAndFolder> works out where a command acts from the "Project:" flag in that command's
 ⍝ own leading comments:
 ⍝ * "AddGitIgnore" used to be flagged 0 although its argument IS the project, so the argument was

@@ -1,0 +1,15 @@
+ R←Test_Misc_017(stopFlag batchFlag);⎕TRAP;S
+⍝ UC.SyntaxFromParse turns a Parse string into a readable syntax line for help level 0.
+ ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
+ R←T._Failed
+ S←G.UC.SyntaxFromParse
+
+ →T.PassesIf'[arg1] [arg2] [-m=…]'≡S'2s -m='
+ →T.PassesIf'arg [-project=…]'≡S'1 -project='
+ →T.PassesIf'arg1 [arg2] [-project=…] [-use=…] [-files]'≡S'1-2 -project= -use= -files'
+ →T.PassesIf'[arg] [-op=all|stage|work]'≡S'1s -op=all stage work'
+ →T.PassesIf'[args…] [-m=…] [-u]'≡S'999s -m= -u'
+ →T.PassesIf''≡S''
+
+ R←T._OK
+⍝Done

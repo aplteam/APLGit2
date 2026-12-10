@@ -1,6 +1,5 @@
  R←Test_API_153(stopFlag batchFlag);⎕TRAP;tempFolder;res;buff;expected
-⍝ Create a .gitignore file with AddGitignore after having created a file .gitignore manually
-⍝ This must result in a merge operation
+⍝ AddGitIgnore with quiet merges into a .gitignore that exists already, and says so.
  ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
  R←T._Failed
 

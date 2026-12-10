@@ -1,5 +1,5 @@
- R←Test_API_162(stopFlag batchFlag);⎕TRAP;result;qdmx;tempFolder;zipfile;rc;msg;C
-⍝ Runs "Add" and "Commit" on "main" without a message and negative confirmation
+ R←Test_API_162(stopFlag batchFlag);⎕TRAP;qdmx;tempFolder;zipfile;rc;msg;C
+⍝ Commit on "main" without a message signals "Cancelled by user" when the user declines.
  ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
  R←T._Failed
 
@@ -10,8 +10,8 @@
  tempFolder G.Add''
  C←G.CommTools
 
- :Trap 0
-     C.AddAutomation'YesOrNo' 'NoMsgOnCommit@' 'n'  ⍝ Without confirmation an error must be thrown
+ :Trap G.U.ErrNo
+     C.AddAutomation'YesOrNo' 'NoMsgOnCommit@' 'n'  ⍝ Declining signals an error
      {}''G.Commit tempFolder
      →T.GoToTidyUp 1
  :Else

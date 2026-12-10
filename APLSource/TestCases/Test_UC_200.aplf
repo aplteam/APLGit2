@@ -1,24 +1,29 @@
- R←Test_UC_200(stopFlag batchFlag);⎕TRAP;list;cmd;rc;more;res
-⍝ Run all "Help" commands on all levels: 0, 1 and 2
+ R←Test_UC_200(stopFlag batchFlag);⎕TRAP;list;cmd;rc;more;res;first;NoMatch
+⍝ Asks every user command for help on all three levels and checks that real help comes back.
  ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
  R←T._Failed
 
- list←##.APLGit2.Public
+ list←(G.UC.List ⍬).Name
+ NoMatch←{∨/'No commands or groups match'⍷∊⍵}     ⍝ What SALT says about a name it does not know
 
  :For cmd :In list
-
      (rc more res)←∆UCMD cmd,' -?'
-     more Assert rc=0
-     →T.PassesIf∨/(']APLGIT2.',1 ⎕C cmd)⍷∊1 ⎕C res
+     →T.GoToTidyUp rc≠0
+     →T.GoToTidyUp NoMatch res
+     →T.GoToTidyUp~∨/(']APLGIT2.',1 ⎕C cmd)⍷∊1 ⎕C res
 
      (rc more res)←∆UCMD cmd,' -??'
-     more Assert rc=0
-     →T.PassesIf∨/(']APLGIT2.',1 ⎕C,cmd)⍷∊1 ⎕C res
+     →T.GoToTidyUp rc≠0
+     →T.GoToTidyUp NoMatch res
+     first←⊃G.UC.help⍎cmd                          ⍝ The first line of the command's help file
+     →T.GoToTidyUp~∨/first⍷∊res
 
      (rc more res)←∆UCMD cmd,' -???'
-     more Assert rc=0
-     →T.PassesIf∨/(']APLGIT2.',1 ⎕C,cmd)⍷∊1 ⎕C res
+     →T.GoToTidyUp rc≠0
+     →T.GoToTidyUp NoMatch res
  :EndFor
 
  R←T._OK
+
+∆TidyUp:
 ⍝Done

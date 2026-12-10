@@ -1,23 +1,29 @@
- R←Test_Stash_012(stopFlag batchFlag);⎕TRAP;dir;rc;msg;buff
+ R←Test_Stash_012(stopFlag batchFlag);⎕TRAP;dir;buff
 ⍝ StashListContent, given the source folder rather than the project root, reports full paths from the root.
  ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
  R←T._Failed
 
- dir←⊃{⍺,'/',⍵}/#.Proj_1.CiderConfig.(HOME CIDER.source)
-
+ dir←∆StashDir,'/APLSource'
+ 'Create!'FilesAndDirs.CheckPath dir
+ :If ~⎕NEXISTS dir,'/Keep.txt'                  ⍝ Committed, so the folder survives the stash
+     (⊂'Keep')⎕NPUT dir,'/Keep.txt'
+     dir ##.APLGit2.Add''
+     {}'Keep the folder'##.APLGit2.Commit ∆StashDir
+ :EndIf
  (⊂'r←Pi' 'r←3.14')⎕NPUT dir,'/PI.aplf'
  (⊂'r←Hello' 'r←''World''')⎕NPUT dir,'/Hello.aplf'
  dir ##.APLGit2.Add''
  buff←##.APLGit2.StashPush dir
- Assert∨/'Saved working directory and index state WIP on main:'⍷∊buff
+ →T.GoToTidyUp~∨/'Saved working directory and index state WIP on main:'⍷∊buff
  →T.GoToTidyUp 1≠≢##.APLGit2.StashList dir
 
  buff←##.APLGit2.StashListContent dir 0
- →T.GoToTidyUp'APLSource/Hello.aplf' 'APLSource/PI.aplf'≢(1+≢F.EnforceSlash #.Proj_1.CiderConfig.HOME)↓¨buff[;1]
- →T.GoToTidyUp 0≠+/≢¨buff[;2]  ⍝ Because their is no history of them, therefore the APL names cannot be established
+ →T.GoToTidyUp'APLSource/Hello.aplf' 'APLSource/PI.aplf'≢(1+≢F.EnforceSlash ∆StashDir)↓¨buff[;1]
+ →T.GoToTidyUp 0≠+/≢¨buff[;2]  ⍝ ∆StashDir is no open project, so there are no APL names
 
  R←T._OK
 
 ∆TidyUp:
- {}dir ∆GitStash'clear'
+ {}∆StashDir ∆GitStash'clear'
+ FilesAndDirs.DeleteFile(⊂dir,'/'),¨'PI.aplf' 'Hello.aplf'
 ⍝Done

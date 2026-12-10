@@ -1,5 +1,5 @@
  R←Test_API_008(stopFlag batchFlag);⎕TRAP;tempFolder;buff;res;parms;data;expected;C
-⍝ Runs "AddGitIgnore"
+⍝ AddGitIgnore creates a .gitignore with the defaults, and merges them into an existing one.
  ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
  R←T._Failed
 

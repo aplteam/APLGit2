@@ -26,7 +26,7 @@
  (rc more list)←∆UCMD'StashList ',∆StashDir
  more Assert 0=rc
  →T.GoToTidyUp 2≠≢list
- →T.GoToTidyUp 0 1≢'stash@'∘{{⊃⊃(//)⎕VFI ⍵↑⍨¯1+⍵⍳'}'}⍵↓⍨(≢⍺)+1⍳⍨⍺⍷⍵}¨A.DLB∘A.DTB¨↓list
+ →T.GoToTidyUp 0 1≢∆StashNumbers list
  {}∆StashDir ∆GitStash'clear'
  (rc more list)←∆UCMD'StashList ',∆StashDir
  more Assert 0=rc

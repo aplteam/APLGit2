@@ -1,6 +1,5 @@
- R←Test_API_026(stopFlag batchFlag);⎕TRAP;buff;filename1;filename2;hash1;hash2;folder
-⍝ Exercises what only the ready-made fixture Proj_4 offers: a file in the root of the project,
-⍝ and a file that was changed by more than two commits.
+ R←Test_API_026(stopFlag batchFlag);⎕TRAP;filename1;filename2;hash1;hash2;folder
+⍝ IdentifyObject, ChangeLog and CompareVersions handle a file in the root of Proj_4 and a file changed by three commits.
  ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
  R←T._Failed
  folder←''

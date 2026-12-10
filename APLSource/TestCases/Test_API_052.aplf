@@ -1,0 +1,23 @@
+ R←Test_API_052(stopFlag batchFlag);⎕TRAP;folder;rc;msg;C;result
+⍝ Init without quiet asks before initialising, and adds .gitattributes and .gitignore only when the user agrees.
+ ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
+ R←T._Failed
+
+ folder←FilesAndDirs.GetTempSubDir'APLGit2-',⊃⎕SI
+ C←∆GetRefToCommTools
+ C.AddAutomation'YesOrNo' 'Init@' 'y'
+ C.AddAutomation'YesOrNo' 'AddGitattributes@' 'y'
+ C.AddAutomation'YesOrNo' 'AddGitignore@' 'n'   ⍝ "y" would open an edit window
+ result←G.Init folder
+ →T.GoToTidyUp(G.U.ComparablePath result)≢G.U.ComparablePath folder
+ →T.GoToTidyUp~⎕NEXISTS folder,'/.git'
+ →T.GoToTidyUp~⎕NEXISTS folder,'/.gitattributes'
+ →T.GoToTidyUp ⎕NEXISTS folder,'/.gitignore'
+
+ R←T._OK
+
+∆TidyUp:
+ C.Cleanup
+ (rc msg)←FilesAndDirs.RmDirByForce folder
+ msg Assert rc=0
+⍝Done
