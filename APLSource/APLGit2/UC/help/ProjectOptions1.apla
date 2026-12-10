@@ -1,7 +1,6 @@
 (
- 'The ]APLGit2.* user commands need Cider 0.55.0 or later in ⎕SE, even for a project that Cider'
- 'does not manage. Without it every command fails with an error that says so.'
- 'For a folder that is not an open Cider or acre project, specify the folder as an argument.'
+ 'Neither Cider nor acre is required. Without them, specify the folder of a project as an'
+ 'argument; the same goes for a folder that is not an open Cider or acre project.'
  ''
  'Note that APLGit2 does not accept URLs pointing to GitHub, it works only locally.'
  ''

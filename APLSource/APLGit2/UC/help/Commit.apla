@@ -7,7 +7,7 @@
  '-m=     Use this to specify a message for the commit.'
  '        Without -m= the command will open an edit window for the message,'
  '        except when -amend was specified.'
-'        Since 1.3.0 quotes (''''), double-quotes (") & backticks (`) are allowed inside a msg.'
+'        Quotes (''''), double quotes (") and backticks (`) are allowed in the message.'
 '-amend  You may add files to the latest commit (for example, because you forgot something'
 '        minor) or to correct the commit message, or both.'
 '        Should probably not be used when the last commit was already pushed.'

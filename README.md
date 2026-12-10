@@ -27,9 +27,9 @@ We strongly advise using Git Bash for anything beyond these basic commands. That
 
 ## API
 
-All functions are also available via an API in `⎕SE.APLGit2`, though the API calls are more basic.
+All functions except `]Restore` are also available via an API in `⎕SE.APLGit2`, though the API calls are more basic.
 
-For instance, the `Commit` API function simply executes `git commit`. The corresponding user command, by contrast, checks whether the project has uncommitted changes and offers to run `git add .` first; it also opens an editor for composing a commit message if the `-m=` option is omitted.
+For instance, the `Commit` API function simply executes `git commit`. The corresponding user command, by contrast, checks whether the project has uncommitted changes and offers to run `git add -A` first; it also opens an editor for composing a commit message if the `-m=` option is omitted.
 
 ## Preconditions
 
@@ -86,7 +86,7 @@ Names marked with `]` are available as user commands; the others are API functio
  ]CompareCommits          Takes two hashes and compares all changes between them
  ]CompareVersions         Compares two versions of a file or an APL object
   CurrentBranch           Reports the current branch
- ]Diff                    Returns files in the working directory that differ from HEAD
+ ]Diff                    Returns the diff for staged changes, the working area, or both
   EstablishProject        Works out the project to act on
  ]GetLastCommit           Reports the latest commit
   GetPathFromProject      Gets the path on disk where the given project lives
@@ -110,4 +110,4 @@ Names marked with `]` are available as user commands; the others are API functio
  ]Version                 Returns APLGit2's version number as a text vector
 ```
 
-The six names without a `]` - `CurrentBranch`, `EstablishProject`, `GetPathFromProject`, `GetProjectFromPath`, `IsGitInstalled` and `Methods` - are API functions but not user commands. They are used internally a great deal, and user commands like `]ListBranches` and `]Status` already report the current branch anyway.
+The six names without a `]` - `CurrentBranch`, `EstablishProject`, `GetPathFromProject`, `GetProjectFromPath`, `IsGitInstalled` and `Methods` - are API functions but not user commands. They are used internally a great deal, and `]ListBranches` already marks the current branch, as does `]Status -verbose`.

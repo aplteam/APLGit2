@@ -10,7 +10,7 @@
  '  * An integer smaller than 10000000; treated as maximum number of hashes to be displayed'
  '    for selection by the user.'
  '  * An integer larger than 10000000; expected to be YYYYMMDD and interpreted as "display'
- '    all hashes up to and including the given date".'
+ '    all hashes from the given date on", that date included.'
  '  * A simple character vector; treated as "hash1,hash2". No hash list is presented then.'
  ''
  'If the user command ]CompareFiles and its API is available then this is used'
