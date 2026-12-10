@@ -6,7 +6,7 @@
  tempFolder←FilesAndDirs.GetTempSubDir⊃⎕SI
  zipfile←##.CiderConfig.HOME,'/TestData/TestProject.zip'
  zipfile ZipArchive.UnzipTo tempFolder
- C←∆GetRefToCommTools
+ C←G.CommTools
  C.AddAutomation'AskForText' 'NoOfSquashsComment@' '---'   ⍝ Otherwise an edit window asks for the message
 
  allCommits1←G.Log tempFolder

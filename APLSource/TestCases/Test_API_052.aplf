@@ -4,7 +4,7 @@
  R←T._Failed
 
  folder←FilesAndDirs.GetTempSubDir'APLGit2-',⊃⎕SI
- C←∆GetRefToCommTools
+ C←G.CommTools
  C.AddAutomation'YesOrNo' 'Init@' 'y'
  C.AddAutomation'YesOrNo' 'AddGitattributes@' 'y'
  C.AddAutomation'YesOrNo' 'AddGitignore@' 'n'   ⍝ "y" would open an edit window
