@@ -7,7 +7,7 @@
  x←{0<⎕NC ⍵:⍎⍵ ⋄ ''}'x'
  (filename path)←x IdentifyObject y
  (rc msg res)←path U.RunGitCommand'show ',U.QuotePath(':',filename)
- msg Assert rc=0
+ msg U.Assert rc=0
  :If 0=≢res
      r←''
  :Else

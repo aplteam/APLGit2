@@ -10,8 +10,8 @@
 ⍝   * Fully qualified path to a Git-managed project
  ⎕TRAP←(U.ErrNo'E' '⎕DMX.EM ⎕SIGNAL ⎕DMX.EN')(0 'N')
  op←{0<⎕NC ⍵:⍎⍵ ⋄ 'all'}'op'
- 'Invalid left argument'Assert 0<≡op
- ('Invalid op-code: ',op)Assert(⊂⎕C op)∊'all' 'stage' 'work'
+ 'Invalid left argument'U.Assert 0<≡op
+ ('Invalid op-code: ',op)U.Assert(⊂⎕C op)∊'all' 'stage' 'work'
  folder←2⊃EstablishProject y
  cmd←'diff'
  :Select ⎕C op

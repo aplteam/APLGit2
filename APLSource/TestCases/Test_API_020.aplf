@@ -21,7 +21,7 @@
  →T.GoToTidyUp hashDev≢G.GetLastCommit folder   ⍝ "dev" is the current branch
  →T.GoToTidyUp 40≠≢hashMain
 
- :Trap 11
+ :Trap G.U.ErrNo
      {}'does-not-exist'G.GetLastCommit folder
      →T.GoToTidyUp 1
  :Else

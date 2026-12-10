@@ -20,7 +20,7 @@
  →T.PassesIf 0<≢result4
  →T.PassesIf'diff '{⍺≡(≢⍺)↑⍵}∊result4
 
- :Trap 11
+ :Trap G.U.ErrNo
 
      parms←⎕NS''
      parms.op←'stage'

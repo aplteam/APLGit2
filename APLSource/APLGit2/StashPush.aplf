@@ -10,11 +10,11 @@
  :If 9=⎕NC'y'
      parms←y
  :Else
-     'Invalid right argument: neither a parameter space nor a path to a folder'Assert' '=1↑0⍴∊y
+     'Invalid right argument: neither a parameter space nor a path to a folder'U.Assert' '=1↑0⍴∊y
      parms←CreateStashPushParms
      parms.folder←y
  :EndIf
- 'Right argument does not specify a folder'Assert F.IsDir parms.folder
+ 'Right argument does not specify a folder'U.Assert F.IsDir parms.folder
  cmd←'stash push '
  :If 0<≢parms.files
      parms.files←⊆parms.files

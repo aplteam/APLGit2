@@ -5,7 +5,7 @@
  cmd←'log -n 1 --pretty=format:"%H" ',branch
  (rc more buff)←folder U.RunGitCommand cmd
  errMsg←'ambiguous argument ''',branch,''': unknown revision or path not in the working'
- 'Branch is unknown'Assert 0=∨/errMsg⍷∊more
+ 'Branch is unknown'U.Assert 0=∨/errMsg⍷∊more
  more U.Assert 0=rc
  hash←' '~⍨∊buff
 ⍝Done

@@ -3,6 +3,6 @@
 ⍝ Throws an error when no such project is open and Git-managed.
  list←⊃U.GetOpenProjects
  row←list[;1]⍳⊂⍕space
- ('Not an open Git-managed project: ',⍕space)Assert row≤≢list
+ ('Not an open Git-managed project: ',⍕space)U.Assert row≤≢list
  r←U.NormalizeFolder 2⊃list[row;]
 ⍝Done

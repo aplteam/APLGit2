@@ -8,7 +8,7 @@
  tempDir←FilesAndDirs.GetTempSubDir'APLGit2-',⊃⎕SI
  (##.CiderConfig.HOME,'/TestData/CiderProject4.zip')ZipArchive.UnzipTo tempDir
 
- :Trap 11                                   ⍝ What the top-level <Assert> signals
+ :Trap G.U.ErrNo
      {}'nonsense'G.Diff tempDir
      →T.GoToTidyUp 1
  :Else

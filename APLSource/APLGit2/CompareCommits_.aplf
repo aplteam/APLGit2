@@ -8,7 +8,7 @@
      wsName←''
      :If ⎕NEXISTS folder,'/',thisFile        ⍝ Link cannot name a file that is gone
          wsName←space GetItemName folder,'/',thisFile
-         ('Could not establish APL name for ',folder,'/',thisFile)Assert 0<≢wsName
+         ('Could not establish APL name for ',folder,'/',thisFile)U.Assert 0<≢wsName
      :EndIf
      :If (,'.')≡,hash1
          :If ⎕NEXISTS folder,'/',thisFile
@@ -23,7 +23,7 @@
          :AndIf op∊'AD?'
              buff1←,⊂'>>> Not available <<<'
          :ElseIf 0≠rc
-             ('Cannot read ',oldFile,' from ',hash1,'; RC=',(⍕rc),' ',more)Assert 0
+             ('Cannot read ',oldFile,' from ',hash1,'; RC=',(⍕rc),' ',more)U.Assert 0
          :EndIf
      :EndIf
      (rc more buff2)←folder U.RunGitCommand('show  --raw ',U.QuotePath(hash2,':',oldFile))
@@ -31,7 +31,7 @@
      :AndIf op∊'AD?'
          buff2←,⊂'>>> Not available <<<'
      :ElseIf 0≠rc
-         ('Cannot read ',oldFile,' from ',hash2,'; RC=',(⍕rc),' ',more)Assert 0
+         ('Cannot read ',oldFile,' from ',hash2,'; RC=',(⍕rc),' ',more)U.Assert 0
      :EndIf
      :If 0=≢wsName
          wsName←thisFile                     ⍝ The file is gone, so it has no APL name: show its path

@@ -43,7 +43,7 @@
      :If (⊃name)∊'#⎕'                  ⍝ Only a qualified name can possibly be an APL object
      :AndIf 0<⎕NC name                 ⍝ Is it REALLY one? "Foo.aplf" is a well-formed name, too!
          filename←GetFileName name
-         ('Could not establish the filename that hosts ',name)Assert 0<≢filename
+         ('Could not establish the filename that hosts ',name)U.Assert 0<≢filename
          filename←(1+≢path)↓filename
      :EndIf
      :If 0=≢filename
@@ -52,7 +52,7 @@
      :EndIf
      :If 0=≢filename
          filename←path U.FindFileInSourceFolder token
-         ('Neither an APL object nor a file: ',token)Assert 0<≢filename
+         ('Neither an APL object nor a file: ',token)U.Assert 0<≢filename
      :EndIf
  :EndIf
  filename←F.EnforceSlash filename   ⍝ One canonical form, no matter which branch established it

@@ -19,7 +19,7 @@
  ⎕TRAP←(U.ErrNo'E' '⎕DMX.EM ⎕SIGNAL ⎕DMX.EN')(0 'N')
  r←''
  (space folder)←EstablishProject y
- 'Cancelled by user: no project specified/selected'Assert 0<≢folder
+ 'Cancelled by user: no project specified/selected'U.Assert 0<≢folder
  project←folder
  :If 0<≢space                       ⍝ Only a project space can qualify a relative APL name
      project←⍕space
@@ -66,7 +66,7 @@
  :If parms.verbose
      :If 0<≢parms.commit
          b←buff{∧\(↑(≢⍵)↑¨⍺)∨.≠⍵}'commit ',parms.commit
-         ('No commit found that matches ',parms.commit)Assert 0∊b
+         ('No commit found that matches ',parms.commit)U.Assert 0∊b
          buff←b/buff
      :EndIf
      r←⍕⍪buff
@@ -75,7 +75,7 @@
      :If 0<≢parms.commit
          ⍝ The format carries the SHORT hash, so compare as far as the shorter one goes
          b←∧\~(⊂parms.commit){n←(≢⍵)⌊≢⍺ ⋄ (n↑⍵)≡n↑⍺}¨r[;1]
-         ('No commit found that matches ',parms.commit)Assert 0∊b
+         ('No commit found that matches ',parms.commit)U.Assert 0∊b
          r←b⌿r
      :EndIf
  :EndIf

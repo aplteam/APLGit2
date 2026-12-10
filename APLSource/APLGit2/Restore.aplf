@@ -18,7 +18,7 @@
      :Else
          cmd←'restore --worktree ',⊃,/' ',¨U.QuotePath¨files[ind]
          (rc msg result)←folder U.RunGitCommand cmd
-         (cmd,⊃,/((⎕UCS 13),¨⊆msg))Assert 0=rc
+         (cmd,⊃,/((⎕UCS 13),¨⊆msg))U.Assert 0=rc
          r←⍪(⊂'*** Restored from the index:'),mat[ind;1]
      :EndIf
  :EndIf
