@@ -10,7 +10,6 @@
 *.dyapp linguist-language=apl
 
 # Exclude these:
-Dist/ linguist-vendored=true
-TestResults/ linguist-vendored=true
+/Dist/** linguist-vendored=true
 CONTINUE
 conga.crash

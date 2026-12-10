@@ -1,9 +1,9 @@
  R←Test_Misc_007(stopFlag batchFlag);⎕TRAP;res
-⍝ Runs the "GetGitAttributes" method
+⍝ GetGitAttributeDefaults returns the default .gitattributes as a vector of lines.
  ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
  R←T._Failed
 
- res←G.U.GetGitAttributes
+ res←G.U.GetGitAttributeDefaults
  →T.PassesIf 2=≡res
  →T.PassesIf 1=⍴⍴res
 

@@ -1,4 +1,5 @@
  R←Test_API_033(stopFlag batchFlag);⎕TRAP;tempDir;rc;msg;res
+⍝ AddGitAttributes called twice replaces the file the second time instead of failing.
 ⍝ Runs "AddGitAttributes" twice. ⎕NPUT without a flag signals a FILE NAME ERROR when the file is
 ⍝ already there, so the second call used to crash - after the user had confirmed.
  ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
@@ -7,6 +8,7 @@
  tempDir←FilesAndDirs.GetTempSubDir'APLGit2-',⊃⎕SI
  res←1 G.AddGitAttributes tempDir       ⍝ "quiet", so nothing is asked
  →T.GoToTidyUp~FilesAndDirs.IsFile tempDir,'/.gitattributes'
+ →T.GoToTidyUp G.U.GetGitAttributeDefaults≢⊃⎕NGET(tempDir,'/.gitattributes')1   ⍝ It writes the defaults
 
  res←1 G.AddGitAttributes tempDir       ⍝ Again: the file is there now
  →T.GoToTidyUp~∨/'already exists'⍷res
