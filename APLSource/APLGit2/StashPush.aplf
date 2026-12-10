@@ -1,10 +1,12 @@
- r←StashPush y;parms;rc;more;cmd
+ r←StashPush y;parms;rc;more;cmd;other
 ⍝ Stashes away all local modifications or only the given files.\\
 ⍝ The right argument must be one of these:\\
 ⍝ * A folder holding a Git-managed project
 ⍝ * A parameter space, usually created by calling `CreateStashPushParms`, with a variable `folder` set.\\
 ⍝ By default untracked files are not stashed. You can change that by setting `addUntracked` to 1.\\
 ⍝ Empty folders are left alone, even with untracked files: such a folder may be linked to a namespace.\\
+⍝ When files are given, no other file may be staged: Git records the whole index in a stash, so
+⍝ those would be stashed as well, while staying staged. Such a call is refused.\\
 ⍝ Returns what Git reports; problems are signalled rather than returned.
  r←''
  :If 9=⎕NC'y'
@@ -18,6 +20,12 @@
  cmd←'stash push '
  :If 0<≢parms.files
      parms.files←⊆parms.files
+     ⍝ Git resolves the exclusions as it resolves the paths for the stash, relative to the folder and with wildcards
+     (rc more other)←parms.folder U.RunGitCommand'diff --cached --name-only -- ":/" ',⊃{⍺,' ',⍵}/{U.QuotePath':(exclude)',⍵}¨F.EnforceSlash¨parms.files
+     more U.Assert 0=rc
+     :If 0<≢other←U.UnquotePath¨(0<≢¨other)/other
+         U.ErrNo ⎕SIGNAL⍨'Other files are staged, and Git would stash them as well; unstage them first: ',⊃{⍺,', ',⍵}/other
+     :EndIf
      cmd,←⊃{⍺,' ',⍵}/U.QuotePath¨F.EnforceSlash¨parms.files
  :EndIf
  cmd,←' ',((0<≢parms.msg)/'-m "',(parms.msg~'"'),'" '),(parms.addUntracked/'-u ')

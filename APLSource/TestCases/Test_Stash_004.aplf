@@ -1,0 +1,34 @@
+ R←Test_Stash_004(stopFlag batchFlag);⎕TRAP;tempDir;parms;rc;msg;qdmx;buff
+⍝ StashPush refuses a list of files while another file is staged, because Git would stash that one as well.
+ ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
+ R←T._Failed
+
+ tempDir←FilesAndDirs.GetTempSubDir'APLGit2-',⊃⎕SI
+ (##.CiderConfig.HOME,'/TestData/CiderProject4.zip')ZipArchive.UnzipTo tempDir
+ (⊂' r←Counter' ' r←4')⎕NPUT(tempDir,'/APLSource/Counter.aplf')1
+ tempDir G.Add'APLSource/Counter.aplf'
+ (⊂'Changed' 'but not staged')⎕NPUT(tempDir,'/APLSource/Notes.txt')1
+ parms←G.CreateStashPushParms
+ parms.folder←tempDir
+ parms.files←,⊂'APLSource/Notes.txt'
+
+ :Trap G.U.ErrNo
+     {}G.StashPush parms
+     →T.GoToTidyUp 1
+ :Else
+     qdmx←⎕DMX
+     →T.GoToTidyUp~∨/'APLSource/Counter.aplf'⍷qdmx.EM
+ :EndTrap
+ →T.GoToTidyUp 0≠≢G.StashList tempDir             ⍝ Nothing was stashed
+
+ parms.files←'APLSource/Notes.txt' 'APLSource/Counter.aplf'   ⍝ With the staged file in the list it is fine
+ buff←G.StashPush parms
+ →T.GoToTidyUp~∨/'Saved working directory and index state'⍷∊buff
+ →T.GoToTidyUp 0≠≢0 1 G.Status tempDir
+
+ R←T._OK
+
+∆TidyUp:
+ (rc msg)←FilesAndDirs.RmDirByForce tempDir
+ msg Assert rc=0
+⍝Done
