@@ -4,12 +4,12 @@
  R←T._Failed
 
  C←∆GetRefToCommTools
- C.AddAutomation'Select' 'SelectPrjForAPLGIT2@' 1
+ C.AddAutomation'Select' 'SelectPrjForAPLGIT2@' '#.Proj_4*'
 
  stop←0
  (rc msg hash)←stop ∆UCMD'GetLastCommit'
  msg Assert rc=0
- →T.GoToTidyUp 7≠≢hash
+ →T.GoToTidyUp hash≢7↑G.GetLastCommit ∆Folder4
 
  R←T._OK
 

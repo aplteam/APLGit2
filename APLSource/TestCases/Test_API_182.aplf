@@ -1,0 +1,20 @@
+ R←Test_API_182(stopFlag batchFlag);⎕TRAP;names;source;valence;left;monadic;niladic
+⍝ Every public function has an API cover that calls it and passes a left argument exactly when the function takes one.
+⍝ Test_API_181 calls the covers that change nothing; this one reads the source of all of them.
+ ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
+ R←T._Failed
+
+ names←G.Public
+ →T.PassesIf names{(∧/⍺∊⍵)∧∧/⍵∊⍺}G.API.⎕NL ¯3             ⍝ A cover for every public function, and nothing else
+ source←{∊(G.API.⎕NR ⍵),¨' '}¨names
+ →T.PassesIf∧/∨/¨(('##.'∘,¨names),¨' ')⍷¨source             ⍝ Each cover calls its function
+ valence←11 ⎕ATX¨((⍕G),'.')∘,¨names
+ left←valence∊2 ¯2
+ →T.PassesIf∧/∨/¨(left/('⍺ ##.'∘,¨names),¨' ')⍷¨left/source   ⍝ The left argument is passed on ...
+ monadic←valence=1
+ →T.PassesIf~∨/'⍺'∊¨monadic/source                          ⍝ ... and never made up
+ niladic←valence=0
+ →T.PassesIf∧/0=11 ⎕ATX¨((⍕G.API),'.')∘,¨niladic/names     ⍝ A niladic function gets a niladic cover
+
+ R←T._OK
+⍝Done

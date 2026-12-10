@@ -1,48 +1,47 @@
- R←Test_UC_006(stopFlag batchFlag);⎕TRAP;rc;msg;stop;C;result1;result2;result3;result4;rc2;msg2;staged
+ R←Test_UC_006(stopFlag batchFlag);⎕TRAP;rc;msg;stop;result1;result2;result3;result4;staged;tempDir;project
 ⍝ ]Diff returns the patch for each op-code and refuses an unknown one.
+⍝ Works on a private copy of the fixture with one staged and one unstaged change, so it does not
+⍝ depend on what earlier tests left behind.
  ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
  R←T._Failed
-
- C←∆GetRefToCommTools
-
- C.AddAutomation'Select' 'SelectPrjForAPLGIT2@' '#.Proj_3*'
  stop←0
- (rc msg result1)←stop ∆UCMD'diff'
+
+ tempDir←FilesAndDirs.GetTempSubDir'APLGit2-',⊃⎕SI
+ (##.CiderConfig.HOME,'/TestData/CiderProject4.zip')ZipArchive.UnzipTo tempDir
+ (⊂' r←Counter' ' r←4')⎕NPUT(tempDir,'/APLSource/Counter.aplf')1
+ tempDir G.Add'APLSource/Counter.aplf'                       ⍝ Staged
+ (⊂'Changed' 'but not staged')⎕NPUT(tempDir,'/APLSource/Notes.txt')1   ⍝ In the working area only
+ project←' "',tempDir,'"'                                 ⍝ ]Diff takes the project as its argument
+
+ (rc msg result1)←stop ∆UCMD'diff',project
  msg Assert rc=0
- C.Cleanup
  →T.GoToTidyUp'diff '{⍺≢(≢⍺)↑⍵}∊result1
+ →T.GoToTidyUp~∧/∨/¨'Counter.aplf' 'Notes.txt'⍷¨⊂∊result1
 
- C.AddAutomation'Select' 'SelectPrjForAPLGIT2@' '#.Proj_3*'
- stop←0
- (rc msg result2)←stop ∆UCMD'diff -op=all'
+ (rc msg result2)←stop ∆UCMD'diff',project,' -op=all'
  msg Assert rc=0
- C.Cleanup
- →T.GoToTidyUp'diff '{⍺≢(≢⍺)↑⍵}∊result2
- →T.GoToTidyUp result1≢result2
+ →T.GoToTidyUp result1≢result2                                ⍝ "all" is the default
 
- C.AddAutomation'Select' 'SelectPrjForAPLGIT2@' '#.Proj_3*'
- stop←0
- (rc msg result3)←stop ∆UCMD'diff -op=stage'
+ (rc msg result3)←stop ∆UCMD'diff',project,' -op=stage'
  msg Assert rc=0
- C.Cleanup
- (rc2 msg2 staged)←∆Folder3 G.U.RunGitCommand'diff --staged'
+ (rc msg staged)←tempDir G.U.RunGitCommand'diff --staged'
+ msg Assert rc=0
  →T.GoToTidyUp(∊staged)≢∊result3
+ →T.GoToTidyUp~∨/'Counter.aplf'⍷∊result3
+ →T.GoToTidyUp∨/'Notes.txt'⍷∊result3
 
- C.AddAutomation'Select' 'SelectPrjForAPLGIT2@' '#.Proj_3*'
- stop←0
- (rc msg result4)←stop ∆UCMD'diff -op=work'
+ (rc msg result4)←stop ∆UCMD'diff',project,' -op=work'
  msg Assert rc=0
- C.Cleanup
- →T.GoToTidyUp'diff '{⍺≢(≢⍺)↑⍵}∊result4
+ →T.GoToTidyUp~∨/'Notes.txt'⍷∊result4
+ →T.GoToTidyUp∨/'Counter.aplf'⍷∊result4
 
- C.AddAutomation'Select' 'SelectPrjForAPLGIT2@' '#.Proj_3*'
- (rc msg result4)←stop ∆UCMD'diff -op=blabla'
- C.Cleanup
+ (rc msg result4)←∆UCMD'diff',project,' -op=blabla'
  →T.GoToTidyUp 911≠rc
  →T.GoToTidyUp~∨/'invalid value for modifier <op> (must be ONE of "all stage work")'⍷∊msg
 
  R←T._OK
 
 ∆TidyUp:
- C.Cleanup
+ (rc msg)←FilesAndDirs.RmDirByForce tempDir
+ msg Assert rc=0
 ⍝Done

@@ -1,15 +1,16 @@
  R←Test_UC_022(stopFlag batchFlag);⎕TRAP;stop;rc;msg;hash;C
-⍝ ]GetLastCommit with -branch= returns the short hash of that branch.
+⍝ ]GetLastCommit with -branch= returns the short hash of that branch rather than of the current one.
  ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
  R←T._Failed
 
  C←∆GetRefToCommTools
- C.AddAutomation'Select' 'SelectPrjForAPLGIT2@' 1
+ C.AddAutomation'Select' 'SelectPrjForAPLGIT2@' '#.Proj_4*'
 
  stop←0
- (rc msg hash)←stop ∆UCMD'GetLastCommit -branch=main'
+ (rc msg hash)←stop ∆UCMD'GetLastCommit -branch=feature'   ⍝ Proj_4 is on "main"
  msg Assert rc=0
- →T.GoToTidyUp 7≠≢hash
+ →T.GoToTidyUp hash≢7↑'feature'G.GetLastCommit ∆Folder4
+ →T.GoToTidyUp hash≡7↑'main'G.GetLastCommit ∆Folder4
 
  R←T._OK
 

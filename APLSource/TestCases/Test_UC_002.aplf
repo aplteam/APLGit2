@@ -5,10 +5,10 @@
 
  stop←0
  C←∆GetRefToCommTools
- C.AddAutomation'Select' 'SelectPrjForAPLGIT2@' 1
+ C.AddAutomation'Select' 'SelectPrjForAPLGIT2@' '#.Proj_4*'
  (rc msg result)←stop ∆UCMD'ListBranches'
  msg Assert rc=0
- →T.GoToTidyUp~0<≢result
+ →T.GoToTidyUp~∧/∨/¨'main' 'feature'⍷¨⊂∊result   ⍝ The two branches of Proj_4
 
  R←T._OK
 
