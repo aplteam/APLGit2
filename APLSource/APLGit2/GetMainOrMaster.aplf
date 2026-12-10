@@ -2,7 +2,7 @@
 ⍝ Returns either "main" or "master" (deprecated but still valid), whichever the project has.\\
 ⍝ Signals an error in case the project has neither of them.
  branches←2↓¨ListBranches folder
- bool←'main' 'master'∊branches
+ bool←U.MainBranches∊branches
  ('Neither a "main" nor a "master" branch found in ',folder)U.Assert∨/bool
- r←(bool⍳1)⊃'main' 'master'
+ r←(bool⍳1)⊃U.MainBranches
 ⍝Done

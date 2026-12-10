@@ -1,11 +1,11 @@
- {r}←UpdateCommandTable prjCfg;path;table;rows;src;start;end;Quote
+ {r}←UpdateCommandTable(prjCfg pkgCfg);path;table;rows;src;start;end;Quote
 ⍝ Re-generates the table inside `UC.List` from the metadata carried by the user command
 ⍝ functions themselves; see `GetCommandTable`.\\
 ⍝ The function is fixed in the workspace AND written to `UC/List.aplf`: Link does not pick up a
 ⍝ ⎕FX, and `BuildPackage` takes the file, not the workspace. Run this before
 ⍝ `InjectListOfObjectsIntoUserCommandScript`, which takes it from the workspace.
  r←⍬
- path←prjCfg.HOME,'/APLSource/APLGit2/UC'
+ path←prjCfg.HOME,'/',pkgCfg.source,'/UC'
  table←GetCommandTable path
  Quote←{'''',(⍵/⍨1+''''=⍵),''''}
  rows←{'     table⍪←',(Quote 1⊃⍵),' ',(Quote 2⊃⍵),' ',(⍕3⊃⍵),' ',Quote 4⊃⍵}¨↓table

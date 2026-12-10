@@ -1,51 +1,44 @@
- {noofBytes}←CompareCommits_(list branch1 branch2 folder currentBranch hash1 hash2 filename1 filename2 space);thisFile;extension;wsName;header;buff1;rc;more;buff2;name;header2;header1;row;op;oldFile
+ {noofBytes}←CompareCommits_(list folder hash1 hash2 filename1 filename2 space);thisFile;wsName;header;buff1;rc;more;buff2;row;op;oldFile
+⍝ Writes the two versions of every file in `list` into `filename1` and `filename2`, and returns how
+⍝ many bytes were written. `list` holds APL source files only: `CompareCommits` has filtered it.
  noofBytes←0
- list←((⊃¨(' '~⍨¨list[;2]))∊'ADM?')⌿list ⍝ Suppress copies and renames
+ list←((⊃¨(' '~⍨¨list[;2]))∊'ADM?')⌿list ⍝ Leave out copies (C), type changes (T) and unmerged files (U)
  :For row :In ⍳≢list
      (op thisFile oldFile)←list[row;2 3 4]   ⍝ `oldFile` differs from `thisFile` only after a rename
-     extension←⎕C 3⊃⎕NPARTS thisFile
-     :If (⊂extension)∊ListOfDyalogFilesExtensions
-         wsName←''
-         :If ⎕NEXISTS folder,'/',thisFile        ⍝ Link cannot name a file that is gone
-             wsName←space GetItemName folder,'/',thisFile
-             ('Could not establish APL name for ',folder,'/',thisFile)Assert 0<≢wsName
-         :EndIf
-         :If (,'.')≡,hash1
-             :If ⎕NEXISTS folder,'/',thisFile
-                 buff1←⊃⎕NGET(folder,'/',thisFile)1
-             :Else
-                 buff1←,⊂'>>> Not available <<<'   ⍝ Deleted, whether that is staged or not
-             :EndIf
+     wsName←''
+     :If ⎕NEXISTS folder,'/',thisFile        ⍝ Link cannot name a file that is gone
+         wsName←space GetItemName folder,'/',thisFile
+         ('Could not establish APL name for ',folder,'/',thisFile)Assert 0<≢wsName
+     :EndIf
+     :If (,'.')≡,hash1
+         :If ⎕NEXISTS folder,'/',thisFile
+             buff1←⊃⎕NGET(folder,'/',thisFile)1
          :Else
-             ⍝ A commit knows a file renamed in the working area only under its old name:
-             (rc more buff1)←folder U.RunGitCommand('show  --raw ',U.QuotePath(hash1,':',oldFile))
-             :If rc=128
-             :AndIf op∊'AD?'
-                 buff1←,⊂'>>> Not available <<<'
-             :ElseIf 0≠rc
-                 ('Cannot read ',oldFile,' from ',hash1,'; RC=',(⍕rc),' ',more)Assert 0
-             :EndIf
+             buff1←,⊂'>>> Not available <<<'   ⍝ Deleted, whether that is staged or not
          :EndIf
-         (rc more buff2)←folder U.RunGitCommand('show  --raw ',U.QuotePath(hash2,':',oldFile))
+     :Else
+         ⍝ A commit knows a file renamed in the working area only under its old name:
+         (rc more buff1)←folder U.RunGitCommand('show  --raw ',U.QuotePath(hash1,':',oldFile))
          :If rc=128
          :AndIf op∊'AD?'
-             buff2←,⊂'>>> Not available <<<'
+             buff1←,⊂'>>> Not available <<<'
          :ElseIf 0≠rc
-             ('Cannot read ',oldFile,' from ',hash2,'; RC=',(⍕rc),' ',more)Assert 0
+             ('Cannot read ',oldFile,' from ',hash1,'; RC=',(⍕rc),' ',more)Assert 0
          :EndIf
-         :If 0=≢wsName
-             wsName←thisFile                     ⍝ The file is gone, so it has no APL name: show its path
-         :EndIf
-         header1←↓U.Box(('⌹',[1]'⌹',,[0.5]wsName),[1]'⌹'),'⌹'
-         header2←↓U.Box(('⌹',[1]'⌹',,[0.5]wsName),[1]'⌹'),'⌹'
-         buff1←header1{⍺{⍺,⍵}⍣(0<≢⍵)⊣⍵}buff1
-         buff2←header2{⍺{⍺,⍵}⍣(0<≢⍵)⊣⍵}buff2
-     :Else
-         name←thisFile
-         header←↓U.Box(('⌹',[1]'⌹',,[0.5]name),[1]'⌹'),'⌹'
-         buff1←⊂'*** File ',((0<≢extension)/'type '),'ignored: ',name{0=≢⍵:⍺ ⋄ ⍵}extension
-         buff2←⊂'*** File ',((0<≢extension)/'type '),'ignored: ',name{0=≢⍵:⍺ ⋄ ⍵}extension
      :EndIf
+     (rc more buff2)←folder U.RunGitCommand('show  --raw ',U.QuotePath(hash2,':',oldFile))
+     :If rc=128
+     :AndIf op∊'AD?'
+         buff2←,⊂'>>> Not available <<<'
+     :ElseIf 0≠rc
+         ('Cannot read ',oldFile,' from ',hash2,'; RC=',(⍕rc),' ',more)Assert 0
+     :EndIf
+     :If 0=≢wsName
+         wsName←thisFile                     ⍝ The file is gone, so it has no APL name: show its path
+     :EndIf
+     header←↓U.Box(('⌹',[1]'⌹',,[0.5]wsName),[1]'⌹'),'⌹'
+     buff1←header{⍺{⍺,⍵}⍣(0<≢⍵)⊣⍵}buff1
+     buff2←header{⍺{⍺,⍵}⍣(0<≢⍵)⊣⍵}buff2
      :If buff1≢buff2
          (⊂buff1)⎕NPUT filename1 2
          (⊂buff2)⎕NPUT filename2 2

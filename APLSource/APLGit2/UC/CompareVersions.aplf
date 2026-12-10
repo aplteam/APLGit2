@@ -1,4 +1,4 @@
- {msg}←CompareVersions(space folder args);y;obj;till;buff;max;hash1;hash2;ind;hashes;filename;filename1;filename2;exe;name;project
+ {msg}←CompareVersions(space folder args);y;obj;since;buff;max;hash1;hash2;ind;hashes;filename;filename1;filename2;exe;name;project
 ⍝ Desc: Compares two versions of a file or an APL object
 ⍝ Parse: 1-2 -project= -use= -files
 ⍝ Project: 0
@@ -14,15 +14,18 @@
  :EndIf
  filename←⊃project ##.IdentifyObject obj           ⍝ Relative to the root of the project
  msg←'Not found'
- hashes←till←''
+ hashes←since←''
  max←0
  :If 0<≢y
      :If ∨/','∊y
          hashes←y
-     :ElseIf 10000000<##.A.ToNum y
-         till←##.A.ToNum y
      :Else
-         max←##.A.ToNum y
+         'The second argument must be two hashes ("hash1,hash2"), a number of commits or a date (YYYYMMDD)'Assert 1=≢buff←##.A.ToNum y
+         :If 10000000<buff
+             since←buff
+         :Else
+             max←buff
+         :EndIf
      :EndIf
  :EndIf
  :If 0<≢hashes
@@ -31,8 +34,8 @@
      →(0=≢buff←folder ##.ChangeLog'./',filename)/0
      :If 0<max
          buff←max↑buff
-     :ElseIf 0<≢till
-         buff⌿⍨←(⊃∘##.A.ToNum¨buff[;3]~¨'-')≥till
+     :ElseIf 0<≢since
+         buff⌿⍨←(⊃∘##.A.ToNum¨buff[;3]~¨'-')≥since
      :EndIf
      :Select ≢buff
      :Case 1

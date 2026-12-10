@@ -1,14 +1,14 @@
- r←GetMostRecentAncestor y;rc;branch;mainBranch;space;folder;data;msg
+ r←GetMostRecentAncestor y;rc;branch;mainBranch;folder;data;msg
 ⍝ Returns the hash of the commit where the current branch of `y` left "main" or "master" (see
 ⍝ `GetMainOrMaster`), or an empty vector when `y` identifies no project.\\
 ⍝ Signals an error when HEAD is detached, when the current branch is "main" or "master" itself,
 ⍝ and when there is neither a "main" nor a "master" branch.
  r←''
- (space folder)←EstablishProject y
+ folder←2⊃EstablishProject y
  →(0=≢folder)/0
  branch←CurrentBranch folder
  'HEAD is detached, so there is no current branch'U.Assert 0<≢branch
- 'The current branch must not be "main" or "master" itself'U.Assert~(⊂branch)∊'main' 'master'
+ 'The current branch must not be "main" or "master" itself'U.Assert~U.IsMainBranch branch
  mainBranch←GetMainOrMaster folder
  (rc msg data)←folder U.RunGitCommand'merge-base ',branch,' ',mainBranch
  msg U.Assert 0=rc

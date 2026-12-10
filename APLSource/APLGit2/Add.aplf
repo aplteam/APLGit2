@@ -3,7 +3,7 @@
 ⍝ Alternatively you may specify a specific file (string) or a list of files (vector of strings).
 ⍝ It can also be a wildcard expression that catches a number of files like *.txt or invoice_??.txt.\\
 ⍝ `x` must be one of:
-⍝   * Fully qualified name of a namespace that is an opened Cider project
+⍝   * Fully qualified name of a namespace that is an opened Cider or acre project
 ⍝   * Fully qualified path to a Git-managed project\\
 ⍝ Returns a 0.\\
 ⍝ Examples:

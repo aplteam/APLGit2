@@ -1,2 +1,4 @@
-r←ErrNo
-r←811
+ r←ErrNo
+⍝ The error number APLGit2 signals for anything it refuses: `U.Assert` uses it, and the API
+⍝ functions re-signal it from their own level with `⎕TRAP`. API users may trap it.
+ r←811

@@ -1,18 +1,13 @@
   r←StashPush(space folder Args);parms
-⍝ Stashes all files in the working area
+⍝ Stashes the changes that `Run` has established: those the user selected after "?", or all of them.\\
+⍝ Untracked files are included only with -u.
 ⍝ Desc: Save your local modifications to a new stash entry and roll them back to HEAD (in the working tree and in the index)
 ⍝ Parse: 999s -m= -u
 ⍝ Project: 1
  parms←##.CreateStashPushParms
  parms.folder←folder
  parms.msg←''Args.Switch'm'
- :If 1<≡Args._2
-     ⍝ The paths `Run` has established: those the user selected after "?", or none, which means everything
-     parms.files←Args._2
- :ElseIf ' '=1↑0⍴Args._1
-     ⍝ Then the user has specified files as argument
-     parms.files←Args.Arguments
- :EndIf
+ parms.files←Args._2      ⍝ Set by `Run`: the paths the user selected, or none, which means everything
  parms.addUntracked←0 Args.Switch'u'
  r←↑##.StashPush parms
 ⍝Done

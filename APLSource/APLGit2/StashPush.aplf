@@ -1,24 +1,24 @@
- r←StashPush y;parms;folder;msg;rc;more;cmd
+ r←StashPush y;parms;rc;more;cmd
 ⍝ Stashes away all local modifications or only the given files.\\
 ⍝ The right argument must be one of these:\\
 ⍝ * A folder holding a Git-managed project
-⍝ * A parameter space, usually create by calling `CreateStashPushParms`, with a variable `folder` set.\\
+⍝ * A parameter space, usually created by calling `CreateStashPushParms`, with a variable `folder` set.\\
 ⍝ By default untracked files are not stashed. You can change that by setting `addUntracked` to 1.\\
 ⍝ Empty folders are left alone, even with untracked files: such a folder may be linked to a namespace.\\
 ⍝ Returns what Git reports; problems are signalled rather than returned.
  r←''
- :If 326=⎕DR y
+ :If 9=⎕NC'y'
      parms←y
  :Else
      'Invalid right argument: neither a parameter space nor a path to a folder'Assert' '=1↑0⍴∊y
      parms←CreateStashPushParms
      parms.folder←y
  :EndIf
- 'Right argument does not specify a folder'Assert FilesAndDirs.IsDir parms.folder
+ 'Right argument does not specify a folder'Assert F.IsDir parms.folder
  cmd←'stash push '
  :If 0<≢parms.files
      parms.files←⊆parms.files
-     cmd,←⊃{⍺,' ',⍵}/U.QuotePath¨FilesAndDirs.EnforceSlash¨parms.files
+     cmd,←⊃{⍺,' ',⍵}/U.QuotePath¨F.EnforceSlash¨parms.files
  :EndIf
  cmd,←' ',((0<≢parms.msg)/'-m "',(parms.msg~'"'),'" '),(parms.addUntracked/'-u ')
  :If parms.addUntracked∧0=≢parms.files

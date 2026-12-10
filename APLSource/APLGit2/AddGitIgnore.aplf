@@ -1,7 +1,10 @@
  r←{quiet}AddGitIgnore y;buff;space;path;ref;cfg;installFolders;distFolder;q;ind;plural;existing
-⍝ Add a .gitignore file to a project, or merge default values into an existing one.\\
-⍝ The user is questioned several times, and she may edit the result before it is written to file.\\
-⍝ All interrogations as well as the ability to edit the file can be suppressed by passing a 1 as `⍺` ("quiet").\\
+⍝ Adds a .gitignore file to a project, or merges default values into an existing one.\\
+⍝ `y` specifies the project; see `EstablishProject` for what it can be.\\
+⍝ The user is asked several questions and may edit the result before it is written to file.
+⍝ Passing a 1 as `⍺` ("quiet") suppresses the questions and the editing, and merges into an
+⍝ existing file.\\
+⍝ Returns a message saying what was done.
  quiet←{0<⎕NC ⍵:⍎⍵ ⋄ 0}'quiet'
  r←'AddGitIgnore: no action taken'
  (space path)←EstablishProject y
@@ -36,11 +39,11 @@
          q,←⊂'to .gitignore?'
          :If quiet
          :OrIf 1 CommTools.YesOrNo q
-             buff,←⊂{((~(⊃⍵)∊'/\')/'/'),FilesAndDirs.AddTrailingSep ⍵}distFolder
+             buff,←⊂{((~(⊃⍵)∊'/\')/'/'),F.AddTrailingSep ⍵}distFolder
          :EndIf
      :EndIf
-     buff←FilesAndDirs.EnforceSlash¨buff   ⍝ Only the lines generated here: the user's own may hold escapes such as "\#"
-     ind←1
+     buff←F.EnforceSlash¨buff   ⍝ Only the lines generated here: the user's own may hold escapes such as "\#"
+     ind←0                  ⍝ 0 = create, 1 = replace, 2 = merge, 3 = quit
      :If ⎕NEXISTS path,'/.gitignore'
          :If quiet
              ind←2          ⍝ Merge
@@ -61,5 +64,5 @@
          →(0=≢' '~⍨∊buff)/0
      :EndIf
      (⊂buff)F.NPUT(path,'/.gitignore')1
-     r←'.gitignore ',(ind⊃'created' 'merged'),' in ',path
+     r←'.gitignore ',((1+ind)⊃'created' 'replaced' 'merged'),' in ',path
  :EndIf

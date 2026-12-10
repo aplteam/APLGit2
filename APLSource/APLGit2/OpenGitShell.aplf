@@ -1,13 +1,8 @@
- success←OpenGitShell y;term;terms;exe;path;space;cmd
+ success←OpenGitShell y;term;terms;exe;path;cmd
 ⍝ Open an interactive shell window in `path`. Does not block the interpreter.
 ⍝ Returns 1 if a terminal was launched, 0 if none was found.
  success←0
- :If (,'.')≡,y
-     path←'.'
-     space←''
- :Else
-     (space path)←EstablishProject y
- :EndIf
+ path←2⊃EstablishProject y              ⍝ "." is the current directory
  :If ~⎕NEXISTS path
      ⎕SIGNAL⊂('EN' 22)('Message'('No such directory: ',path))
  :EndIf

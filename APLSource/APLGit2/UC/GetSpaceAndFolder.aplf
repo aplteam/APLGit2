@@ -6,14 +6,10 @@
      (space folder)←##.EstablishProject''
      args._2←args._1
      args._1←folder
- :ElseIf 'Version'≢Cmd
+ :ElseIf NeedsProject Cmd
      list←List ⍬
-     i←⍸list.Name≡¨⊂Cmd
-    ⍝ No hit means that the command table in the user command script offers something <List> does
-    ⍝ not know about; without this the pick would return the whole table and `:If` would report a
-    ⍝ LENGTH ERROR, which tells nobody anything.
-     ('Unknown command <',Cmd,'>: the command table and <UC.List> have drifted apart, so <Admin.Make> needs to be run')Assert 1=≢i
-     :If ((⊃i)⊃list)._Project
+     i←(⎕C list.Name)⍳⊂⎕C Cmd
+     :If (i⊃list)._Project
      :AndIf 0≢args._1
          (space folder)←GetSpaceAndFolder_ args._1
          ('Project <',args._1,'> not found on disk')Assert 0<≢folder

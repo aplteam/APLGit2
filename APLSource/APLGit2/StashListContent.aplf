@@ -10,7 +10,7 @@
 ⍝ * 1: a vector of filenames (fully qualified)
 ⍝ Note that this is unlike `Status`, which returns a matrix either way, just with one column
 ⍝ less. Changing it here would break `]StashListContent`, whose help promises the vector.
- ⎕TRAP←(811 'E' '⎕DMX.EM ⎕signal 811')(0 'N')
+ ⎕TRAP←(U.ErrNo'E' '⎕DMX.EM ⎕SIGNAL ⎕DMX.EN')(0 'N')
  noAPLnames←{0<⎕NC ⍵:⍎⍵ ⋄ 0}'noAPLnames'
  (space path)←EstablishProject projectID
  r←''

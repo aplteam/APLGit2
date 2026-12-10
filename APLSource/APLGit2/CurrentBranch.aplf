@@ -1,8 +1,8 @@
- r←CurrentBranch y;rc;more;buff;⎕TRAP;space;folder
+ r←CurrentBranch y;rc;more;buff;⎕TRAP;folder
 ⍝ Returns the name of the current branch for `y`, or an empty vector when HEAD is detached.\\
 ⍝ For what `y` can actually be see `EstablishProject`.\\
- ⎕TRAP←(811 'E' '⎕DMX.EM ⎕signal 811')(0 'N')
- (space folder)←EstablishProject y
+ ⎕TRAP←(U.ErrNo'E' '⎕DMX.EM ⎕SIGNAL ⎕DMX.EN')(0 'N')
+ folder←2⊃EstablishProject y
  (rc more buff)←folder U.RunGitCommand'branch --show-current'
  more U.Assert 0=rc
  r←∊buff

@@ -37,7 +37,7 @@ MinimumVersionOfDyalog←'18.2'
      table⍪←'Commit' '1s -m= -amend' 1 'Performs a commit on the current branch'
      table⍪←'CompareCommits' '2s -project= -use= -files' 0 'Compares two different commits'
      table⍪←'CompareVersions' '1-2 -project= -use= -files' 0 'Compares two versions of a file or an APL object'
-     table⍪←'Diff' '1s -op=all stage work' 1 'Produces a list with changed/deleted/added files by comparing what "op" defines'
+     table⍪←'Diff' '1s -op=all stage work' 1 'Returns the diff (the patch) for the changes that "op" selects: staged, in the working area, or all'
      table⍪←'GetLastCommit' '1s -full -branch=' 1 'Returns the latest hash for the current (or the given) branch'
      table⍪←'Init' '1s -quiet' 1 'Initialises a folder for managing it by Git'
      table⍪←'IsDirty' '1s' 1 'Reports whether there are uncommitted changes'
@@ -113,6 +113,7 @@ MinimumVersionOfDyalog←'18.2'
           :Else
               (r space folder)←G.##.UC.GetSpaceAndFolder Cmd Args
               :If ≡/⎕C'StashPush'Cmd
+              :AndIf 0<≢folder                ⍝ Otherwise the message at the end applies
                   :If 0<≢list←G.##.Status folder
                       :If 0=≢''Args.Switch'u'
                           list←('?'≠list[;1])⌿list    ⍝ Remove untracked
@@ -141,7 +142,7 @@ MinimumVersionOfDyalog←'18.2'
               :EndIf
           :EndIf
       :EndIf
-      :If 'version'≡⎕C Cmd   ⍝ Needs no project; <GetSpaceAndFolder> skips it as well
+      :If ~G.##.UC.NeedsProject Cmd   ⍝ <GetSpaceAndFolder> skips such a command as well
       :OrIf ~noProjectSelected←∧/space folder∊''⍬
           func←G.##.UC⍎Cmd
           r←func space folder Args

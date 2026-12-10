@@ -3,12 +3,18 @@
 ⍝ Git puts a path into double-quotes as soon as it holds a character that needs escaping, and
 ⍝ a blank is enough for that: `git status --short` reports "APLSource/Has Blanks.aplf". Note
 ⍝ that "core.quotepath=off" only stops the octal escaping of non-ASCII characters, not this.\\
-⍝ Within the quotes Git escapes a double-quote as well as a backslash with a backslash, and
-⍝ both come back unescaped here.\\
+⍝ Within the quotes Git escapes like C: a double-quote and a backslash with a backslash, the
+⍝ control characters as \t, \n and so on, and any other byte in octal (\ooo). All of them come
+⍝ back unescaped here.\\
 ⍝ A path that is not quoted is returned untouched, so this can be applied to all of them.\\
 ⍝ Note that a rename, which Git reports as "old -> new" with each of the two paths quoted
 ⍝ separately, must be split by `HandleRenames` first.
      2>≢⍵:⍵
      ~∧/'"'=(⊃⍵),⊃⌽⍵:⍵
-     '\\(["\\])'⎕R'\1'⊣¯1↓1↓⍵
+     '\\([abtnvfr"\\]|[0-7]{3})'⎕R{
+         e←1↓⍵.Match
+         3=≢e:,⎕UCS 8⊥⍎¨e
+         (⊃e)∊'"\':e
+         ,⎕UCS(7 8 9 10 11 12 13)['abtnvfr'⍳⊃e]
+     }⊣¯1↓1↓⍵
  }

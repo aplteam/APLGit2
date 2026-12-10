@@ -1,4 +1,4 @@
- folder←NormalizeFolder folder
+ folder←NormalizeFolder folder;n
 ⍝ Returns `folder` in the one and only form APLGit2 uses internally: slashes rather than
 ⍝ backslashes, and NO trailing separator.\\
 ⍝ Rationale: almost every consumer builds a path with `folder,'/',whatever`, so a trailing
@@ -6,10 +6,13 @@
 ⍝ "/" and "C:/" - dropping the separator would change their meaning.
  :If 0<≢folder
      folder←F.EnforceSlash folder
-     :If 2<≢folder
-     :AndIf '/'=¯1↑folder
-     :AndIf ':'≠⊃¯1↑¯1↓folder
-         folder←¯1↓folder
+     :If 0<n←+/∧\'/'=⌽folder
+         folder←(-n)↓folder
+         :If 0=≢folder                  ⍝ It was the root
+             folder←,'/'
+         :ElseIf ':'=¯1↑folder          ⍝ It was the root of a drive
+             folder,←'/'
+         :EndIf
      :EndIf
  :EndIf
 ⍝Done

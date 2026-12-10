@@ -24,11 +24,13 @@
  :If ∨/'/\:'∊name
      filename←F.EnforceSlash name
      :If isAbsolute
-         (rc msg buff)←(⊃⎕NPARTS filename)U.RunGitCommand'rev-parse --show-toplevel'
+         (rc msg buff)←(⊃⎕NPARTS filename)U.RunGitCommand'rev-parse --show-toplevel --show-prefix'
          ('Not a Git-managed folder: ',name)U.Assert 0=rc
-         path←U.NormalizeFolder∊buff
-         space←GetProjectFromPath path  ⍝ Empty unless it happens to be an opened project
-         filename←(1+≢path)↓filename
+         path←U.NormalizeFolder⊃buff
+         ⍝ Git's prefix rather than cutting `filename` by the length of `path`: through a symbolic link
+         ⍝ or a drive made with "subst" the two need not start alike. At the root the prefix is empty,
+         ⍝ and <RunProcess> drops that empty last line.
+         filename←(2⊃buff,⊂''),∊1↓⎕NPARTS filename
      :Else
          filename←{'./'≡2↑⍵:2↓⍵ ⋄ ⍵}filename
      :EndIf

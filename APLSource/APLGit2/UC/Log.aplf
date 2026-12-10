@@ -1,4 +1,4 @@
- r←Log(space folder args);parms;buff
+ r←Log(space folder args);parms
 ⍝ Desc: Shows the commit logs
 ⍝ Parse: 2s -verbose -name= -commit=
 ⍝ Project: 1

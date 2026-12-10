@@ -1,4 +1,9 @@
  {r}←InjectListOfObjectsIntoUserCommandScript(prjCfg pkgCfg);userCommandFilename;data;start;end;top;bottom;inject;body
+⍝ Replaces the body of `List` in the user command script, between the markers "StartListInject"
+⍝ and "EndListInject", with the body of `UC.List`, and puts the minimum version of Dyalog from
+⍝ the package config in front of it as a variable. The script must be able to list the user
+⍝ commands without APLGit2 being loaded.\\
+⍝ Takes `UC.List` from the workspace, so run `UpdateCommandTable` first.
  r←⍬
  userCommandFilename←prjCfg.HOME,'/',pkgCfg.userCommandScript
  data←⊃⎕NGET userCommandFilename 1

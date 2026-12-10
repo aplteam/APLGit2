@@ -1,20 +1,22 @@
  r←{parms_}Log y;buff;cmd;msg;rc;⎕TRAP;parms;folder;space;unwantedBranches;list;b;project
-⍝ Returns the log of commits.\\
-⍝ The result depends on `verbose`.
-⍝ * If it's 0 (the default), then `r` is a nested matrix with four columns:\\
-⍝    1. Hash of the commit
+⍝ Returns the log of commits, newest first.\\
+⍝ The optional `parms_` is a namespace that may hold any of these variables:
+⍝ * `verbose`: 0 (the default) returns a nested matrix with four columns:
+⍝    1. Hash of the commit, short
 ⍝    2. Committer
 ⍝    3. Commit date
 ⍝    4. Commit message; multi-line messages are compressed
-⍝ * It it's 1, `r` is a simple character matrix
-⍝ With the optional `since` you can limit the result by date.\\
-⍝ For the date two formats are supported:
-⍝  * 'YYY-MM-DD' as text
-⍝  * yyyymmdd as an integer\\
+⍝   1 returns Git's full report as a simple character matrix.
+⍝ * `since`: only commits from that date on, either 'YYYY-MM-DD' as text or yyyymmdd as an integer.
+⍝ * `max`: at most that many commits; ¯1, the default, means no limit.
+⍝ * `branch`: only the commits of that branch that no other local branch holds.
+⍝ * `name`: only the commits that changed the given APL object or file; see `IdentifyObject`.
+⍝ * `commit`: only the commits made after the given one, which itself is left out. A short hash
+⍝   will do. An error is signalled when no commit matches.\\
 ⍝ `y` must be one of:
-⍝   * Fully qualified name of a namespace  that is an opened Cider project
+⍝   * Fully qualified name of a namespace that is an opened Cider or acre project
 ⍝   * Fully qualified path to a Git-managed project
- ⎕TRAP←(811 'E' '⎕DMX.EM ⎕signal 811')(0 'N')
+ ⎕TRAP←(U.ErrNo'E' '⎕DMX.EM ⎕SIGNAL ⎕DMX.EN')(0 'N')
  r←''
  (space folder)←EstablishProject y
  'Cancelled by user: no project specified/selected'Assert 0<≢folder
@@ -37,7 +39,7 @@
      parms.since←{(4↑⍵),'-',(2↑4↓⍵),'-',(2↑6↓⍵)}⍕⌊parms.since
  :EndIf
  :If ~∧/(parms.⎕NL-2)∊list←'since' 'verbose' 'branch' 'max' 'name' 'commit'
-     811 ⎕SIGNAL⍨'Invalid parameters: ',⊃{⍺,',',⍵}/(parms.⎕NL-2)~list
+     U.ErrNo ⎕SIGNAL⍨'Invalid parameters: ',⊃{⍺,',',⍵}/(parms.⎕NL-2)~list
  :EndIf
  cmd←'log '
  :If 0<≢parms.branch
@@ -61,23 +63,20 @@
  :EndIf
  (rc msg buff)←folder U.RunGitCommand cmd
  msg U.Assert 0=rc
- :If 0<≢parms.commit
-     :If parms.verbose
-         b←buff{∧\(↑(≢⍵)↑¨⍺)∨.≠⍵}'commit ',parms.commit
-     :Else
-        ⍝ The default format carries the SHORT hash, so compare as far as the shorter one goes
-         b←∧\~(⊂parms.commit){h←⊃'⍙'(≠⊆⊢)⍵ ⋄ n←(≢h)⌊≢⍺ ⋄ (n↑h)≡n↑⍺}¨buff
-     :EndIf
-     ('No commit found that matches ',parms.commit)Assert 0∊b
-     buff←b/buff
- :EndIf
  :If parms.verbose
+     :If 0<≢parms.commit
+         b←buff{∧\(↑(≢⍵)↑¨⍺)∨.≠⍵}'commit ',parms.commit
+         ('No commit found that matches ',parms.commit)Assert 0∊b
+         buff←b/buff
+     :EndIf
      r←⍕⍪buff
  :Else
-     :If 0=≢buff
-         r←0 4⍴''
-     :Else
-         r←U.FormatLog buff
+     r←U.FormatLog buff
+     :If 0<≢parms.commit
+         ⍝ The format carries the SHORT hash, so compare as far as the shorter one goes
+         b←∧\~(⊂parms.commit){n←(≢⍵)⌊≢⍺ ⋄ (n↑⍵)≡n↑⍺}¨r[;1]
+         ('No commit found that matches ',parms.commit)Assert 0∊b
+         r←b⌿r
      :EndIf
  :EndIf
 ⍝Done

@@ -1,9 +1,10 @@
  {r}←{refToMakeHelpers}Make flag;M;C;path;zipFilename;res;parms;cfg;noOf;answer;q
-⍝ "Make"s this projects.
+⍝ Builds a new version of this project.\\
+⍝ Nothing happens unless `flag` is 1; cider.config's `make` setting passes 1.\\
 ⍝ You may pass a ref pointing to `MakeHelpers` as `⍺`.
 ⍝ If you don't, the function checks whether it's available in `⎕SE`.
-⍝ If it is, the user is asked whether she wants to use that.
-⍝ If she refuses or if it's not available in `⎕SE`, then the function
+⍝ If it is, the user is asked whether to use that.
+⍝ If the user declines, or if it's not available in `⎕SE`, then the function
 ⍝ attempts to load the package into `⎕SE` with ]Tatin.LoadPackages.
 ⍝ Returns 1 in case a new version was created and 0 otherwise.
  r←0
@@ -47,7 +48,7 @@
      M.RecreateFolder path
      M.FetchLaterUserCommand cfg C'[MyUCMDs]'
      {}⎕SE.Tatin.CreateAPIfromCFG ##.APLGit2 cfg
-     {}UpdateCommandTable C   ⍝ Re-generates the table in UC.List from the UC functions
+     {}UpdateCommandTable C cfg   ⍝ Re-generates the table in UC.List from the UC functions
      InjectListOfObjectsIntoUserCommandScript C cfg
      parms←⎕SE.Tatin.CreateBuildParms C.HOME
      parms.targetPath←C.CIDER.distributionFolder

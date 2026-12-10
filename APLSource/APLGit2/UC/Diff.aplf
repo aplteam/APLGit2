@@ -1,10 +1,10 @@
- r←Diff(space folder args);filter;op
-⍝ Desc: Produces a list with changed/deleted/added files by comparing what "op" defines
+ r←Diff(space folder args);op
+⍝ Desc: Returns the diff (the patch) for the changes that "op" selects: staged, in the working area, or all
 ⍝ Parse: 1s -op=all stage work
 ⍝ Project: 1
- op←args.op
- :If 0≡op
-     op←'all'
+ :If 0≡op←args.op
+     r←⍪##.Diff folder                ⍝ The default is <Diff>'s business
+ :Else
+     r←⍪op ##.Diff folder
  :EndIf
- r←⍪op ##.Diff folder
 ⍝Done

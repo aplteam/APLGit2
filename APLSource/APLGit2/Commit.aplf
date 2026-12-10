@@ -1,13 +1,14 @@
   r←{msg}Commit y;project;buff;rc;⎕TRAP;cb;path;cmd;tfn;msg_;space;msg;amendFlag;qdmx
 ⍝ Commit changes.\\
 ⍝ `y` must be one of:
-⍝   * Fully qualified name of a namespace that is an opened Cider project
+⍝   * Fully qualified name of a namespace that is an opened Cider or acre project
 ⍝   * Fully qualified path to a Git-managed project
-⍝ Additionally `y` must come with a second: a Boolean that when it is 1 is treated as "amend".
-⍝ This would result in a `commit --amend --no-edit`, effectively adding the latest changes to the last commit\\
+⍝ `y` may have a second item, a Boolean: 1 means "amend", adding what is staged to the last commit.
+⍝ Without a message that is `commit --amend --no-edit`, keeping the old message; a message given
+⍝ with amend replaces it.\\
 ⍝ The optional `msg` can be a commit message. This  may be empty but will become three dots (`...`) then.\\
 ⍝ Returns what Git reports about the commit, as a vector of lines.
- ⎕TRAP←(811 'E' '⎕DMX.EM ⎕signal 811')(0 'N')
+ ⎕TRAP←(U.ErrNo'E' '⎕DMX.EM ⎕SIGNAL ⎕DMX.EN')(0 'N')
  msg←{0<⎕NC ⍵:⍎⍵ ⋄ ''}'msg'
  'Right argument is invalid (empty)'U.Assert 0<≢y
  'Left argument is invalid (wrong type)'U.Assert' '=1↑0⍴msg
@@ -23,7 +24,7 @@
      :EndIf
  :Else
      msg←{0=≢⍵:'...' ⋄ ⍵},msg
-     :If (⊂cb)∊'master' 'main'
+     :If U.IsMainBranch cb
      :AndIf 0=≢msg~'.'
          'Cancelled by user'U.Assert CommTools.YesOrNo'NoMsgOnCommit@No meaningful message provided on "',cb,'"; continue anyway?'
      :EndIf
@@ -36,7 +37,7 @@
  :Else
      qdmx←⎕DMX
      F.DeleteFile(0<≢tfn)/⊂tfn
-     qdmx.EM ⎕SIGNAL qdmx.EN
+     ⎕SIGNAL⊂('EN' qdmx.EN)('EM' qdmx.EM)('Message' qdmx.Message)
  :EndTrap
  F.DeleteFile(0<≢tfn)/⊂tfn
  :If ∨/'nothing to commit, working tree clean'⍷∊buff

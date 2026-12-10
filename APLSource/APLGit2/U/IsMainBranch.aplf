@@ -1,0 +1,4 @@
+ IsMainBranch←{
+ ⍝ Is `⍵`, the name of a branch, one of the names a main branch may have?
+     (⊂⍵)∊MainBranches
+ }

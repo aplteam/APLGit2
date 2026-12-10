@@ -2,9 +2,9 @@
 ⍝ Returns a vector of vector with branch names (the current branch starts with "\* ") or ''.\\
 ⍝ `option` might be either "a" (for "all") or "r" (for "remote"); defaults to local branches only.\\
 ⍝ `y` must be one of:
-⍝   * Fully qualfied name of a namespace  that is an opened Cider project
+⍝   * Fully qualified name of a namespace that is an opened Cider or acre project
 ⍝   * Fully qualified path to a Git-managed project
- ⎕TRAP←(811 'E' '⎕DMX.EM ⎕signal 811')(0 'N')
+ ⎕TRAP←(U.ErrNo'E' '⎕DMX.EM ⎕SIGNAL ⎕DMX.EN')(0 'N')
  option←,{0<⎕NC ⍵:⍎⍵ ⋄ ''}'option'   ⍝ `,`: 'a' and ,'a' are the same request
  (space path)←EstablishProject y
  'Invalid left argument: must be empty or "a" (all) or "r" (remote)'U.Assert(⊂option)∊''⍬(,'a')(,'r')'-a' '-r'

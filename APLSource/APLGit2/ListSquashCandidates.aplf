@@ -8,10 +8,9 @@
 ⍝ matter in a clone that has no local "main". On "main" or "master" itself, or when there is
 ⍝ neither, all commits are listed.\\
 ⍝ Columns are those of `GetLogFormat`: [;1] hash, [;2] committer, [;3] date, [;4] subject.
- r←0 4⍴⊂''
  range←'HEAD'
- :If ~(⊂branch)∊'main' 'master'
-     (rc more buff)←folder U.RunGitCommand'for-each-ref --format="%(refname:short)" "refs/heads/main" "refs/heads/master" "refs/remotes/*/main" "refs/remotes/*/master"'
+ :If ~U.IsMainBranch branch
+     (rc more buff)←folder U.RunGitCommand'for-each-ref --format="%(refname:short)"',∊{' "refs/heads/',⍵,'" "refs/remotes/*/',⍵,'"'}¨U.MainBranches
      more U.Assert 0=rc
      :If 0<≢buff
          range,←' --not',∊' ',¨buff
@@ -19,7 +18,5 @@
  :EndIf
  (rc more buff)←folder U.RunGitCommand'log --first-parent --date=short --pretty=format:"',U.GetLogFormat,'" ',range
  more U.Assert 0=rc
- :If 0<≢buff
-     r←↑(,'⍙')A.Split¨buff        ⍝ The separator of `GetLogFormat`; an empty subject stays an empty column
- :EndIf
+ r←U.FormatLog buff
 ⍝Done

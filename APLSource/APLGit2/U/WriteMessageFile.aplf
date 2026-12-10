@@ -5,6 +5,6 @@
 ⍝ argument; on Linux and Mac OS the shell would on top of that expand anything starting with `$`
 ⍝ and execute whatever sits between backticks. A file has none of these problems.\\
 ⍝ Deleting the file again is the caller's business.
- filename←##.F.EnforceSlash'txt'##.F.GetTempFilename2'APLGit2_msg'
+ filename←F.EnforceSlash'txt'F.GetTempFilename2'APLGit2_msg'
  (⊆msg)⎕NPUT filename 1
 ⍝Done

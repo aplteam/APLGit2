@@ -1,0 +1,6 @@
+ r←LogSeparator
+⍝ Returns the separator between the fields of a log line written in `GetLogFormat`.\\
+⍝ A TAB (`%x09`) would be the natural choice, but <RunProcess> turns every TAB into a blank.
+⍝ So a character is used that does not occur in a hash, a name or a date.
+ r←'⍙'
+⍝Done

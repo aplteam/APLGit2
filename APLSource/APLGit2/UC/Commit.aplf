@@ -1,4 +1,4 @@
- r←Commit(space folder args);ref;branch;rc;data;flag;currentBranch;status;ind;noOf;buff;amend;commitMsg;msg;stagedAll;staged;q
+ r←Commit(space folder args);ref;branch;rc;data;flag;status;ind;noOf;buff;amend;commitMsg;msg;stagedAll;staged;q
 ⍝ Desc: Performs a commit on the current branch
 ⍝ Parse: 1s -m= -amend
 ⍝ Project: 1
@@ -49,7 +49,6 @@
      :AndIf 0=≢commitMsg
          r←'There is nothing to commit and you have not specified a message either?!' ⋄ :Return
      :EndIf
-     currentBranch←##.CurrentBranch folder
      r←⍪commitMsg ##.Commit folder 1
  :Else
      :If 0=≢commitMsg
@@ -59,7 +58,7 @@
              ref.commitMsg←,⊂''
              ref.⎕ED'commitMsg'
              commitMsg←ref.commitMsg{⍺/⍨~(⌽∧\0=⌽⍵)∨(∧\0=⍵)}≢¨ref.commitMsg
-             :If (⊂branch)∊'main' 'master'
+             :If ##.U.IsMainBranch branch
              :AndIf 0=≢(∊commitMsg)~'.'
                  :If 0=1 ##.CommTools.YesOrNo'You MUST specify a meaningful message for "',branch,'"; try again (no=cancel) ?'
                      r←'Commit cancelled by user'

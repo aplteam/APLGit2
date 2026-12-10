@@ -1,0 +1,30 @@
+ r←SyntaxFromParse parse;words;lead;opt;from;to;args;sw;w
+⍝ Turns a SALT Parse string into the syntax it describes, for example "2s -m=" into
+⍝ "[arg1] [arg2] [-m=…]". In the leading number "s" makes the arguments optional, "1-2" means
+⍝ one or two, and 999 means any number. A word after a switch is another value it takes.
+ words←' '(≠⊆⊢)parse
+ args←''
+ :If 0<≢words
+ :AndIf (⊃⊃words)∊⎕D
+     lead←⊃words
+     words←1↓words
+     opt←'s'=¯1↑lead
+     (from to)←2↑{⍵,⍵}⊃(//)⎕VFI' '@('-'∘=)lead~'s'
+     :If 999=to
+         args←,⊂'[args…]'
+     :Else
+         args←{1=⍵:,⊂'arg' ⋄ {'arg',⍕⍵}¨⍳⍵}to
+         args←(⍳to){opt∨⍺>from:'[',⍵,']' ⋄ ⍵}¨args
+     :EndIf
+ :EndIf
+ sw←''
+ :For w :In words
+     :If '-'=⊃w
+         sw,←⊂w
+     :ElseIf 0<≢sw
+         (⊃⌽sw),←'|',w
+     :EndIf
+ :EndFor
+ sw←{'[',⍵,(('='=¯1↑⍵)/'…'),']'}¨sw
+ r←1↓∊' ',¨args,sw
+⍝Done

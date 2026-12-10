@@ -1,0 +1,9 @@
+ r←NeedsProject Cmd;list;i
+⍝ Returns 1 if the user command `Cmd` acts on a project: its "Project:" flag is 1, or it takes
+⍝ "-project=". Both come from `List`, so no command needs to be named anywhere for this.
+ list←List ⍬
+ i←(⎕C list.Name)⍳⊂⎕C Cmd
+ ⍝ No hit means that the command table in the user command script offers something <List> does not know
+ ('Unknown command <',Cmd,'>: the command table and <UC.List> have drifted apart, so <Admin.Make> needs to be run')Assert i≤≢list
+ r←(i⊃list)._Project∨∨/'-project='⍷(i⊃list).Parse
+⍝Done

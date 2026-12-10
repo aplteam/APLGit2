@@ -1,21 +1,17 @@
   r←{x}DiffBetween y;buff;folder;d1;d2;rc;more;space
-⍝ Lists all file differences between `y`.\\
-⍝ * In case `y` is empty it defaults to "main" and "dev".
-⍝ * If it is not empty it must be a two-element vector.\\
-⍝   The two items can each specify a branch but also a commit-hash.\\
+⍝ Lists all file differences between the two items of `y`, each a branch or a commit hash.\\
+⍝ Returns a matrix: [;1] the status letter, [;2] the path.\\
 ⍝ For what `x` can actually be see `EstablishProject`.\\
 ⍝ With version 0.28.0 this function started to not return renames.
  x←{0<⎕NC ⍵:⍎⍵ ⋄ ''}'x'
  (space folder)←EstablishProject x
- :If 0=≢y
-     (d1 d2)←'main' 'dev'
- :Else
-     (d1 d2)←y
- :EndIf
+ 'Specify two branches or commits'U.Assert 2=≢y
+ (d1 d2)←y
  (rc more buff)←folder U.RunGitCommand('diff --no-renames --name-status ',d1,'..',d2)
  more U.Assert 0=rc
  r←0 2⍴⊂''
  :If 0<≢buff
+     ⍝ Git separates status and path by a TAB, which <RunProcess> has turned into a blank
      r←↑{i←⍵⍳' ' ⋄ ((i-1)↑⍵)(U.UnquotePath A.DLB i↓⍵)}¨buff
  :EndIf
 ⍝Done

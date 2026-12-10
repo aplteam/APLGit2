@@ -1,2 +1,3 @@
  r←ErrNo
- r←811
+⍝ The same number as `U.ErrNo`, so an error looks alike wherever it comes from.
+ r←##.U.ErrNo

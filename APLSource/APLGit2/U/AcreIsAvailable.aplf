@@ -9,7 +9,7 @@
      flag←∆ACRE_IS_AVAILABLE
  :Else
      :If 0=⎕SE.⎕NC'acre'
-         :Trap 0
+         :Trap 911                     ⍝ What ⎕SE.UCMD signals for an unknown user command
              {}⎕SE.UCMD'acre.Version'
              flag←1
          :Else

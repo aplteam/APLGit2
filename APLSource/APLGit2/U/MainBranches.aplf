@@ -1,0 +1,5 @@
+ r←MainBranches
+⍝ Returns the names a project's main branch may have, the preferred one first.
+⍝ "master" is deprecated but still in use.
+ r←'main' 'master'
+⍝Done

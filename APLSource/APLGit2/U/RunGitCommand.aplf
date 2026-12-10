@@ -1,11 +1,18 @@
  (rc msg result)←path RunGitCommand command;cmd;buff
+⍝ Runs `git` with `command` in the Git project `path` and returns:
+⍝ * `rc`: Git's exit code
+⍝ * `msg`: what Git wrote to stderr, a simple character vector (see `RunProcess`). When Git failed
+⍝   without saying anything, the command and the path, so that a message never comes out empty
+⍝ * `result`: what Git wrote to stdout, a vector of lines\\
+⍝ Signals 127 when Git is not installed, and 128 when Git does not know who the user is.
  path←{'/'@(⍸'\'=⍵)⊣⍵}path
  ⍝ Git takes an empty -C as the current directory, which might be any repository at all
  'No project folder: no project is open, or the selection was cancelled'Assert 0<≢path
  ⍝ Without "core.quotepath=off" Git escapes any non-ASCII character in a path (octal, and the
  ⍝ whole path in double quotes), so APL names like "Cleanup_UC∆Stash1" would not survive
  cmd←'-c core.quotepath=off -C "',path,'" ',command
- buff←RunProcess'git'cmd
+ ⍝ "LC_ALL=C": callers look for Git's English messages, such as "nothing to commit"
+ buff←(,⊂'LC_ALL' 'C')RunProcess'git'cmd
  (rc msg result)←buff.(ExitCode StdErr StdOut)
  :Select rc
  :Case 127
@@ -14,13 +21,9 @@
      :If ∨/'Author identity unknown'⍷∊msg
          'Who are you? (set user.email and user.name)'⎕SIGNAL 128
      :EndIf
- :Else
-     :If ∨/'''git'' is not recognized'⍷msg
-         'It appears that Git is not installed'⎕SIGNAL 127
-     :Else
-         :If 0=≢msg
-             msg←command,' => ',path
-         :EndIf
-     :EndIf
  :EndSelect
+ :If 0≠rc
+ :AndIf 0=≢msg
+     msg←command,' => ',path
+ :EndIf
 ⍝Done

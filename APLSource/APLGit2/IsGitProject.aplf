@@ -1,4 +1,4 @@
- r←IsGitProject path;list
+ r←IsGitProject path
 ⍝ Returns a Boolean indicating whether `path` is Git-managed or not.\\
 ⍝ Checks whether `path` holds a `.git`, which indicates a Git-managed project: a folder usually, but
 ⍝ a file in a linked worktree or a submodule.\\

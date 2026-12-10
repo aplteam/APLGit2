@@ -12,7 +12,7 @@
 ⍝ The result is sorted alphabetically, and every command must come with a help file.
  Get←{i←⍸(⊂⍺)≡¨(≢⍺)↑¨⍵ ⋄ 0=≢i:⎕NULL ⋄ {⍵↓⍨+/∧\' '=⍵}(≢⍺)↓(⊃i)⊃⍵}
  table←0 4⍴⊂''
- list←⊃##.APLGit2.FilesAndDirs.Dir path,'/*.aplf'
+ list←⊃##.APLGit2.FilesAndDirs.Dir2 path,'/*.aplf'
  names←{2⊃⎕NPARTS ⍵}¨list
  ind←⍋⎕C↑names
  list←list[ind]

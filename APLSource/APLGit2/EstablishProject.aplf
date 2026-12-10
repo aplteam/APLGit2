@@ -2,10 +2,10 @@
 ⍝ If `y` is empty:
 ⍝  * In case of a single open Cider or acre project its project path is taken.
 ⍝  * If there are several Cider/acre projects open then the user will be prompted.\\
+⍝ A dot (".") stands for the current directory.\\
 ⍝ Otherwise `y` must be the name of an open Cider/acre project or a path to a project.\\
-⍝ Returns a two-element vector with a namespace name and folder, possibly both empty.\\
-⍝ In case a path is specified it does not have to be an opened Cider/acre project. However, this will effect only a few
-⍝ commands (like `IsDirty`, `OpenGitShell` and `Init`) since most commands are bound to be executed on a Cider/acre project.\\
+⍝ A path does not have to belong to an open project; the namespace name is empty then.\\
+⍝ Returns a two-element vector with a namespace name and folder, possibly both empty.
  y←⍕y
  (namespace folder)←'' ''
  :If (,'.')≡,y

@@ -1,12 +1,9 @@
- r←FormatLog logData;ind;b
-⍝ Formats the Git Log properly when GetLogFormat was used to retrieve the data.
- ⍝ First we transform any multi-line messages into simple ";"-separated ones:
- :If ∨/b←'⍙'∊¨logData
-     logData←⊃¨{⍺,';',⍵}/¨(+\b)⊆logData
+ r←FormatLog logData
+⍝ Takes the lines `git log` writes in the format of `GetLogFormat` and returns a matrix with
+⍝ [;1] the short hash, [;2] the committer, [;3] the date and [;4] the subject.\\
+⍝ An empty subject gives an empty column, and a separator within a subject is kept.
+ r←0 4⍴⊂''
+ :If 0<≢logData
+     r←↑{(3↑⍵),⊂{0=≢⍵:'' ⋄ ⊃{⍺,LogSeparator,⍵}/⍵}3↓⍵}¨(,LogSeparator)A.Split¨logData
  :EndIf
- ⍝ Now we split the data appropriately and ridden us of the separator:
- ind←{⍸'⍙'=⍵}¨logData
- b←{∊0,⍨¨(⍵-1+(0,¯1↓⍵))⍴¨⍳3}¨ind
- b,¨←((≢¨logData)-≢¨b)⍴¨4
- r←↑b⊆¨logData
 ⍝Done

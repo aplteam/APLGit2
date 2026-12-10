@@ -1,4 +1,4 @@
- r←StashListContent(space folder Args);n;noAPLnames
+ r←StashListContent(space folder Args);noAPLnames
 ⍝ Desc: List all files captured in a stash
 ⍝ Parse: 2s -noAPLnames
 ⍝ Project: 1
