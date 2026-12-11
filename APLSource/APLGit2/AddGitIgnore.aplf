@@ -1,7 +1,8 @@
- r←{quiet}AddGitIgnore y;buff;space;path;ref;cfg;installFolders;distFolder;q;ind;plural;existing
+ r←{quiet}AddGitIgnore y;buff;space;path;ref;cfg;installFolders;distFolder;q;ind;plural;existing;edit
 ⍝ Adds a .gitignore file to a project, or merges default values into an existing one.\\
 ⍝ `y` specifies the project; see `EstablishProject` for what it can be.\\
-⍝ The user is asked several questions and may edit the result before it is written to file.
+⍝ The user is asked several questions and may edit the result before it is written to file;
+⍝ an automated "N" for "EditGitIgnore@" skips the editing.
 ⍝ Passing a 1 as `⍺` ("quiet") suppresses the questions and the editing, and merges into an
 ⍝ existing file.\\
 ⍝ Returns a message saying what was done.
@@ -56,7 +57,13 @@
              buff←existing,buff~existing     ⍝ Keeps the user's blank and repeated lines
          :EndIf
      :EndIf
-     :If ~quiet
+     edit←~quiet
+     :If edit
+     :AndIf ⍬≢CommTools.FindAutomationIndex'YesOrNo' 'EditGitIgnore@'
+         ⍝ An automated answer is available - ask for it, because ⎕ED below cannot be automated
+         edit←1 CommTools.YesOrNo'EditGitIgnore@Edit .gitignore before it is written?'
+     :EndIf
+     :If edit
          ref←⎕NS''
          ref.gitIgnore←buff
          ref.⎕ED'gitIgnore'

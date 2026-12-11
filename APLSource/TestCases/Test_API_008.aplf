@@ -3,12 +3,8 @@
  ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
  R←T._Failed
 
- :If batchFlag
-     R←T._NoBatchTest ⋄ →0
- :EndIf
-
  C←G.CommTools
- C.Pause'This test needs you: when a ⎕ED pops up (twice!) just close it without a change.'
+ C.AddAutomation'YesOrNo' 'EditGitIgnore@' 'N'    ⍝ No ⎕ED, which cannot be automated
 
  tempFolder←FilesAndDirs.GetTempSubDir'APLGit2-',⊃⎕SI
  (tempFolder,'/')⎕NCOPY⍠('Wildcard' 1)⊢##.CiderConfig.HOME,'/TestData/CiderProject/*'
