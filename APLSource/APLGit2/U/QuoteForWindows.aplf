@@ -1,0 +1,8 @@
+ QuoteForWindows←{
+⍝ Returns `⍵` quoted by the rules of Windows, so that the program gets it as one argument, unchanged.\\
+⍝ Windows splits a command line itself, and .NET does the same on every platform. It knows only
+⍝ double quotes, within which a double quote must be escaped with a backslash - and so must every
+⍝ backslash right in front of a double quote or at the end, because there a run of backslashes
+⍝ counts half.
+     '"',('(\\*)"' '(\\+)$'⎕R'\1\1\\"' '\1\1'⊢,⍵),'"'
+ }

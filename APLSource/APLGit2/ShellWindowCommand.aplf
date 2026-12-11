@@ -1,0 +1,26 @@
+ cmd←ShellWindowCommand path;exe;terms
+⍝ Returns the command line that opens an interactive shell window in `path`, or '' when there is no shell to open.\\
+⍝ On Windows it starts Git Bash and is meant for `⎕CMD`; elsewhere it is meant for `⎕SH`: on Linux
+⍝ it starts the first terminal emulator found, on macOS the Terminal.\\
+⍝ `path` is quoted for whoever splits that command line, so that a blank, a `$` or a backtick in
+⍝ it is taken literally.
+ cmd←''
+ :Select ⎕C A.GetOperatingSystem ⍬
+ :Case 'win'
+     exe←FindGitBash ⍬
+     :If 0<≢exe
+         cmd←(U.QuoteForWindows exe),' --cd=',U.QuoteForWindows path
+     :EndIf
+ :Case 'lin'
+     terms←'x-terminal-emulator' 'konsole' 'gnome-terminal' 'xfce4-terminal' 'xterm'
+     ⍝ `command -v` exits with 1 when any of them is missing, and ⎕SH signals on that: hence "|| true"
+     exe←⊃(⎕SH'command -v ',(⊃,/terms,¨⊂' '),'2>/dev/null || true'),⊂''
+     :If 0<≢exe
+         cmd←'cd ',(U.QuoteForShell path),' && setsid ',exe,' >/dev/null 2>&1 &'
+     :EndIf
+ :Case 'mac'
+     cmd←'open -a Terminal ',U.QuoteForShell path
+ :Else
+     'Unknown operating system'⎕SIGNAL 11
+ :EndSelect
+⍝Done

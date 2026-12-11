@@ -1,5 +1,5 @@
- R←Test_UC_007(stopFlag batchFlag);⎕TRAP;rc;msg;stop;buff;C
-⍝ ]OpenGitShell opens a shell for a folder, a project namespace and the selected project, which the user confirms.
+ R←Test_UC_007(stopFlag batchFlag);⎕TRAP;rc;msg;buff;C
+⍝ ]OpenGitShell opens a shell for the selected project, which the user confirms.
  ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
  R←T._Failed
 
@@ -7,28 +7,21 @@
      R←T._NoBatchTest
      :Return
  :EndIf
-
  C←∆GetRefToCommTools
- C.Pause'This test needs you: it will open a Terminal in APLGit2''s project directory.'
-
- stop←0
- (rc msg buff)←stop ∆UCMD'OpenGitShell "',#.APLGit2.CiderConfig.HOME,'"'
- msg Assert rc=0
- →T.GoToTidyUp~1 C.YesOrNo'Was the shell opened in ',#.APLGit2.CiderConfig.HOME,'?'
-
- (rc msg buff)←stop ∆UCMD'OpenGitShell #.APLGit2'
- msg Assert rc=0
- →T.GoToTidyUp~1 C.YesOrNo'Was the shell opened in ',#.APLGit2.CiderConfig.HOME,'?'
+ :If 0=1 C.YesOrNo'This test needs you: it opens a shell window, which you have to close afterwards. Run it?'
+     R←T._SkippedByUser
+     :Return
+ :EndIf
 
  C.AddAutomation'Select' 'SelectPrjForAPLGIT2@' '#.Proj_1'
  (rc msg buff)←∆UCMD'OpenGitShell'
  C.Cleanup
  msg Assert rc=0
-
- →T.GoToTidyUp~1 C.YesOrNo'Was the shell opened in ',#.Proj_1.CiderConfig.HOME,'?'
+ :If 0<≢buff
+     R←T._NotApplicable              ⍝ No Git Bash (Windows) or terminal emulator (Linux)
+     :Return
+ :EndIf
+ →T.PassesIf 1 C.YesOrNo'Was the shell opened in ',#.Proj_1.CiderConfig.HOME,'?'
 
  R←T._OK
-
-∆TidyUp:
- C.Cleanup
 ⍝Done

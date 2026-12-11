@@ -1,0 +1,7 @@
+ QuoteForShell←{
+⍝ Returns `⍵` quoted for a shell on Linux and macOS, so that the program the shell starts gets it as one argument, unchanged.\\
+⍝ Within double quotes a shell still expands `$`, backticks and `\`. So `⍵` goes into single quotes,
+⍝ within which a shell interprets nothing at all; a single quote within `⍵` becomes `'\''`: close
+⍝ the quotes, an escaped quote, open them again.
+     '''',(∊{⍵='''':'''\''''' ⋄ ⍵}¨,⍵),''''
+ }

@@ -1,0 +1,31 @@
+ R←Test_Misc_022(stopFlag batchFlag);⎕TRAP;base;dir;cmd;res;rc;msg
+⍝ ShellWindowCommand quotes the folder so that a shell takes a blank, a $, a backtick or a quote in its name literally.
+⍝ OpenGitShell put the folder into double quotes, within which a shell on Linux and macOS still
+⍝ expands `$` and runs what is between backticks.
+ ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
+ R←T._Failed
+ base←FilesAndDirs.GetTempSubDir'APLGit2-',⊃⎕SI
+ dir←base,'/a b $HOME `echo x` it''s'
+ 3 ⎕MKDIR dir
+
+ :If 'win'≢⎕C A.GetOperatingSystem ⍬
+     res←⎕SH'cd ',(G.U.QuoteForShell dir),' && pwd'
+     →T.GoToTidyUp(,⊂dir)≢res
+ :EndIf
+
+ :If 0=≢cmd←G.ShellWindowCommand dir
+     R←T._NotApplicable              ⍝ No Git Bash (Windows) or terminal emulator (Linux)
+     →∆TidyUp
+ :EndIf
+ :If 'win'≡⎕C A.GetOperatingSystem ⍬
+     →T.GoToTidyUp~∨/(' --cd=',G.U.QuoteForWindows dir)⍷cmd
+ :Else
+     →T.GoToTidyUp~∨/(G.U.QuoteForShell dir)⍷cmd
+ :EndIf
+
+ R←T._OK
+
+∆TidyUp:
+ (rc msg)←FilesAndDirs.RmDirByForce base
+ msg Assert rc=0
+⍝Done

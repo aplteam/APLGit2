@@ -1,4 +1,4 @@
- R←Test_API_006(stopFlag batchFlag);dmx;⎕TRAP
+ R←Test_API_006(stopFlag batchFlag);⎕TRAP
 ⍝ OpenGitShell opens a shell in the project folder, which the user confirms.
  ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
  R←T._Failed
@@ -7,18 +7,15 @@
      R←T._NoBatchTest
      :Return
  :EndIf
-
- CommTools.Pause'This test needs you: it opens a Terminal in Git''s project directory.'
-
- :Trap 6
-     {}G.OpenGitShell ##.CiderConfig.HOME
-     →T.PassesIf 1
- :Else
-     dmx←⎕DMX
-     →T.PassesIf'GitBash not found!'≡dmx.EM
-     R←T._NotApplicable
+ :If 0=1 CommTools.YesOrNo'This test needs you: it opens a shell window, which you have to close afterwards. Run it?'
+     R←T._SkippedByUser
      :Return
- :EndTrap
+ :EndIf
+
+ :If 0=G.OpenGitShell ##.CiderConfig.HOME
+     R←T._NotApplicable              ⍝ No Git Bash (Windows) or terminal emulator (Linux)
+     :Return
+ :EndIf
  →T.PassesIf 1 CommTools.YesOrNo'Was the shell opened in ',##.CiderConfig.HOME,'?'
 
  R←T._OK

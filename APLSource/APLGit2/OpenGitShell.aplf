@@ -1,31 +1,15 @@
- success←OpenGitShell y;term;terms;exe;path;cmd
+ success←OpenGitShell y;path;cmd
 ⍝ Open an interactive shell window in `path`. Does not block the interpreter.
 ⍝ Returns 1 if a terminal was launched, 0 if none was found.
- success←0
  path←2⊃EstablishProject y              ⍝ "." is the current directory
  :If ~⎕NEXISTS path
      ⎕SIGNAL⊂('EN' 22)('Message'('No such directory: ',path))
  :EndIf
-
- :Select ⎕C A.GetOperatingSystem ⍬
- :Case 'win'
-     exe←FindGitBash ⍬
-     :If 0<≢exe
-         cmd←'"',exe,'" --cd="',path,'"'
+ :If success←0<≢cmd←ShellWindowCommand path
+     :If 'win'≡⎕C A.GetOperatingSystem ⍬
          {}⎕CMD cmd''
-         success←1
+     :Else
+         {}⎕SH cmd
      :EndIf
- :Case 'lin'
-     terms←'x-terminal-emulator' 'konsole' 'gnome-terminal' 'xfce4-terminal' 'xterm'
-     ⍝ `command -v` exits with 1 when any of them is missing, and ⎕SH signals on that: hence "|| true"
-     term←⊃(⎕SH'command -v ',(⊃,/terms,¨⊂' '),'2>/dev/null || true'),⊂''
-     :If ~0∊⍴term
-         {}⎕SH'cd "',path,'" && setsid ',term,' >/dev/null 2>&1 &'
-         success←1
-     :EndIf
- :Case 'mac'
-     {}⎕SH'open -a Terminal "',path,'"'
-     success←1
- :Else
-     'Unknown operating system'⎕SIGNAL 11
- :EndSelect
+ :EndIf
+⍝Done
