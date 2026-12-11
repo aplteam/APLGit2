@@ -29,5 +29,5 @@
      3 ⎕MKDIR testPath  ⍝
      T.codeCoverage←⎕NEW CodeCoverage(,⊂⍕⎕SE.APLGit2.##)
      T.codeCoverage.filename←testFilename
-     T.codeCoverage.ignore←(⍕⎕SE.APLGit2.##),'.API'   ⍝ One-line covers; the tests call what they forward to
+     T.codeCoverage.ignore←⊃{⍺,',',⍵}/((⍕⎕SE.APLGit2.##),'.')∘,¨'API' 'TatinVars'   ⍝ One-line covers, and what Tatin generates
  :EndIf
