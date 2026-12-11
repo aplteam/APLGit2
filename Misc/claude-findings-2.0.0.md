@@ -2,61 +2,63 @@
 
 On 2026-12-09 six review passes covered the whole project: the main functions (in two halves), `U` and `Admin`, the user-command layer with its help files and the README, the `Test_API` test cases, and all other test cases. Seven of the bugs they found were fixed the same day and are listed in History under 2.0.0: `CurrentBranch` on a detached HEAD, Git running in the current directory when no project was open, the Cider version check, `]StashPush` with deleted and renamed files, `Squash` in a clone without a local "main", `GetMostRecentAncestor` without "main" or "master", and `AddGitIgnore` damaging an existing .gitignore. Everything else is below. Items marked "unconfirmed" were only read; all others were confirmed by following the code path, by running it in Dyalog 21.0, or with Git. Line numbers are APL line numbers, with the header as line 0; in `APLGit2_uc.dyalog` they are file lines.
 
+Status on 2026-12-10: every heading says whether its findings were handled, decided or are still open. All were handled except finding 1.14, a few unused locals in 5.1, and section 6.
+
 ## 1. Bugs in the package
 
-### 1.1 `Log` with `name`: blanks and deleted files
+### 1.1 `Log` with `name`: blanks and deleted files - handled on 2026-12-09
 
 `Log[56]` appends the path that `IdentifyObject` returns without quotes and without `--`. A path with a blank fails with `fatal: ambiguous argument 'Has'`, and without `--` Git takes a deleted file for a revision and fails with "ambiguous argument … unknown revision". That rules out the log of a deleted file, which is the main use of a log by name. Fix: `cmd,←' -- ',U.QuotePath …`.
 
-### 1.2 `Log` with `branch`: detached HEAD and worktrees
+### 1.2 `Log` with `branch`: detached HEAD and worktrees - handled on 2026-12-09
 
 `Log[44]` removes only `' *'` from the output of `ListBranches`. A detached HEAD contributes `(HEADdetachedat30ef9ed)`, and a branch checked out in another worktree has the prefix `+`. Both end up after `--not`, and Git fails (`ambiguous argument '+feature'`). Fix: get the names from `git branch --format=%(refname:short)` or `git for-each-ref refs/heads`.
 
-### 1.3 `CompareCommits '.'` and an intent-to-add file
+### 1.3 `CompareCommits '.'` and an intent-to-add file - handled on 2026-12-09
 
 A file added with `git add -N` has the status `" A"`. `CombineStatus[12]` tests `'A'=⊃⍵` and misses it, so it is combined to `M`. `CompareCommits_` then runs `git show HEAD:path`, gets rc 128, and asserts because `M` is not one of `AD?`: "Cannot read APLSource/Bar.aplf from 118562e7; RC=128". Fix: `'A'∊⍵:'A'` on line 12, which already comes after the `'AD'` and `'D'∊` guards.
 
-### 1.4 `Commit` hides why Git refused
+### 1.4 `Commit` hides why Git refused - handled on 2026-12-09
 
 `Commit[40]` builds its error message from Git's stdout only. Hook rejections, gpg failures and `index.lock` errors arrive on stderr, which `RunGitCommand` returns in `msg`, so the user is told the command but not the reason. When `RunGitCommand` signals (128, "Author identity unknown"), lines 34 to 36 never run and the temporary message file stays in TEMP. Fix: include stderr in the message, and delete the file before asserting.
 
-### 1.5 `IsGitProject` and a worktree or submodule
+### 1.5 `IsGitProject` and a worktree or submodule - handled on 2026-12-09
 
 `IsGitProject[6]` tests `F.IsDir path,'/.git'`, but in a linked worktree or a submodule `.git` is a file, so the result is 0. `GitProjects` and `Init[13]` inherit this, and `GetPathFromProject[20]` and `U.GetOpenProjects` make the same test. Fix: `⎕NEXISTS`, or ask `git rev-parse --is-inside-work-tree`.
 
-### 1.6 `AddGitIgnore` and an acre project
+### 1.6 `AddGitIgnore` and an acre project - handled on 2026-12-09
 
 `AddGitIgnore` reads `(⍎space).CiderConfig` whenever `space` is not empty, but `EstablishProject` also returns acre projects, which have no `CiderConfig`. Unconfirmed: no acre project was available to run it. Fix: test `9=(⍎space).⎕NC'CiderConfig'` first. Note that the LX now requires Cider anyway (see 3.1).
 
-### 1.7 `StashListContent` and a stash that does not exist
+### 1.7 `StashListContent` and a stash that does not exist - handled on 2026-12-09
 
 Lines 18 to 21 run `log -1 --format=%P stash@{n}` first, which fails for a missing stash with `fatal: ambiguous argument 'stash@{0}'` and is asserted at line 20. So the branch for "No stash entries found" at lines 27 and 28 can never run, and the user gets Git's raw message instead of an empty result.
 
-### 1.8 `StashListContent` on a subfolder
+### 1.8 `StashListContent` on a subfolder - handled on 2026-12-09
 
 Called with a subfolder such as `…/APLSource`, `EstablishProject` returns the subfolder as the path, and `StashListContent` puts it in front of Git's paths, which are relative to the root: the result was `…/APLSource\APLSource/PI.aplf`, with `APLSource` twice and mixed separators (`F.AddTrailingSep` adds `\` on Windows). `Test_Stash_012` locks this result in (see 4.1).
 
-### 1.9 `Init`
+### 1.9 `Init` - handled on 2026-12-09
 
 `Init[12]` sets `path`, and declining at line 15 or 24 does not clear it, so the function returns the path although its comment (line 8) promises an empty vector. For a path that is not an open project, `space` is empty and the question at line 15 starts with an empty name: " is already managed by Git; …". "Init command files with RC=" (probably "fails") appears three times (lines 17, 26, 35).
 
-### 1.10 `CompareCommits` with an empty first hash (API only)
+### 1.10 `CompareCommits` with an empty first hash (API only) - handled on 2026-12-09
 
 When exactly one item of `y` is empty, `CompareCommits[31-37]` takes `1⊃,y`, which is the empty one: `path G.CompareCommits '' 'fb81580'` signals "The length of the hashes must be 4 or more characters". Three items with one empty also reach this branch, and three non-empty items give a LENGTH ERROR at line 42. The user command always passes two items, so only API users are affected. Fix: `⊃y~⊂''`.
 
-### 1.11 `DiffBetween`'s default
+### 1.11 `DiffBetween`'s default - handled on 2026-12-10
 
 `DiffBetween[9-10]` defaults to `'main' 'dev'`, which fails on a `master` project or one without `dev`. The only caller (`CompareCommits[57]`) always passes two hashes, and the function is not public, so the default is never used. Fix: drop it, or use `GetMainOrMaster`.
 
-### 1.12 `EstablishProject` compares folders case-sensitively
+### 1.12 `EstablishProject` compares folders case-sensitively - handled on 2026-12-09
 
 On Windows, `'c:/users/kai/projects/usercommands/aplgit2'` gives an empty namespace while that project is open (`EstablishProject[25]`). `AddGitIgnore` then leaves out the Tatin and Dist entries without a word.
 
-### 1.13 `]OpenGitShell` fails silently
+### 1.13 `]OpenGitShell` fails silently - handled on 2026-12-09
 
 `UC/OpenGitShell[4-5]` discards `success`, so when no Git Bash or terminal is found the user gets an empty result and no message. On Linux, `OpenGitShell[24]` runs `command -v a b c d e`, which exits with 1 when none of the five exists, and `⎕SH` signals on a non-zero exit there, where the comment promises 0. The Linux part is unconfirmed: it was read, not run on Linux.
 
-### 1.14 The `⎕SH` path (Linux and macOS without a usable .NET)
+### 1.14 The `⎕SH` path (Linux and macOS without a usable .NET) - open
 
 All confirmed by reading only, since Windows `⎕SH` does not signal on a non-zero exit.
 
@@ -66,15 +68,15 @@ All confirmed by reading only, since Windows `⎕SH` does not signal on a non-ze
 
 Unconfirmed on the same path: `RunProcess[107]` may decode UTF-8 twice, if `⎕SH` already returns characters (settle with `⎕UCS⊃⎕SH'printf "\342\210\206"'` on Linux); `RunProcess[51]` matches only the Windows wording of "file not found", so on Linux with .NET a missing `git` would probably be signalled as a .NET error rather than rc 127; `RunProcess[41]` redirects stdin and never closes it, so a Git that prompts for credentials might hang.
 
-### 1.15 `Restore` and a file named like a rename
+### 1.15 `Restore` and a file named like a rename - handled on 2026-12-09
 
 `Status[42]` joins the two paths of a rename into the text `old -> new`, and `Restore[10]` splits it again with `HandleRenames`. A file that was not renamed but is called `a -> b.aplf` (legal on Linux and macOS) becomes `b.aplf`. Fix: let `Status` keep the pair available rather than have callers parse it back.
 
-### 1.16 `InitializeProject` ignores Cider's batch mode
+### 1.16 `InitializeProject` ignores Cider's batch mode - handled on 2026-12-09
 
 `InitializeProject[5]` has `⍝:AndIf ~parms.batch` commented out, and `parms` does not exist in a monadic function. Cider 0.55.0 passes `parms` only to a dyadic or ambivalent init function (`ExecProjectFunction_`). So opening the project with `batch←1` still asks "Set DEVELOPMENT←1 …?". Fix: `{parms}InitializeProject config` and test `parms.batch`. The function has no leading comments either.
 
-### 1.17 `FetchHeader`
+### 1.17 `FetchHeader` - handled on 2026-12-09: removed
 
 * `'f'FetchHeader,⊂'r←x Foo(a b)'` returns `x`: line 26 cuts at `(`, leaving `x Foo`, and the branch for a single blank (line 32) takes the first word.
 * `'o'FetchHeader'Op←{' …` returns `{`: dfn operators are not handled.
@@ -82,7 +84,7 @@ Unconfirmed on the same path: `RunProcess[107]` may decode UTF-8 twice, if `⎕S
 * The comments on lines 21 and 22 are swapped.
 * Nothing except `Test_Misc_100` calls it (see 5.1).
 
-### 1.18 Smaller ones
+### 1.18 Smaller ones - handled on 2026-12-10
 
 * The Squash fallback to History (`Squash[63]`, `:ElseIf 0<|⎕NC⊂historyPath`) is taken only when `⎕NC` gives `¯1`, that is when `space` is empty and `historyPath` is `'..History'`. It then relies on `:Trap 0` around a bare `180⌶`, which breaks two conventions (no cover function, no specific error numbers). `Squash[42]` `:If 0<≢commits` is always true after the assertion before it.
 * `GetPathFromProject` with a project that is not open says "Not a Git-managed folder: " with an empty path instead of saying the project is not open.
@@ -101,7 +103,7 @@ Unconfirmed on the same path: `RunProcess[107]` may decode UTF-8 twice, if `⎕S
 
 ## 2. Help, README and leading comments that contradict the code
 
-### 2.1 Help files
+### 2.1 Help files - handled on 2026-12-10
 
 * `CompareVersions.apla:12-13` says YYYYMMDD means "all hashes up to and including the given date". `UC/CompareVersions[34]` keeps the commits dated on or after it.
 * The `Desc:` of `UC.Diff` (and so both command tables) and `README.md:82` say the command lists changed files; it returns the patch. `Diff.apla` ("Returns a diff") is right.
@@ -116,19 +118,19 @@ Unconfirmed on the same path: `RunProcess[107]` may decode UTF-8 twice, if `⎕S
 * Help level 0 prints the raw Parse string as the syntax line, for example `]APLGit2.Squash 2s -m=`.
 * `]Version -???` prints the paragraph about project options, which does not apply to `Version` (`Help[41-42]`).
 
-### 2.2 README
+### 2.2 README - handled on 2026-12-10
 
 * Lines 43, 48 and 54, and `UC/help/ProjectOptions1.apla:2-4`, say Cider is not required and acre works the same way. The LX now refuses to load without Cider (see 3.1).
 * Line 30 says all functions are available in the API, while line 96 lists `]Restore`, which is not.
 * Line 32 says `]Commit` offers `git add .`; the code runs `add -A`.
 * Line 106 says `]Status` reports the current branch; it does only with `-verbose`.
 
-### 2.3 History, 2.0.0
+### 2.3 History, 2.0.0 - handled on 2026-12-10
 
 * The Cider requirement is stated twice (the line "APLGit2 now needs at least Cider 0.55.0, therefore LX checks for it. ", which also has a trailing blank, and the end of the #21 entry), and is not listed under "Breaking changes", although an acre-only user can no longer use APLGit2.
 * The two `]Restore` entries lack the "Bug fix:" label, and the second does not say what happens now.
 
-### 2.4 Leading comments
+### 2.4 Leading comments - handled on 2026-12-10
 
 * `Status`: line 9 says "a matrix with 3 columns" and lists four; lines 10 and 11 say "one of ADM", but Git also reports `R`, `C`, `U`, `?`, `T` and blank; line 14 spells `noAPLnames`, the variable is `noAplNames`; "th WS".
 * `CompareCommits`: line 2 says an empty `⍵` compares with "the checkout commit"; it compares HEAD with HEAD~1 on main or master, and with the merge-base elsewhere. Line 7 says it returns two items; it returns four. Typo "ingored".
@@ -146,27 +148,27 @@ Unconfirmed on the same path: `RunProcess[107]` may decode UTF-8 twice, if `⎕S
 
 ## 3. Decisions that are yours
 
-### 3.1 Cider as a requirement
+### 3.1 Cider as a requirement - decided on 2026-12-09: neither Cider nor acre is required
 
 `InitializeGitUserCommand` asserts `9=⎕SE.⎕NC'Cider'`, so in a session without Cider every `]APLGit2.*` command signals "Cider is required but not available". Either soften the check, or update the README, `ProjectOptions1.apla` and History (as a breaking change). `UC.GetSpaceAndFolder[30]` `(9=⎕SE.⎕NC'Cider')/…` is now always true.
 
-### 3.2 Functions without a caller
+### 3.2 Functions without a caller - decided on 2026-12-09: removed
 
 `LatestRelease`, `ListIssues` and `LogForBranch` are called only by tests (`ListIssues` not even by one: it is in neither `Public` nor `UC`). `GetTagOfLatestRelease` was their last caller. Removing `LatestRelease` and `ListIssues` would remove GitHubAPIv3, and with it HttpCommand and OS, from the dependencies. `Branch` (a synonym of `ListBranches`), `DiffBranches` and `FetchHeader` are in neither `Public` nor `UC` and are called only by `Test_API_001`, `Test_API_020` and `Test_Misc_100`. Publish or remove.
 
-### 3.3 Which code the user-command tests run
+### 3.3 Which code the user-command tests run - decided on 2026-12-09
 
 In batch, `Initial[30]` erases `DEVELOPMENT`, and interactively the default answer (Enter) picks `⎕SE`. Either way every `Test_UC` runs the installed package, and only two `⎕←` lines in the session say so. So a fix in the source passes the `Test_UC` tests only after Make and a reinstall; that is what happened with `Test_UC_120` on 2026-12-09. Options: print `⎕SE.UCMD'APLGit2.Version'`, assert in batch that `⎕SE.APLGit2.Version≡G.Version`, or default to `DEVELOPMENT←1`. `Initial[38]` also keeps its own copy of the rule in `UC.GetRefToAPLGit2` (without the `9=#.⎕NC'APLGit2.APLGit2'` part), and the question at line 32 ("Run code in ⎕SE when a user command (rather than #.APLGit2) ?") is hard to parse.
 
 The fixes made to `APLGit2_uc.dyalog` on 2026-12-09 (`]StashPush`) take effect only after Make and a reinstall for the same reason: the uc script is always the installed one.
 
-### 3.4 `CreateStashPushParms` is not in the API
+### 3.4 `CreateStashPushParms` is not in the API - handled on 2026-12-09
 
 `StashPush`'s documentation sends API users to it, but it is in neither `Public` nor `API`, so an API user has to build the namespace by hand with all four variables, or line 18 gives a VALUE ERROR.
 
 ## 4. Tests
 
-### 4.1 Tests that cannot fail, or check the wrong thing
+### 4.1 Tests that cannot fail, or check the wrong thing - handled on 2026-12-10
 
 * `Test_UC_200` loops over `Public` (API functions) rather than the user commands. Six names are not commands, and they pass because SALT's answer "No commands or groups match ]aplgit2.currentbranch …" contains the searched string. `]Restore -?` is never tried. Fix: iterate over `G.UC.List ⍬` and check for text only real help contains.
 * `Test_ZZZ_998[20]` uses `report←` where `[12]` used `report,←`, so the CHECK hits are thrown away, and the report is printed only inside the TODO branch.
@@ -180,7 +182,7 @@ The fixes made to `APLGit2_uc.dyalog` on 2026-12-09 (`]StashPush`) take effect o
 * `Test_UC_006[24]` never checks `result3`.
 * `Test_UC_110[18]` returns `_NoBatchTest` when the user declines; Tester2 5.0.0 has `_SkippedByUser`.
 
-### 4.2 Tests that leave state behind
+### 4.2 Tests that leave state behind - handled on 2026-12-10
 
 * `Test_API_021[50]` uses `RmDir` on a repository with commits, which cannot delete `.git`'s read-only files (`1 19 FILE ACCESS ERROR`), and discards the result. Every run leaves a folder `APLGit2-Test_API_021_*` in TEMP; three were there on 2026-12-09. `Test_UC_110[43]` does the same (unconfirmed whether it fails). Fix: `RmDirByForce` with an assertion.
 * `Test_API_020[17]`, `Test_UC_004[20-21]` and `Test_UC_110[34]` use `→T.PassesIf`, which returns 0 on failure and so skips `∆TidyUp`. `Test_API_020` then leaves `#.CommTools` open; `Test_UC_004` leaves automation in CommTools, and the next `AddAutomation` for the same ID asks "overwrite?", which stops a batch run. Fix: `→T.GoToTidyUp`.
@@ -193,7 +195,7 @@ The fixes made to `APLGit2_uc.dyalog` on 2026-12-09 (`]StashPush`) take effect o
 * `Test_API_005[8]` calls `∆ModifyCounter ∆Folder1` for no stated reason and leaves an untracked `Counter.aplf`, which `Test_API_160` then commits.
 * Unconfirmed: two `APLGit2-CompareVersions_*` folders were left in TEMP on 2026-12-09; their origin is not known.
 
-### 4.3 Tests that depend on the order they run in
+### 4.3 Tests that depend on the order they run in - handled on 2026-12-10
 
 * `Test_API_002` expects `Status ∆Folder1` to be exactly one row; it passes only because Tester2 sorts by name.
 * `Test_UC_014[13]` expects exactly 5 commits in `∆Folder1`: 2 from `Initial`, 2 from `Test_API_160`, 1 from `Test_UC_004`.
@@ -201,7 +203,7 @@ The fixes made to `APLGit2_uc.dyalog` on 2026-12-09 (`]StashPush`) take effect o
 * `Test_UC_006` expects a diff in `Proj_3` after `Test_UC_004[37]` has committed there.
 * Unconfirmed: `Test_UC_002` and `Test_UC_020` to `022` pick project 1 of whatever `GetOpenProjects` lists; a user project without `main` listed first would fail `Test_UC_022`.
 
-### 4.4 Not covered
+### 4.4 Not covered - handled on 2026-12-10
 
 * No `Test_UC` for `]AddGitIgnore`, `]Restore` or `]Version` (the command `CLAUDE.md` describes as once silently broken). `]CompareCommits` and `]OpenGitShell` are covered only by tests that skip themselves in batch, `]StashListContent -noAPLnames` only on directories.
 * `IsDirty` returning 1 is never checked, so an `IsDirty` that always returned 0 would pass the whole suite, and `Squash`'s guard depends on it.
@@ -211,7 +213,7 @@ The fixes made to `APLGit2_uc.dyalog` on 2026-12-09 (`]StashPush`) take effect o
 * `Test_API_142` (manual, ⎕ED) could run in batch with the `AskForText 'NoOfSquashsComment@'` automation `Test_UC_121` uses.
 * `Test_API_148` needs a network and has no guard, so offline it errors rather than returning `_NotApplicable`.
 
-### 4.5 Comments in tests
+### 4.5 Comments in tests - handled on 2026-12-10
 
 About 30 first comment lines break the rule (one complete sentence, no Markdown):
 
@@ -222,7 +224,7 @@ About 30 first comment lines break the rule (one complete sentence, no Markdown)
 * Imperative, and "AddGitignore": `Test_API_152`, `153`. Typos: "squased" (`141`, `142`), "positiv" and "APL2Git" (`143`), "everwhere" (`100`).
 * Other comments: `Test_API_161[13]` "Without confirmation an error must be thrown" (copied from `162`), `[16]` "One less than before" where it checks one more, and no `⍝Done`. `Initial[1-5]` says "two namespaces" and "two Cider projects"; it builds three and opens a fourth. `Prepare[1]` ends mid-sentence, and "is creates" (line 4). `∆UCMD` has no leading comment.
 
-### 4.6 Style in tests
+### 4.6 Style in tests - handled on 2026-12-10
 
 * `Test_UC_005[10]` assigns `buff` without localising it, so it lands in `TestCases`.
 * In `Test_API_001`, `029`, `035`, `144`, `160` and `162`, `→T.FailsIf 1` or `→T.GoToTidyUp 1` sits inside `:Trap 0`, so with `stopFlag` set the 999 is caught and the stop happens a line later.
@@ -234,7 +236,7 @@ About 30 first comment lines break the rule (one complete sentence, no Markdown)
 
 ## 5. Dead code and duplication
 
-### 5.1 Dead or unused
+### 5.1 Dead or unused - handled on 2026-12-10, except for some unused locals
 
 * From the 2026-09 review, still true: `UC.AddTitles` and `UC.AddSlash` (no caller; `UC.AddSlash` duplicates `U.AddSlash`); `U.MassageMsg` (no caller, and its comment about quotes is wrong); the three unused parameters of `CompareCommits_` (`branch1`, `branch2`, `currentBranch`); unused locals in `Status` (`short`, `aplNames`), `StashPush` (`msg`, and `folder` too), `LogForBranch`, `StashList`, `OpenGitShell` (`space`), `Diff` (`path`, `short`, `buff`), `CurrentBranch` (gone with its rewrite on 2026-12-09), `GitProjects` (`l`), `Commit` (`project`, and `space`), `U.GetNumberOfCommits` (`flag`, `b`), `UC.StashListContent` (`n`), `UC.AddGitIgnore` (`args`); `UC.Commit[35]` computes `currentBranch` and never reads it. `UC.GetChangeLog` is gone.
 * New: `ChangeLog` declares `project`, `space`, `allProjects` and `bool` and uses none; `IsGitProject` localises `list`; `GetMostRecentAncestor`'s `space` is never read; `IdentifyObject[29]` assigns `space`, which nothing reads; `GetLogFormat` localises `TAB`.
@@ -243,11 +245,14 @@ About 30 first comment lines break the rule (one complete sentence, no Markdown)
 * `U.RunGitCommand[15-16]` tests for cmd.exe's "'git' is not recognized", which cannot happen: on Windows `RunProcess` never uses `⎕SH`, and on .NET a missing executable is already rc 127.
 * `U.AcreIsAvailable[11]` traps with `:Trap 0`; `⎕SE.UCMD` on an unknown command signals 911, so `:Trap 911` is enough.
 
-### 5.2 Duplicated facts
+Still open on 2026-12-10: `Status` declares `short` and `aplNames`, `Commit` declares `project`, and `U.GetNumberOfCommits` declares `flag` and `b`. None of them is used.
+
+### 5.2 Duplicated facts - handled on 2026-12-10
 
 * `'main' 'master'` is written out in `GetMainOrMaster`, `GetMostRecentAncestor`, `ListSquashCandidates`, `Squash`, `Status[30]` and `CompareCommits[21]`.
 * The `⍙` separator: `GetLogFormat`, `FormatLog`, `GetCommitCaption`, `ListSquashCandidates`, `U.GetPathsInCommits[10]` and `Log[65]`. One parser for `GetLogFormat`'s output would remove most of them (see 1.18 for how the two current parsers differ).
 * Five `Assert` functions: `Assert` (EN 11), `U.Assert` and `UC.Assert` (EN 811), `Admin.Assert`, and `A.Assert`, which already takes `cond EN`. They behave differently too: `U.Assert 1 1` signals, `A.Assert 1 1` passes. The `⊃∊⍵` in `1↓(⊃∊⍵),11` is dead. Functions that trap 811 mix both, so `Diff[12-13]` signal 11 while `Diff[25]` signals 811, and `Test_API_013` depends on that split.
+  * Decided on 2026-12-10: everything APLGit2 refuses signals 811. The top-level `Assert` is gone and its callers use `U.Assert`.
 * 811 is defined in `U.ErrNo` and `UC.ErrNo`, and written as a literal in 11 more files.
 * "It appears that Git is not installed" is written four times (`RunGitCommand` twice, `RunProcess` twice); `RunProcess` is general, yet it reports a Git-specific message.
 * `U.AddSlash` is `'/'F.AddTrailingSep`, and `GetSourceFolder[12]` has another inline copy.
@@ -258,15 +263,16 @@ About 30 first comment lines break the rule (one complete sentence, no Markdown)
 * `GetPathFromProject[3-18]` rebuilds the list of Cider and acre projects that `U.GetOpenProjects` already builds; `OpenGitShell[4-9]` special-cases `'.'`, which `EstablishProject` already handles.
 * `Initial_Stash` and `Initial_UC∆Stash1` are identical, and so are `Cleanup_Stash` and `Cleanup_UC∆Stash1`; `Initial_UC∆Stash2[7-11]` repeats the same five lines. The `'stash@'` parser is copied into six tests. `Test_UC_030[14,31]` set `∆OPEN_PROJECTS` by hand instead of calling `∆SetOpenProjects`. Checks for `IsGitInstalled` (`Test_API_010`, `151`, `173`), `Methods` (`017`, `023`, `174`) and `Version` (`022`, `171`, with different expectations) are repeated.
 
-### 5.3 Style
+### 5.3 Style - handled on 2026-12-10
 
 * `AddGitIgnore` uses both `F.` and `FilesAndDirs.` for the same package; `U` uses both `F.` and `##.F.`.
 * `RunProcess` names the `⎕DMX` copy `dmx`, and line 58 (`dmx.Message ⎕SIGNAL dmx.EN`) loses `EM` while `Message` is often empty. Two paths set `StdOut` to `''` rather than a vector of lines. Lines 5 and 6 use `⍵[0]`/`⍵[1]` notation.
 * `F.Dir`, deprecated in FilesAndDirs 7.1.1, is still used in `FindFileInSourceFolder[9]` and `Admin.GetCommandTable[14]`.
 * `Log[65]` has two diamonds in one dfn line.
 * `CompareCommits[46]` truncates hashes to 8 characters, which could become ambiguous in a very large repository. Unconfirmed.
+  * Decided on 2026-12-10: left as it is.
 
-## 6. Outside the project
+## 6. Outside the project - open
 
 `~/.claude/apl.md` says (lines 26-28 and 63) that a dfn falling off the end on an assignment returns nothing, so `x←Foo 5` with `Foo←{y←⍵+1}` is a VALUE ERROR. In 18.2 and 21.0, `x←Foo 5` gives 6, and so does a guarded dfn whose taken path ends on an assignment; `Foo 5` alone displays nothing. So the dfn returns the assigned value as a shy result, and that section needs correcting.
 
