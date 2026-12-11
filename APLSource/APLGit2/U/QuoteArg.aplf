@@ -1,0 +1,16 @@
+ QuoteArg←{
+⍝ Returns `⍵` quoted, so that it reaches the program `RunProcess` starts as one argument, unchanged.\\
+⍝ Who splits the command line depends on how `RunProcess` starts the program (see `UseDotNet`):
+⍝ * Through `⎕SH` a shell does, and within double quotes a shell still expands `$`, backticks and
+⍝   `\`. So `⍵` goes into single quotes, within which a shell interprets nothing at all; a single
+⍝   quote within `⍵` becomes `'\''`: close the quotes, an escaped quote, open them again.
+⍝ * Through .NET, .NET does, by the rules of Windows on every platform. It knows only double
+⍝   quotes, within which a double quote must be escaped with a backslash - and so must every
+⍝   backslash right in front of a double quote or at the end, because there a run of backslashes
+⍝   counts half.\\
+⍝ Use it for anything on a command line that is not a fixed word of APLGit2's own: paths, names,
+⍝ messages, format strings and patterns with wildcards that Git rather than the shell must expand.
+     w←,⍵
+     UseDotNet:'"',('(\\*)"' '(\\+)$'⎕R'\1\1\\"' '\1\1'⊢w),'"'
+     '''',(∊{⍵='''':'''\''''' ⋄ ⍵}¨w),''''
+ }

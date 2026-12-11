@@ -1,0 +1,37 @@
+ R←Test_Misc_020(stopFlag batchFlag);⎕TRAP;res;folder;rc;msg;buff;qdmx
+⍝ U.RunProcess reports what the program wrote to stderr and its real exit code.
+⍝ Through ⎕SH, StdErr was set from ⎕DMX.Message ("Command interpreter returned failure code
+⍝ 128") and the file holding Git's own text was deleted unread, and every exit code but 127 and
+⍝ 128 became 1. So `RunGitCommand` never recognised an unknown author either. Through .NET on
+⍝ Linux and macOS a missing program was signalled as a .NET error rather than reported as 127.
+ ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
+ R←T._Failed
+ folder←FilesAndDirs.GetTempSubDir'APLGit2-',⊃⎕SI
+
+ res←G.U.RunProcess'git'('-C ',(G.U.QuoteArg folder,'/does-not-exist'),' status')
+ →T.GoToTidyUp 128≠res.ExitCode
+ →T.GoToTidyUp~∨/'fatal: cannot change to'⍷res.StdErr
+
+ res←G.U.RunProcess'git' 'version --no-such-option'
+ →T.GoToTidyUp 129≠res.ExitCode                       ⍝ Neither 1 nor 127 nor 128
+ →T.GoToTidyUp~∨/'unknown option'⍷res.StdErr
+
+ res←G.U.RunProcess'no-such-program-APLGit2' 'x'
+ →T.GoToTidyUp 127≠res.ExitCode
+ →T.GoToTidyUp'Not found: no-such-program-APLGit2'≢res.StdErr
+
+ {}1 G.Init folder
+ :Trap 128
+     (rc msg buff)←folder G.U.RunGitCommand'-c user.name= -c user.email= -c user.useConfigOnly=true commit --allow-empty -m x'
+     →T.GoToTidyUp 1
+ :Else
+     qdmx←⎕DMX
+     →T.GoToTidyUp'Who are you? (set user.email and user.name)'≢qdmx.EM
+ :EndTrap
+
+ R←T._OK
+
+∆TidyUp:
+ (rc msg)←FilesAndDirs.RmDirByForce folder
+ msg Assert rc=0
+⍝Done

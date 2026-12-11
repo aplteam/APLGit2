@@ -1,0 +1,25 @@
+ R←Test_Misc_019(stopFlag batchFlag);⎕TRAP;res;env
+⍝ U.RunProcess runs a program with and without environment variables, whichever way it starts it.
+⍝ Through ⎕SH (Linux and macOS without a usable .NET) the command line was built after ⎕IO had
+⍝ been switched to 1, so `env` was indexed wrongly and every Git call failed with an INDEX ERROR;
+⍝ without `env` an each over the empty vector ran on its prototype: RANK ERROR. The suite takes
+⍝ that path only when .NET is hidden from the session (see `RunBatchTests`).
+ ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
+ R←T._Failed
+
+ res←G.U.RunProcess'git' '--version'
+ →T.PassesIf 0=res.ExitCode
+ →T.PassesIf∨/'git version'⍷∊res.StdOut
+
+ ⍝ Git reads configuration from the environment, so `git config` can show what arrived:
+ ⍝ a value with a blank and a "$" that no shell may expand, and a one-character value
+ env←('GIT_CONFIG_COUNT' '2')('GIT_CONFIG_KEY_0' 'apl.one')('GIT_CONFIG_VALUE_0' 'a $HOME b')
+ env,←('GIT_CONFIG_KEY_1' 'apl.two')('GIT_CONFIG_VALUE_1' 'C')
+ res←env G.U.RunProcess'git' 'config --get apl.one'
+ →T.PassesIf 0=res.ExitCode
+ →T.PassesIf(,⊂'a $HOME b')≡res.StdOut
+ res←env G.U.RunProcess'git' 'config --get apl.two'
+ →T.PassesIf(,⊂,'C')≡res.StdOut
+
+ R←T._OK
+⍝Done

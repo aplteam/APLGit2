@@ -1,0 +1,12 @@
+ r←UseDotNet;dotnet;⎕IO
+⍝ Returns 1 when `RunProcess` starts a program through .NET, and 0 when it uses `⎕SH`.\\
+⍝ It decides more than the mechanism: through .NET, .NET splits the command line into arguments
+⍝ itself, by the rules of Windows even on Linux and macOS; through `⎕SH` a shell does, with rules
+⍝ of its own. `QuoteArg` must quote for the one that is going to be used, so both ask this.\\
+⍝ Before 19.0 an APL thread does not run in parallel across a .NET call, and `RunProcess` reads
+⍝ stderr in a thread while the main line reads stdout: with more than a pipe buffer of output the
+⍝ two deadlock. .NET Framework is not affected, so 18.x may use that but not .NET.
+ ⎕IO←1
+ dotnet←DotNetInfo
+ r←(1=2⊃dotnet)∧(2=1⊃dotnet)∨A.AtLeastVersion 19   ⍝ Bridge loaded, and usable on this version?
+⍝Done

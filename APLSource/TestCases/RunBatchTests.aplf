@@ -1,4 +1,11 @@
  RunBatchTests;htmlFilename;verbose;rc;msg
+⍝ Runs the suite in batch mode and reports the code coverage, if the user asked for it.\\
+⍝ How `U.RunProcess` starts Git depends on the session: through .NET when it is available and
+⍝ usable (see `U.UseDotNet`), otherwise through `⎕SH`, where a shell splits the command line.
+⍝ On Linux and macOS both ways must pass, so run the suite a second time in a session that
+⍝ cannot load .NET. `DYALOG_NETCORE=0` does not do that on Linux; hiding .NET does:\\
+⍝ `DOTNET_ROOT=/nonexistent PATH=/usr/bin:/bin dyalog`\\
+⍝ `2250⌶0` then starts with `1 0`.
  Prepare
  (rc msg)←T.RunBatchTests 1
  :If 0≠rc
