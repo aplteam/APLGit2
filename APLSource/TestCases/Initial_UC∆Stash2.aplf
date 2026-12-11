@@ -15,6 +15,12 @@
  parms2.folder←stashDir
  res←⎕SE.Cider.OpenProject parms2
  Assert∨/'Project successfully opened and established in'⍷∊res
+ ⍝ Without .NET Link cannot watch the files and records that in APLSource/.linkconfig. The tests
+ ⍝ would stash that along with their own files, and with it go the folder `_003` checks for
+ :If 0<≢##.APLGit2.Status stashDir
+     stashDir ##.APLGit2.Add''
+     {}'Opened by Cider'##.APLGit2.Commit stashDir
+ :EndIf
  openProjects←⎕SE.Cider.ListOpenProjects 0
  bool←(FilesAndDirs.NormalizePath¨openProjects[;2])≡¨⊂FilesAndDirs.NormalizePath stashDir
  'The temporary stash project was not found among the open ones'Assert 1=+/bool

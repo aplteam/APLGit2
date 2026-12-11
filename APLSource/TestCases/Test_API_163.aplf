@@ -5,6 +5,10 @@
  tempDir←FilesAndDirs.GetTempSubDir'APLGit2-',⊃⎕SI
  {}1 G.Init tempDir
  (⊂∊'#!/bin/sh' 'echo "Rejected by the hook" >&2' 'exit 1',¨⎕UCS 10)⎕NPUT tempDir,'/.git/hooks/pre-commit'   ⍝ LF only: it is a shell script
+ ⍝ Outside Windows Git ignores a hook that is not executable, with no more than a hint, and commits
+ :If 'win'≢⎕C A.GetOperatingSystem ⍬
+     Assert 0=(G.U.RunProcess'chmod'('+x ',G.U.QuotePath tempDir,'/.git/hooks/pre-commit')).ExitCode
+ :EndIf
  (⊂'Hello')⎕NPUT tempDir,'/a.txt'
  tempDir G.Add''
 

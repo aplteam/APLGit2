@@ -16,7 +16,7 @@
  →T.GoToTidyUp~∨/'Saved working directory and index state'⍷∊res
  →T.GoToTidyUp~FilesAndDirs.IsDir dir,'/APLSource'   ⍝ Empty, and linked: a stash must leave it alone
  {}∆StashDir ∆GitStash'pop'                     ⍝ Both files must come back from the stash
- →T.GoToTidyUp'file_1.txt' 'file_2.txt'≢(dir{(1+≢⍺)↓¨FilesAndDirs.ListFiles ⍵}dir,'/')~'.gitattributes' '.gitignore' 'cider.config'
+ →T.GoToTidyUp'file_1.txt' 'file_2.txt'≢{⍵[⍋⍵]}(dir{(1+≢⍺)↓¨FilesAndDirs.ListFiles ⍵}dir,'/')~'.gitattributes' '.gitignore' 'cider.config'   ⍝ Sorted: only Windows lists in order
 
  R←T._OK
 

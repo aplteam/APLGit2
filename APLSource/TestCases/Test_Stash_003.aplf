@@ -17,7 +17,7 @@
  buff←##.APLGit2.StashPush parms
  →T.GoToTidyUp~∨/'Saved working directory and index state'⍷∊buff
  {}∆StashDir ∆GitStash'pop'                     ⍝ Both files must come back from the stash
- →T.GoToTidyUp'file_1.txt' 'file_2.txt'{⍺≢⍺{((-≢⍺)↑∊⍵)}¨FilesAndDirs.ListFiles ⍵}dir
+ →T.GoToTidyUp'file_1.txt' 'file_2.txt'{⍺≢⍺{((-≢⍺)↑∊⍵)}¨{⍵[⍋⍵]}FilesAndDirs.ListFiles ⍵}dir   ⍝ Sorted: only Windows lists in order
 
  R←T._OK
 
