@@ -31,3 +31,6 @@
      T.codeCoverage.filename←testFilename
      T.codeCoverage.ignore←⊃{⍺,',',⍵}/((⍕⎕SE.APLGit2.##),'.')∘,¨'API' 'TatinVars'   ⍝ One-line covers, and what Tatin generates
  :EndIf
+ :If 0=⎕SE.⎕NC'APLGit2'
+     {}⎕SE.UCMD'APLGit2.Version'  ⍝ Force APLGit2 into ⎕SE
+ :EndIf
