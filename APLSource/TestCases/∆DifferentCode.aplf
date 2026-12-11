@@ -1,0 +1,22 @@
+ r←source ∆DifferentCode built;name;sub
+⍝ Returns the names of the functions and operators in `source` that `built` lacks or defines differently, with its namespaces.\\
+⍝ Both are namespace references. The child namespaces of `source` are compared recursively;
+⍝ references to other namespaces, like those of dependencies, are not followed. What only
+⍝ `built` holds is ignored. The names returned are fully qualified, as they are in `source`.
+ r←0⍴⊂''
+ :For name :In source.⎕NL ¯3 ¯4
+     :If (source.⎕NR name)≢built.⎕NR name
+         r,←⊂(⍕source),'.',name
+     :EndIf
+ :EndFor
+ :For sub :In source.⎕NL ¯9
+     :If source≢(source⍎sub).##                ⍝ Not a child: a reference to a namespace elsewhere
+         :Continue
+     :EndIf
+     :If 9=⌊built.⎕NC⊂sub
+         r,←(source⍎sub)∆DifferentCode built⍎sub
+     :Else
+         r,←⊂(⍕source),'.',sub
+     :EndIf
+ :EndFor
+⍝Done

@@ -6,14 +6,14 @@
  dir←⊃∆StashProject[;2]   ⍝ NOT Cider's list: other projects may well be open
 
  (⊂'Hello')⎕NPUT dir,'/file_1.txt'
- ##.APLGit2.Add''
+ G.Add''
  (rc more list)←∆UCMD'StashList '
  more Assert 0=rc
  →T.GoToTidyUp 0<≢list
  (rc more res)←∆UCMD'StashPush '
  more Assert 0=rc
  (⊂'Hello2')⎕NPUT dir,'/file_2.txt'
- ##.APLGit2.Add dir
+ G.Add dir
  (rc more list)←∆UCMD'StashList  '
  more Assert 0=rc
  →T.GoToTidyUp 1≠≢list

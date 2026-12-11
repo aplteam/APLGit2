@@ -7,17 +7,17 @@
  'Create!'FilesAndDirs.CheckPath dir
  :If ~⎕NEXISTS dir,'/Keep.txt'                  ⍝ Committed, so the folder survives the stash
      (⊂'Keep')⎕NPUT dir,'/Keep.txt'
-     dir ##.APLGit2.Add''
-     {}'Keep the folder'##.APLGit2.Commit ∆StashDir
+     dir G.Add''
+     {}'Keep the folder'G.Commit ∆StashDir
  :EndIf
  (⊂'r←Pi' 'r←3.14')⎕NPUT dir,'/PI.aplf'
  (⊂'r←Hello' 'r←''World''')⎕NPUT dir,'/Hello.aplf'
- dir ##.APLGit2.Add''
- buff←##.APLGit2.StashPush dir
+ dir G.Add''
+ buff←G.StashPush dir
  →T.GoToTidyUp~∨/'Saved working directory and index state WIP on main:'⍷∊buff
- →T.GoToTidyUp 1≠≢##.APLGit2.StashList dir
+ →T.GoToTidyUp 1≠≢G.StashList dir
 
- buff←##.APLGit2.StashListContent dir 0
+ buff←G.StashListContent dir 0
  →T.GoToTidyUp'APLSource/Hello.aplf' 'APLSource/PI.aplf'≢(1+≢F.EnforceSlash ∆StashDir)↓¨buff[;1]
  →T.GoToTidyUp 0≠+/≢¨buff[;2]  ⍝ ∆StashDir is no open project, so there are no APL names
 

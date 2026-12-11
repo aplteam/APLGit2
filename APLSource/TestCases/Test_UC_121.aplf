@@ -7,14 +7,14 @@
  zipfile←##.CiderConfig.HOME,'/TestData/TestProject.zip'
  zipfile ZipArchive.UnzipTo tempFolder
 
- allCommits1←##.APLGit2.Log tempFolder
+ allCommits1←G.Log tempFolder
  C←∆GetRefToCommTools
  C.AddAutomation'AskForNumber' 'NoOfSquashs@' 2
  C.AddAutomation'AskForText' 'NoOfSquashsComment@' 'Foo'
  stop←0
  (rc msg buff)←stop ∆UCMD'Squash "',tempFolder,'"'
  msg Assert 0=rc
- allCommits2←##.APLGit2.Log tempFolder
+ allCommits2←G.Log tempFolder
 
  →T.GoToTidyUp 0≠+/allCommits1[1 2;4]∊allCommits2[;4]
  →T.GoToTidyUp'Foo'≢4⊃allCommits2[1;]

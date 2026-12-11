@@ -12,7 +12,7 @@
  (⊂'Hello2')⎕NPUT dir,'/file_2.txt'
  (rc more res)←∆UCMD'StashPush ',∆StashDir,' -u'
  more Assert 0=rc
- →T.GoToTidyUp 2≠≢##.APLGit2.StashList ∆StashDir
+ →T.GoToTidyUp 2≠≢G.StashList ∆StashDir
 
  (rc more res)←∆UCMD'StashListContent ',∆StashDir,' 0'
  more Assert 0=rc

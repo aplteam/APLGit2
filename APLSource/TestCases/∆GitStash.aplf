@@ -1,6 +1,6 @@
  r←folder ∆GitStash cmd;rc;more
 ⍝ Runs "git stash <cmd>" in `folder` and returns what Git wrote to stdout.
 ⍝ For the stash operations APLGit2 does not offer: the tests use them to prepare and to tidy up.
- (rc more r)←folder ##.APLGit2.U.RunGitCommand'stash ',cmd
+ (rc more r)←folder G.U.RunGitCommand'stash ',cmd
  more Assert 0=rc
 ⍝Done

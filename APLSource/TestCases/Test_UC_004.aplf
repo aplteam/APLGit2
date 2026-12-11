@@ -5,7 +5,7 @@
 
  parms←⎕NS''
  parms.max←1
- log←parms ##.APLGit2.Log ∆Folder1
+ log←parms G.Log ∆Folder1
 
  stop←0
  (rc msg result)←stop ∆UCMD'Commit Does-not-exist'
@@ -31,7 +31,7 @@
  →T.GoToTidyUp~0∧.<≢¨result
 
  parms.max←10
- log2←parms ##.APLGit2.Log ∆Folder1
+ log2←parms G.Log ∆Folder1
  →T.GoToTidyUp 2≠log2[;1]⍳log[1;1]
 
  1 C.AddAutomation'Select' 'SelectFiles2Stage@' 2

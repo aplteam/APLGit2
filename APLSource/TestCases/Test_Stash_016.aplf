@@ -9,14 +9,14 @@
  dir←∆StashDir,'/SourceCode'
  'Create!'FilesAndDirs.CheckPath dir
  (⊂'Hello')⎕NPUT(dir,'/file_4.txt')1
- ∆StashDir ##.APLGit2.Add''
+ ∆StashDir G.Add''
  text←'Saved $HOME `echo x` "quoted" it''s \ end'
- parms←##.APLGit2.CreateStashPushParms
+ parms←G.CreateStashPushParms
  parms.folder←∆StashDir
  parms.msg←text
- {}##.APLGit2.StashPush parms
+ {}G.StashPush parms
 
- buff←##.APLGit2.StashList ∆StashDir
+ buff←G.StashList ∆StashDir
  →T.GoToTidyUp 1≠≢buff
  →T.GoToTidyUp(': ',text)≢(-2+≢text)↑⊃buff          ⍝ "stash@{0}: On main: <message>"
 

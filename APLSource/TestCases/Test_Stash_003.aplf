@@ -7,14 +7,14 @@
  'Create!'FilesAndDirs.CheckPath dir
 
  (⊂'Hello')⎕NPUT dir,'/file_1.txt'
- ∆StashDir ##.APLGit2.Add''
- list←##.APLGit2.StashList ∆StashDir
+ ∆StashDir G.Add''
+ list←G.StashList ∆StashDir
  →T.GoToTidyUp 0<≢list
  (⊂'Hello2')⎕NPUT dir,'/file_2.txt'
- parms←##.APLGit2.CreateStashPushParms
+ parms←G.CreateStashPushParms
  parms.folder←∆StashDir
  parms.addUntracked←1
- buff←##.APLGit2.StashPush parms
+ buff←G.StashPush parms
  →T.GoToTidyUp~∨/'Saved working directory and index state'⍷∊buff
  {}∆StashDir ∆GitStash'pop'                     ⍝ Both files must come back from the stash
  →T.GoToTidyUp'file_1.txt' 'file_2.txt'{⍺≢⍺{((-≢⍺)↑∊⍵)}¨{⍵[⍋⍵]}FilesAndDirs.ListFiles ⍵}dir   ⍝ Sorted: only Windows lists in order

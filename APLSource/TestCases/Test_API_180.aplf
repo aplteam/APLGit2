@@ -7,7 +7,7 @@
  buff←APLTreeUtils2.DLB ¯4↓2↓(⎕UCS 13)(≠⊆⊢)buff
  list←{⍵↑⍨¯1+⍵⍳' '}¨buff
  list~←⊂'Restore'
- types←⊃∘##.APLGit2.API.⎕NC¨list
+ types←⊃∘G.API.⎕NC¨list
  →T.PassesIf 3∧.=types
 
  R←T._OK

@@ -4,11 +4,11 @@
  R←T._Failed
 
  dir←#.Proj_1.CiderConfig.HOME
- 'The test is pointless: there is a stash'Assert 0=≢##.APLGit2.StashList dir
+ 'The test is pointless: there is a stash'Assert 0=≢G.StashList dir
 
- buff←##.APLGit2.StashListContent dir 0
+ buff←G.StashListContent dir 0
  →T.PassesIf 0 2≡⍴buff
- buff←1 ##.APLGit2.StashListContent dir 0
+ buff←1 G.StashListContent dir 0
  →T.PassesIf 0=≢buff
 
  R←T._OK

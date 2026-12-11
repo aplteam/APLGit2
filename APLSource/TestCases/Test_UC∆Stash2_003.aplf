@@ -6,7 +6,7 @@
  dir←⊃∆StashProject[;2]   ⍝ NOT Cider's list: other projects may well be open
 
  (⊂'Hello')⎕NPUT dir,'/file_1.txt'
- ##.APLGit2.Add dir
+ G.Add dir
  (rc more list)←∆UCMD'StashList '
  more Assert 0=rc
  →T.GoToTidyUp 0<≢list

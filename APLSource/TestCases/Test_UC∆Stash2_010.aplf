@@ -6,7 +6,7 @@
  dir←⊃∆StashProject[;2]   ⍝ NOT Cider's list: other projects may well be open
 
  (⊂'Hello')⎕NPUT dir,'/file_1.txt'
- ##.APLGit2.Add dir
+ G.Add dir
 
  (rc more res)←∆UCMD'StashPush '
  →T.GoToTidyUp~∨/'Saved working directory and index state'⍷∊res

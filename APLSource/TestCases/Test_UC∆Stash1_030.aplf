@@ -6,7 +6,7 @@
  dir←FilesAndDirs.AddTrailingSep #.Proj_1.CiderConfig.HOME
  (⊂'Hello')⎕NPUT dir,'file_1.txt'
 
- dir ##.APLGit2.Add''
+ dir G.Add''
  C←∆GetRefToCommTools
  C.AddAutomation'Select' 'SelectPrjForAPLGIT2@' '#.Proj_1'
  (rc more list)←∆UCMD'StashList'
@@ -15,7 +15,7 @@
  (rc more res)←∆UCMD'StashPush'
  more Assert 0=rc
  (⊂'Hello2')⎕NPUT dir,'file_2.txt'
- dir ##.APLGit2.Add''
+ dir G.Add''
  (rc more list)←∆UCMD'StashList'
  more Assert 0=rc
  →T.GoToTidyUp 1≠≢list
@@ -37,5 +37,5 @@
  {}dir ∆GitStash'clear'
  C.Cleanup
  FilesAndDirs.DeleteFile dir∘,¨'file_1.txt' 'file_2.txt'
- dir ##.APLGit2.Add ''
+ dir G.Add ''
 ⍝Done

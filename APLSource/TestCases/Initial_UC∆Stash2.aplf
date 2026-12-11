@@ -8,8 +8,8 @@
  stashDir←∆StashDir
  parms←⎕SE.Cider.CreateCreateProjectParms stashDir
  {}⎕SE.Cider.CreateProject parms
- stashDir ##.APLGit2.Add''   ⍝ The tests must stash only their own files, never cider.config
- msg←'Cider project'##.APLGit2.Commit stashDir
+ stashDir G.Add''   ⍝ The tests must stash only their own files, never cider.config
+ msg←'Cider project'G.Commit stashDir
  parms2←⎕SE.Cider.CreateOpenParms''
  parms2.batch←1
  parms2.folder←stashDir
@@ -17,9 +17,9 @@
  Assert∨/'Project successfully opened and established in'⍷∊res
  ⍝ Without .NET Link cannot watch the files and records that in APLSource/.linkconfig. The tests
  ⍝ would stash that along with their own files, and with it go the folder `_003` checks for
- :If 0<≢##.APLGit2.Status stashDir
-     stashDir ##.APLGit2.Add''
-     {}'Opened by Cider'##.APLGit2.Commit stashDir
+ :If 0<≢G.Status stashDir
+     stashDir G.Add''
+     {}'Opened by Cider'G.Commit stashDir
  :EndIf
  openProjects←⎕SE.Cider.ListOpenProjects 0
  bool←(FilesAndDirs.NormalizePath¨openProjects[;2])≡¨⊂FilesAndDirs.NormalizePath stashDir

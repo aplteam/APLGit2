@@ -7,23 +7,23 @@
  'Create!'FilesAndDirs.CheckPath dir
 
  (⊂'Hello')⎕NPUT dir,'/file_1.txt'
- ∆StashDir ##.APLGit2.Add''
- list←##.APLGit2.StashList ∆StashDir
+ ∆StashDir G.Add''
+ list←G.StashList ∆StashDir
  →T.GoToTidyUp 0<≢list
- buff←##.APLGit2.StashPush ∆StashDir
+ buff←G.StashPush ∆StashDir
  →T.GoToTidyUp~∨/'Saved working directory and index state'⍷∊buff
  ⎕MKDIR dir
  (⊂'Hello2')⎕NPUT dir,'/file_2.txt'
- ∆StashDir ##.APLGit2.Add''
- list←##.APLGit2.StashList ∆StashDir
+ ∆StashDir G.Add''
+ list←G.StashList ∆StashDir
  →T.GoToTidyUp 1≠≢list
- buff←##.APLGit2.StashPush ∆StashDir
+ buff←G.StashPush ∆StashDir
  →T.GoToTidyUp~∨/'Saved working directory and index state'⍷∊buff
- list←##.APLGit2.StashList ∆StashDir
+ list←G.StashList ∆StashDir
  →T.GoToTidyUp 2≠≢list
  →T.GoToTidyUp 0 1≢∆StashNumbers list
  {}∆StashDir ∆GitStash'clear'
- list←##.APLGit2.StashList ∆StashDir
+ list←G.StashList ∆StashDir
  →T.GoToTidyUp 0<≢list
 
  R←T._OK

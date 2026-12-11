@@ -3,7 +3,8 @@
 ⍝ Assumes that the project is handled by the project manager "Cider", and that there is
 ⍝ a namespace ##.CiderConfig available with the Cider config parameters.
 ⍝ As a side effect it creates a folder "TestResults" in the project's root folder if the
-⍝ user wants to do code coverage with the `CodeCoverage` class.
+⍝ user wants to do code coverage with the `CodeCoverage` class.\\
+⍝ Coverage watches the package in ⎕SE, because that is the code the tests execute.
  ⎕IO←1 ⋄ ⎕ML←1
  T←⎕NEW Tester2 ⎕THIS
 ⍝ T.exec_after_each_test←(⍕⎕THIS),'.∆Check'   ⍝ Temporary: finds the test case that leaves Proj_4 dirty
@@ -26,7 +27,7 @@
  :EndIf
  :If flag
      3 ⎕MKDIR testPath  ⍝
-     T.codeCoverage←⎕NEW CodeCoverage(,⊂'#.',{⍵,'.',⍵}2↓⍕⎕THIS.##)
+     T.codeCoverage←⎕NEW CodeCoverage(,⊂⍕⎕SE.APLGit2.##)
      T.codeCoverage.filename←testFilename
-     T.codeCoverage.ignore←'#.',({⍵,'.',⍵}2↓⍕⎕THIS.##),'.API'   ⍝ One-line covers; the tests call what they forward to
+     T.codeCoverage.ignore←(⍕⎕SE.APLGit2.##),'.API'   ⍝ One-line covers; the tests call what they forward to
  :EndIf

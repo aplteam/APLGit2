@@ -1,6 +1,7 @@
  Initial ns;result;buff;parms
 ⍝ 1. Create the needed references
-⍝ 2. Set global `DEVELOPMENT` depending on user decision (if not running in batch mode)
+⍝ 2. Set `⎕SE.APLGit2.DEVELOPMENT` to 0, so that the user commands run the code in ⎕SE as the
+⍝    other tests do, and check that this code is what the project holds
 ⍝ 3. Create three namespaces with (very little) content, Proj_1 to Proj_3
 ⍝ 4. Create a Cider project from each of them, and initialise each as a local Git repository
 ⍝ 5. Unzip the ready-made fixture Proj_4 and open it as a Cider project
@@ -23,27 +24,19 @@
 
  A←APLTreeUtils2
  F←FilesAndDirs
- G←APLGit2←##.APLGit2
-
  'There is no APLGit2 in ⎕SE?!'Assert 9=⎕SE.⎕NC'APLGit2'
- ∆DevelopmentWas←{0=⍵.⎕NC'DEVELOPMENT':¯1 ⋄ ⍵.DEVELOPMENT}⎕SE.APLGit2
- :If ns.batchFlag
-     ⎕SE.APLGit2.⎕EX'DEVELOPMENT'
- :Else
-     ⎕SE.APLGit2.DEVELOPMENT←~1 CommTools.YesOrNo'Shall APLGit2 run in ⎕SE? ("No" runs it in #)'
- :EndIf
+ ⍝ The tests run the code in ⎕SE, which is what a user gets: the package behind the API namespace
+ G←APLGit2←⎕SE.APLGit2.##
 
- ⍝ Make it plain which code the user commands are about to execute: a green run against
- ⍝ a stale version in ⎕SE would not tell us anything. Note that the version numbers
- ⍝ of the two may well match, because a build does not have to be followed by a change.
- :If G.API≡G.UC.GetRefToAPLGit2 ⍬
-     ⎕←'*** User commands will execute code in #.APLGit2, version ',G.Version
- :Else
-     ⎕←'*** User commands will execute code in ⎕SE.APLGit2, version ',⎕SE.APLGit2.Version
-     ⎕←'    Rebuild in case that is not what you want to test!'
-     ⍝ In batch nobody reads that, so at least a different version stops the run
-     'Versions in # and ⎕SE differ - rebuild!'Assert(~ns.batchFlag)∨⎕SE.APLGit2.Version≡G.Version
- :EndIf
+ ∆DevelopmentWas←{0=⍵.⎕NC'DEVELOPMENT':¯1 ⋄ ⍵.DEVELOPMENT}⎕SE.APLGit2
+ ⎕SE.APLGit2.DEVELOPMENT←0                ⍝ `Cleanup` restores what it was
+ 'The user commands do not execute the code in ⎕SE'Assert G.API≡G.UC.GetRefToAPLGit2 ⍬
+
+ ⍝ A green run against a build older than the source would not tell us anything, and the version
+ ⍝ numbers do not show that: a build does not have to be followed by a change of the version.
+ buff←##.APLGit2 ∆DifferentCode G
+ ('The code in ⎕SE is not what the project holds - rebuild and install it:',∊' ',¨buff)Assert 0=≢buff
+ ⎕←'*** The tests execute the code in ',(⍕G),', version ',G.Version
 
  ∆LINK_NOTIFY_WAS←⎕SE.Link.NOTIFY
  ⎕SE.Link.NOTIFY←0
