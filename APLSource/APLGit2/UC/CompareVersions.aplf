@@ -53,7 +53,7 @@
  :EndIf
  (filename1 filename2 hash1 hash2)←project ##.CompareVersions filename hash1 hash2
  :If 0=≢exe
-     ⎕←msg←filename1 filename2                     ⍝ No comparison utility: leave the files behind for the user
+     msg←filename1 filename2                       ⍝ No comparison utility: leave the files behind for the user
  :Else
      {}name ##.U.CompareTwoFiles(filename1 filename2)(folder∘##.U.GetCommitCaption¨hash1 hash2)
      msg←'Compared: ',hash1,'-',hash2

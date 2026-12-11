@@ -1,4 +1,4 @@
- r←{quiet}Init y;space;msg;rc;path;buff;question
+ r←{quiet}Init y;space;msg;rc;path;buff;question;attr
 ⍝ Initialize a folder as being managed by Git.\\
 ⍝ If the user wants to, she can also add a .gitignore and/or a .gitattributes file that makes sense for APLers.\\
 ⍝ `y` must be one of:
@@ -8,7 +8,8 @@
 ⍝ Explicit result:\\
 ⍝ `r` is the path to a folder that was (re-) initialized as a Git project and otherwise an empty text vector.\\
 ⍝ The optional left argument defaults to 0. If 1 then Init does not ask any question but carries out its job,
-⍝ including the creation of .gitignore and .gitattributes
+⍝ including the creation of .gitignore and .gitattributes. Unless it is 1, what was done about
+⍝ .gitattributes is printed to the session.
  quiet←{0<⎕NC ⍵:⍎⍵ ⋄ 0}'quiet'
  r←''
  (space path)←EstablishProject y
@@ -24,7 +25,11 @@
  :OrIf CommTools.YesOrNo question
      (rc msg buff)←path U.RunGitCommand'init'
      ('Init failed with RC=',(⍕rc),'; ',msg)U.Assert 0=rc
-     quiet AddGitAttributes path
+     attr←quiet AddGitAttributes path
+     :If ~quiet
+     :AndIf 0<≢attr
+         ⎕←attr
+     :EndIf
      {}quiet AddGitIgnore path
      r←path
  :EndIf

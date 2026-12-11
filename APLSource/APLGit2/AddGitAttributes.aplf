@@ -19,8 +19,5 @@
      :EndIf
      (⊂U.GetGitAttributeDefaults)⎕NPUT filename 1
      r←'.gitattributes created in ',path,' but check content!'
-     :If ~quiet
-         ⎕←r
-     :EndIf
  :EndIf
 ⍝Done

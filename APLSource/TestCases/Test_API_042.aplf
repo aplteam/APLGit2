@@ -1,4 +1,4 @@
- R←Test_API_042(stopFlag batchFlag);⎕TRAP;warnWas;logWas;list;ind
+ R←Test_API_042(stopFlag batchFlag);⎕TRAP;warnWas;logWas;showWas;list;ind
 ⍝ Runs "Status" on files that are gone: Link must not be asked to name them.
 ⍝ Link finds the file that belongs to a linked directory by its path alone, whether or not it
 ⍝ still exists, and then reads it in order to establish the name. A file that is gone cannot be
@@ -13,6 +13,7 @@
  'Proj_4 is not clean: an earlier test left changes behind'Assert 0=≢0 1 G.Status ∆Folder4   ⍝ The tidy-up would destroy them
  warnWas←⎕SE.Link.U.WARN
  logWas←⎕SE.Link.U.WARNLOG
+ showWas←⎕SE.Link.U.SHOWMSG
  ⎕SE.Link.U.WARN←1                ⍝ Whether the user has warnings switched on must not matter here
 
  (⊂' r←Counter' ' r←4713')⎕NPUT(∆Folder4,'/APLSource/Counter.aplf')1
@@ -31,6 +32,7 @@
 
  ⍝ Proof that the check above can fail at all: asked directly, Link does warn.
  ⎕SE.Link.U.WARNLOG←0⍴⊂''
+ ⎕SE.Link.U.SHOWMSG←0             ⍝ Logged, not printed: the warning is expected here
  {}⎕SE.Link.GetItemName ∆Folder4,'/APLSource/Utils/Helper.aplf'
  →T.GoToTidyUp~∨/∨/¨'Helper.aplf'∘⍷¨⎕SE.Link.U.WARNLOG
 
@@ -40,4 +42,5 @@
  {}∆Folder4 G.U.RunGitCommand'reset -q --hard'   ⍝ Leave the fixture as we found it ...
  ⎕SE.Link.U.WARN←warnWas                         ⍝ ... and Link as we found it, too
  ⎕SE.Link.U.WARNLOG←logWas
+ ⎕SE.Link.U.SHOWMSG←showWas
 ⍝Done
