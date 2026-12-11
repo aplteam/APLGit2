@@ -77,7 +77,7 @@
      ('Reset failed; RC=',(⍕rc),' ',more)U.Assert 0=rc
      buff U.Assert 0=≢buff
      tfn←U.WriteMessageFile msg
-     (rc more buff)←folder U.RunGitCommand('commit -F "',tfn,'"')
+     (rc more buff)←folder U.RunGitCommand('commit -F ',U.QuoteArg tfn)
      F.DeleteFile tfn
      ('Committing after resetting failed; RC=',(⍕rc),' ',more,'; the soft reset is still in place, see "git reflog"')U.Assert 0=rc
      r←noOf_

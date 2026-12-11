@@ -1,0 +1,20 @@
+ R←Test_Misc_021(stopFlag batchFlag);⎕TRAP;res;value
+⍝ U.QuoteArg gets anything to Git as one argument, unchanged; U.QuotePath removes enclosing quotes only.
+⍝ The double quotes used before let a shell expand `$`, backticks and `\`, and QuotePath removed
+⍝ every double quote, so a file called a"b became ab. Git's `-c` echoes a value back unchanged.
+ ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
+ R←T._Failed
+
+ :For value :In 'a b' '$HOME' '`echo x`' 'it''s' 'say "hi"' 'back\slash\' 'a\"b' 'a;b&c|d>e' '*' '!x'
+     res←G.U.RunProcess'git'('-c ',(G.U.QuoteArg'apl.test=',value),' config --get apl.test')
+     →T.PassesIf 0=res.ExitCode
+     →T.PassesIf(,⊂,value)≡res.StdOut
+ :EndFor
+
+ →T.PassesIf(G.U.QuoteArg'a b')≡G.U.QuotePath'"a b"'     ⍝ As Git quotes it: the pair goes
+ →T.PassesIf(G.U.QuoteArg'a"b')≡G.U.QuotePath'a"b'       ⍝ Part of the name: it stays
+ →T.PassesIf(G.U.QuoteArg,'"')≡G.U.QuotePath,'"'
+ →T.PassesIf''≡G.U.QuotePath''
+
+ R←T._OK
+⍝Done

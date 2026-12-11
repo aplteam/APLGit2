@@ -2,7 +2,7 @@
 ⍝ Returns the hash of the latest commit of the given (or, by default, current) branch.
  ⎕TRAP←(U.ErrNo'E' '⎕DMX.EM ⎕SIGNAL ⎕DMX.EN')(0 'N')
  branch←{0<⎕NC ⍵:⍎⍵ ⋄ ''}'branch'
- cmd←'log -n 1 --pretty=format:"%H" ',branch
+ cmd←'log -n 1 --pretty=format:%H',(0<≢branch)/' ',U.QuoteArg branch
  (rc more buff)←folder U.RunGitCommand cmd
  errMsg←'ambiguous argument ''',branch,''': unknown revision or path not in the working'
  'Branch is unknown'U.Assert 0=∨/errMsg⍷∊more

@@ -20,7 +20,7 @@
      cmd←'commit --amend --no-edit'
      :If 0<≢msg
          tfn←U.WriteMessageFile msg
-         cmd,←' -F "',tfn,'"'
+         cmd,←' -F ',U.QuoteArg tfn
      :EndIf
  :Else
      msg←{0=≢⍵:'...' ⋄ ⍵},msg
@@ -29,7 +29,7 @@
          'Cancelled by user'U.Assert CommTools.YesOrNo'NoMsgOnCommit@No meaningful message provided on "',cb,'"; continue anyway?'
      :EndIf
      tfn←U.WriteMessageFile msg
-     cmd←'commit -F "',tfn,'"'
+     cmd←'commit -F ',U.QuoteArg tfn
  :EndIf
  msg_←msg                       ⍝ <RunGitCommand> overwrites `msg` with what Git has to say
  :Trap 127 128                      ⍝ What <RunGitCommand> signals; the message file must go anyway

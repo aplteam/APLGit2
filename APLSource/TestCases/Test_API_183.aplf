@@ -1,0 +1,54 @@
+ R←Test_API_183(stopFlag batchFlag);⎕TRAP;base;folder;files;file;rc;msg;buff;main;branch;parms;hash
+⍝ A project whose folder, files and branch have names a shell would interpret: Init, Add, Commit, Status, ChangeLog, Log, GetLastCommit, GetMostRecentAncestor and DiffBetween.
+⍝ Git was given `-C "path"` and paths in double quotes, within which a shell on Linux and macOS
+⍝ still expands `$` and backticks: in such a folder no Git command worked at all. Branch names
+⍝ went to Git without any quotes, and so did "%(refname:short)", whose parenthesis made `Log`
+⍝ with a branch fail on Linux and macOS whatever the names. A double quote
+⍝ is not allowed in a filename on Windows, so that one is tried on Linux and macOS only.\\
+⍝ The `$` comes with the name of a variable that is not set: FilesAndDirs expands any variable
+⍝ that is (`NormalizePath`), so a folder literally called `$HOME` defeats `IsDir` and the like.
+⍝ A shell, by contrast, expands one that is not set to nothing, so the test still catches it.
+ ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
+ R←T._Failed
+ base←FilesAndDirs.GetTempSubDir'APLGit2-',⊃⎕SI
+ folder←base,'/Has $APLGit2_NotSet `echo x` it''s'
+ 3 ⎕MKDIR folder
+ files←'a $APLGit2_NotSet.txt' '`echo c`.txt' 'd''e.txt'
+ files,←('win'≢⎕C A.GetOperatingSystem ⍬)/⊂'f"g.txt'
+ :For file :In files
+     (⊂'x')⎕NPUT folder,'/',file
+ :EndFor
+
+ {}1 G.Init folder
+ folder G.Add''
+ {}'First'G.Commit folder
+ →T.GoToTidyUp 0≠≢G.Status folder                    ⍝ Everything went into the commit
+ :For file :In files
+     →T.GoToTidyUp 1≠≢''G.ChangeLog folder,'/',file
+ :EndFor
+
+ (⊂'y')⎕NPUT(folder,'/',⊃files)1
+ buff←G.Status folder
+ →T.GoToTidyUp(,⊂⊃files)≢buff[;3]
+
+ main←G.CurrentBranch folder
+ branch←'b-$APLGit2_NotSet-`id`-it''s-(x)'                ⍝ All legal in a branch name
+ (rc msg buff)←folder G.U.RunGitCommand'checkout -q -b ',G.U.QuoteArg branch
+ msg Assert 0=rc
+ →T.GoToTidyUp branch≢G.CurrentBranch folder
+ folder G.Add''
+ {}'On the branch'G.Commit folder
+ parms←⎕NS'' ⋄ parms.branch←branch
+ →T.GoToTidyUp(,⊂'On the branch')≢(parms G.Log folder)[;4]
+ hash←branch G.GetLastCommit folder
+ →T.GoToTidyUp 40≠≢hash
+ →T.GoToTidyUp(main G.GetLastCommit folder)≢G.GetMostRecentAncestor folder
+ buff←folder G.DiffBetween main branch
+ →T.GoToTidyUp(,⊂⊃files)≢buff[;2]
+
+ R←T._OK
+
+∆TidyUp:
+ (rc msg)←FilesAndDirs.RmDirByForce base
+ msg Assert rc=0
+⍝Done

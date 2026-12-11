@@ -1,11 +1,10 @@
  QuotePath←{
-⍝ Takes a path and returns it ready to become part of a Git command: in double-quotes.\\
-⍝ Quoting is not just about blanks: on Windows the command line is split before Git ever
-⍝ sees it, while everywhere else the command goes through a shell, where a path holding
-⍝ `$`, `&`, `;` or a bracket would be interpreted. It also stops the shell from expanding
-⍝ a wildcard against the wrong directory - Git resolves a pathspec against the project.\\
-⍝ Any double-quotes around the path are removed first: a path that came from Git is quoted
-⍝ already (see `UnquotePath`), and `git add ""APLSource/Has Blanks.aplf""` fails.
+⍝ Takes a path and returns it ready to become part of a Git command, quoted by `QuoteArg`.\\
+⍝ Quoting is not just about blanks: a path holding `$`, a backtick, `&`, `;` or a bracket would be
+⍝ interpreted by the shell on Linux and macOS, and a wildcard would be expanded against the wrong
+⍝ directory - Git resolves a pathspec against the project.\\
+⍝ A pair of double quotes enclosing the whole path is removed first: a path that came from Git
+⍝ may be quoted already (see `UnquotePath`). Double quotes anywhere else are part of the name.
      0=≢⍵:⍵
-     '"',(⍵~'"'),'"'
+     QuoteArg{(2≤≢⍵)∧'"'∧.=(⊃⍵),⊃⌽⍵:¯1↓1↓⍵ ⋄ ⍵},⍵
  }

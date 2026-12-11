@@ -10,13 +10,13 @@
 ⍝ Columns are those of `GetLogFormat`: [;1] hash, [;2] committer, [;3] date, [;4] subject.
  range←'HEAD'
  :If ~U.IsMainBranch branch
-     (rc more buff)←folder U.RunGitCommand'for-each-ref --format="%(refname:short)"',∊{' "refs/heads/',⍵,'" "refs/remotes/*/',⍵,'"'}¨U.MainBranches
+     (rc more buff)←folder U.RunGitCommand'for-each-ref --format=',(U.QuoteArg'%(refname:short)'),∊{' ',(U.QuoteArg'refs/heads/',⍵),' ',U.QuoteArg'refs/remotes/*/',⍵}¨U.MainBranches
      more U.Assert 0=rc
      :If 0<≢buff
-         range,←' --not',∊' ',¨buff
+         range,←' --not',∊{' ',U.QuoteArg ⍵}¨buff
      :EndIf
  :EndIf
- (rc more buff)←folder U.RunGitCommand'log --first-parent --date=short --pretty=format:"',U.GetLogFormat,'" ',range
+ (rc more buff)←folder U.RunGitCommand'log --first-parent --date=short --pretty=format:',(U.QuoteArg U.GetLogFormat),' ',range
  more U.Assert 0=rc
  r←U.FormatLog buff
 ⍝Done

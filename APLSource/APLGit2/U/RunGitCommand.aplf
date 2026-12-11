@@ -10,7 +10,7 @@
  'No project folder: no project is open, or the selection was cancelled'Assert 0<≢path
  ⍝ Without "core.quotepath=off" Git escapes any non-ASCII character in a path (octal, and the
  ⍝ whole path in double quotes), so APL names like "Cleanup_UC∆Stash1" would not survive
- cmd←'-c core.quotepath=off -C "',path,'" ',command
+ cmd←'-c core.quotepath=off -C ',(QuoteArg path),' ',command
  ⍝ "LC_ALL=C": callers look for Git's English messages, such as "nothing to commit"
  buff←(,⊂'LC_ALL' 'C')RunProcess'git'cmd
  (rc msg result)←buff.(ExitCode StdErr StdOut)

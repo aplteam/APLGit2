@@ -1,0 +1,29 @@
+ R←Test_Stash_016(stopFlag batchFlag);⎕TRAP;dir;rc;msg;buff;parms;text
+⍝ StashPush stores its message unchanged.
+⍝ The message went to Git as -m "…", within which a shell on Linux and macOS expands `$` and
+⍝ runs what is between backticks; and every double quote was removed from it beforehand.
+⍝ `stash push`, unlike `commit`, takes no message file.
+ ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
+ R←T._Failed
+
+ dir←∆StashDir,'/SourceCode'
+ 'Create!'FilesAndDirs.CheckPath dir
+ (⊂'Hello')⎕NPUT(dir,'/file_4.txt')1
+ ∆StashDir ##.APLGit2.Add''
+ text←'Saved $HOME `echo x` "quoted" it''s \ end'
+ parms←##.APLGit2.CreateStashPushParms
+ parms.folder←∆StashDir
+ parms.msg←text
+ {}##.APLGit2.StashPush parms
+
+ buff←##.APLGit2.StashList ∆StashDir
+ →T.GoToTidyUp 1≠≢buff
+ →T.GoToTidyUp(': ',text)≢(-2+≢text)↑⊃buff          ⍝ "stash@{0}: On main: <message>"
+
+ R←T._OK
+
+∆TidyUp:
+ {}∆StashDir ∆GitStash'clear'
+ (rc msg)←FilesAndDirs.RmDirByForce dir
+ msg Assert 0=rc
+⍝Done

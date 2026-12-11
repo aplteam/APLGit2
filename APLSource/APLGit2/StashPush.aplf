@@ -21,18 +21,19 @@
  :If 0<≢parms.files
      parms.files←⊆parms.files
      ⍝ Git resolves the exclusions as it resolves the paths for the stash, relative to the folder and with wildcards
-     (rc more other)←parms.folder U.RunGitCommand'diff --cached --name-only -- ":/" ',⊃{⍺,' ',⍵}/{U.QuotePath':(exclude)',⍵}¨F.EnforceSlash¨parms.files
+     (rc more other)←parms.folder U.RunGitCommand'diff --cached --name-only -- ',(U.QuoteArg':/'),' ',⊃{⍺,' ',⍵}/{U.QuotePath':(exclude)',⍵}¨F.EnforceSlash¨parms.files
      more U.Assert 0=rc
      :If 0<≢other←U.UnquotePath¨(0<≢¨other)/other
          U.ErrNo ⎕SIGNAL⍨'Other files are staged, and Git would stash them as well; unstage them first: ',⊃{⍺,', ',⍵}/other
      :EndIf
      cmd,←⊃{⍺,' ',⍵}/U.QuotePath¨F.EnforceSlash¨parms.files
  :EndIf
- cmd,←' ',((0<≢parms.msg)/'-m "',(parms.msg~'"'),'" '),(parms.addUntracked/'-u ')
+ ⍝ `stash push` takes no message file, unlike `commit`: the message must go on the command line
+ cmd,←' ',((0<≢parms.msg)/'-m ',(U.QuoteArg parms.msg),' '),(parms.addUntracked/'-u ')
  :If parms.addUntracked∧0=≢parms.files
      ⍝ Without any path Git runs `clean -d`, which removes empty folders, and `stash pop` never brings them
      ⍝ back. ":/", the whole work tree as a path, stashes the same but leaves empty folders where they are.
-     cmd,←' -- :/'
+     cmd,←' -- ',U.QuoteArg':/'
  :EndIf
  (rc more r)←parms.folder U.RunGitCommand cmd
  more U.Assert 0=rc

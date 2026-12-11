@@ -7,7 +7,7 @@
      caption←'Working area'
  :Else
      SEP←LogSeparator
-     (rc msg buff)←folder RunGitCommand'show -q --date=short --format="%h',SEP,'%cd',SEP,'%s" ',hash
+     (rc msg buff)←folder RunGitCommand'show -q --date=short --format=',(QuoteArg'%h',SEP,'%cd',SEP,'%s'),' ',QuoteArg hash
      msg Assert 0=rc
      caption←SEP ⎕R'  '⊢⊃buff  ⍝ Rather than blanks in the format string; see LogSeparator for why
  :EndIf

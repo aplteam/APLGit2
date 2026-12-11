@@ -43,19 +43,19 @@
  :EndIf
  cmd←'log '
  :If 0<≢parms.branch
-     cmd,←parms.branch,' '
+     cmd,←(U.QuoteArg parms.branch),' '
      ⍝ The names as such: what `ListBranches` shows carries markers like "* " and "+ ", and "(HEAD detached at …)"
-     (rc msg buff)←folder U.RunGitCommand'for-each-ref --format=%(refname:short) refs/heads'
+     (rc msg buff)←folder U.RunGitCommand'for-each-ref --format=',(U.QuoteArg'%(refname:short)'),' refs/heads'
      msg U.Assert 0=rc
      unwantedBranches←((0<≢¨buff)/buff)~⊂parms.branch
-     cmd,←⊃,/{'--not ',⍵,' '}¨unwantedBranches
+     cmd,←⊃,/{'--not ',(U.QuoteArg ⍵),' '}¨unwantedBranches
  :EndIf
  :If ¯1≢parms.max
      cmd,←' -n ',(⍕parms.max),' '
  :EndIf
  cmd,←(0<≢parms.since)/'--since=',(⍕parms.since),' '
  :If 0=parms.verbose
-     cmd,←'--pretty=format:"',U.GetLogFormat,'" '
+     cmd,←'--pretty=format:',(U.QuoteArg U.GetLogFormat),' '
  :EndIf
  cmd,←'--date=',U.GetDateFormat
  :If 0<≢parms.name
