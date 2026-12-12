@@ -1,8 +1,3 @@
 (
- '* CompareCommits, an API function, writes to the session: the reason for what it compares, the'
- '  captions of the two commits, and how many files it found (the seven lines with ⎕← in it). That'
- '  belongs in UC.CompareCommits. The API function would have to hand the lines over, for example'
- '  as a fifth item of its result, for the user command to print; Test_API_134 takes the result'
- '  apart into four names and must then be adjusted. Until then Test_API_030 and Test_API_131 to'
- '  Test_API_135 print to the session during the test suite.'
+ ''
 )
