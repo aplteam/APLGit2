@@ -1,5 +1,5 @@
 (
- '* 2.0.0 ⋄ 2026-12-09'
+ '* 2.0.0 ⋄ 2026-12-14'
  '  * Breaking changes'
  '    * `]FetchFromIndex` is now called `]Restore`, after the Git command it runs'
  '    * `FetchFromIndex` is not part of the API anymore: it asks the user to select files, so'

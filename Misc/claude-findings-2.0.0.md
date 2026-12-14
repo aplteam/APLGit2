@@ -2,7 +2,7 @@
 
 On 2026-12-09 six review passes covered the whole project: the main functions (in two halves), `U` and `Admin`, the user-command layer with its help files and the README, the `Test_API` test cases, and all other test cases. Seven of the bugs they found were fixed the same day and are listed in History under 2.0.0: `CurrentBranch` on a detached HEAD, Git running in the current directory when no project was open, the Cider version check, `]StashPush` with deleted and renamed files, `Squash` in a clone without a local "main", `GetMostRecentAncestor` without "main" or "master", and `AddGitIgnore` damaging an existing .gitignore. Everything else is below. Items marked "unconfirmed" were only read; all others were confirmed by following the code path, by running it in Dyalog 21.0, or with Git. Line numbers are APL line numbers, with the header as line 0; in `APLGit2_uc.dyalog` they are file lines.
 
-Status on 2026-12-10: every heading says whether its findings were handled, decided or are still open. All were handled except finding 1.14, a few unused locals in 5.1, and section 6.
+Status on 2026-12-10: every heading says whether its findings were handled, decided or are still open. All were handled except finding 1.14, a few unused locals in 5.1, and section 6. Finding 1.14 was handled on 2026-12-14.
 
 ## 1. Bugs in the package
 
@@ -58,7 +58,7 @@ On Windows, `'c:/users/kai/projects/usercommands/aplgit2'` gives an empty namesp
 
 `UC/OpenGitShell[4-5]` discards `success`, so when no Git Bash or terminal is found the user gets an empty result and no message. On Linux, `OpenGitShell[24]` runs `command -v a b c d e`, which exits with 1 when none of the five exists, and `⎕SH` signals on a non-zero exit there, where the comment promises 0. The Linux part is unconfirmed: it was read, not run on Linux.
 
-### 1.14 The `⎕SH` path (Linux and macOS without a usable .NET) - open
+### 1.14 The `⎕SH` path (Linux and macOS without a usable .NET) - handled on 2026-12-14
 
 All confirmed by reading only, since Windows `⎕SH` does not signal on a non-zero exit.
 
@@ -67,6 +67,8 @@ All confirmed by reading only, since Windows `⎕SH` does not signal on a non-ze
 * `StashPush[21]` puts `-m "…"` on the command line, so the shell expands `$` and backticks in the message. `Commit` and `Squash` moved to `-F` for exactly this reason; `StashPush` also strips double quotes from the message (`parms.msg~'"'`).
 
 Unconfirmed on the same path: `RunProcess[107]` may decode UTF-8 twice, if `⎕SH` already returns characters (settle with `⎕UCS⊃⎕SH'printf "\342\210\206"'` on Linux); `RunProcess[51]` matches only the Windows wording of "file not found", so on Linux with .NET a missing `git` would probably be signalled as a .NET error rather than rc 127; `RunProcess[41]` redirects stdin and never closes it, so a Git that prompts for credentials might hang.
+
+How it was settled: the three confirmed points were fixed on 2026-12-11 (`d50413a`, `081cf95`). Of the unconfirmed ones, a missing program now gives 127 through .NET as well, checked by `Test_Misc_020`. `⎕SH` returns the raw UTF-8 bytes, so `RunProcess[112]` decodes once, as it should; this was checked with Dyalog 20.0 on Ubuntu. `RunProcess` now closes stdin right after starting the process.
 
 ### 1.15 `Restore` and a file named like a rename - handled on 2026-12-09
 
