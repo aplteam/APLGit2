@@ -60,6 +60,7 @@
              ⎕SIGNAL⊂('EN'qdmx.EN)('EM'qdmx.EM)('Message'qdmx.Message)
          :EndIf
      :EndTrap
+     p.StandardInput.Close         ⍝ Nothing is ever sent: a program that reads stdin gets end-of-file rather than waiting for ever
      re←⎕NEW StreamReader p.StandardError.BaseStream
      ro←⎕NEW StreamReader p.StandardOutput.BaseStream
      t←r{⍺.StdErr←⍵.ReadToEnd}&re
