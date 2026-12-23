@@ -31,10 +31,13 @@
  →T.GoToTidyUp'#.Proj_4.Counter'≢⊃list[ind;4]
 
  ⍝ Proof that the check above can fail at all: asked directly, Link does warn.
- ⎕SE.Link.U.WARNLOG←0⍴⊂''
- ⎕SE.Link.U.SHOWMSG←0             ⍝ Logged, not printed: the warning is expected here
- {}⎕SE.Link.GetItemName ∆Folder4,'/APLSource/Utils/Helper.aplf'
- →T.GoToTidyUp~∨/∨/¨'Helper.aplf'∘⍷¨⎕SE.Link.U.WARNLOG
+ ⍝ Link 4.0 (Dyalog 18.2) says nothing about a file it cannot read, so there is nothing to prove.
+ :If ~'4.0.'≡4↑⎕SE.Link.Version
+     ⎕SE.Link.U.WARNLOG←0⍴⊂''
+     ⎕SE.Link.U.SHOWMSG←0             ⍝ Logged, not printed: the warning is expected here
+     {}⎕SE.Link.GetItemName ∆Folder4,'/APLSource/Utils/Helper.aplf'
+     →T.GoToTidyUp~∨/∨/¨'Helper.aplf'∘⍷¨⎕SE.Link.U.WARNLOG
+ :EndIf
 
  R←T._OK
 
