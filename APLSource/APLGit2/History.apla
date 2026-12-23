@@ -1,4 +1,6 @@
 (
+ '* 2.1.0 ⋄ 2026-12-23'
+ '  FilesAndDirs updated to 8.1 because of an important bug fix.'
  '* 2.0.0 ⋄ 2026-12-14'
  '  * Breaking changes'
  '    * `]FetchFromIndex` is now called `]Restore`, after the Git command it runs'
